@@ -82,10 +82,22 @@ function weekday(date: string): string {
 }
 
 type Plate = {
-  subject: string | null;
+  /** Every subject the rows of this plate belong to, in row order. */
+  subjects: string[];
   topics: { topic: string; subtopics: string[] }[];
   note: string | null;
 };
+
+/**
+ * Subject line for a plate.
+ *
+ * Since the P3-or-P4 routine a single 45-minute block can legitimately hold two
+ * P4 subjects (days 62–87), so the plate shows both rather than silently
+ * keeping the first one — the student has to study both from that block.
+ */
+function subjectsLabel(subjects: string[]): string {
+  return subjects.length === 0 ? "—" : subjects.join(" · ");
+}
 
 /** Group one day's rows into plates, merging repeated subjects. */
 function plateFor(rows: RoutineLineInput[], key: PriorityKey, priorities: PriorityDef[]): Plate | null {
@@ -94,10 +106,12 @@ function plateFor(rows: RoutineLineInput[], key: PriorityKey, priorities: Priori
 
   const topics: Plate["topics"] = [];
   const notes: string[] = [];
-  let subject: string | null = null;
+  const subjects: string[] = [];
 
   for (const row of mine) {
-    if (!subject && row.subject_title_bn) subject = row.subject_title_bn;
+    if (row.subject_title_bn && !subjects.includes(row.subject_title_bn)) {
+      subjects.push(row.subject_title_bn);
+    }
     for (const entry of row.topics) {
       const match = topics.find((candidate) => candidate.topic === entry.topic);
       if (match) {
@@ -110,7 +124,7 @@ function plateFor(rows: RoutineLineInput[], key: PriorityKey, priorities: Priori
   }
 
   if (topics.length === 0 && notes.length === 0) return null;
-  return { subject, topics, note: notes.length > 0 ? notes.join(" · ") : null };
+  return { subjects, topics, note: notes.length > 0 ? notes.join(" · ") : null };
 }
 
 /**
@@ -442,7 +456,7 @@ export function UniversalRoutineSheet({
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                       <p className="min-w-0 text-[0.9375rem] font-bold leading-snug text-[var(--text)]">
-                        {plate.subject ?? "—"}
+                        {subjectsLabel(plate.subjects)}
                       </p>
                       <span
                         className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/70 px-2 py-0.5 text-[0.625rem] font-semibold"
@@ -534,7 +548,7 @@ export function UniversalRoutineSheet({
                       {priority.badge}
                     </span>
                     {" · "}
-                    {plate.subject ?? "—"}
+                    {subjectsLabel(plate.subjects)}
                     {plate.topics[0] ? ` — ${plate.topics[0].topic}` : ""}
                   </li>
                 );
