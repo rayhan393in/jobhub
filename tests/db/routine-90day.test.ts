@@ -1,10 +1,13 @@
 /**
  * The 90-day BCS routine (data/bcs-routine/bcs-routine-90day.sql) must:
- *   * land 360 published rows — 4 slots × 90 days — with the slot minutes the
- *     spec fixes (150 / 75 / 45 / 50);
+ *   * land the P3-or-P4 plan — three study slots a day, no MCQ column:
+ *     P1 Main 120 · P2 Second 60 · P3-or-P4 45, 90 days each;
+ *   * keep P3/P4 to ONE priority a day: 61 days of P3, then 29 days of P4 in
+ *     which days 62–87 carry two P4 topics in a single 45-minute block and
+ *     days 88–90 carry one — 55 P4 topics in all, never P3 + P4 together;
  *   * resolve each row's subject through subjects.slug, not a title guess, on
  *     the LIVE BCS titles (বাংলা ভাষা ও সাহিত্য, English Language & Literature,
- *     ভূগোল, পরিবেশ ও দুর্যোগ …), which do not match the short routine labels;
+ *     ভূগোল, পরিবেশ ও দুর্যোগ …), which do not match the routine's short labels;
  *   * be re-runnable without duplicating a row;
  *   * archive the previous routine rather than deleting rows a progress record
  *     still points at, and delete only genuinely unreferenced ones.
@@ -35,30 +38,34 @@ async function snapshot(db: { query: (sql: string) => Promise<{ rows: unknown[] 
 }
 
 describe("90-day BCS routine", () => {
-  it("lands 4 slots × 90 days and resolves subjects by slug", async () => {
+  it("lands 3 slots × 90 days with the P3-or-P4 minutes", async () => {
     const db = await createDatabase();
     await migrate(db);
     await db.exec(SQL);
 
     const counts = await snapshot(db as never);
-    expect(counts.rows).toBe(360);
+    // 90 P1 + 90 P2 + (61 P3 + 26×2 + 3 P4) = 296 rows.
+    expect(counts.rows).toBe(296);
     expect(counts.days).toBe(90);
-    // 10 subject slugs appear somewhere in the 90 days (mixed rows have none).
     expect(counts.subjects).toBe(10);
 
-    // Minutes per band, straight from the spec.
     const { rows: bands } = await db.query<{ slot: string; n: number; minutes: number }>(`
-      select split_part(r.slot_label, ' ·', 1) as slot, count(*)::int as n, min(r.minutes)::int as minutes
+      select split_part(r.slot_label, ' ·', 1) as slot, count(*)::int as n,
+             max(r.minutes)::int as minutes
       from public.routines r
       join public.courses c on c.id = r.course_id
       where c.slug = 'bcs'
       group by 1 order by 1
     `);
     const bySlot = new Map(bands.map((b) => [b.slot, b]));
-    expect(bySlot.get("P1 Main")).toMatchObject({ n: 90, minutes: 150 });
-    expect(bySlot.get("P2 Second")).toMatchObject({ n: 90, minutes: 75 });
-    expect(bySlot.get("P3/P4 Third")).toMatchObject({ n: 90, minutes: 45 });
-    expect(bySlot.get("MCQ ও ভুল বিশ্লেষণ")).toMatchObject({ n: 90, minutes: 50 });
+    expect(bySlot.get("P1 Main")).toMatchObject({ n: 90, minutes: 120 });
+    expect(bySlot.get("P2 Second")).toMatchObject({ n: 90, minutes: 60 });
+    // 61 P3 rows + 55 P4 rows. A day's P3/P4 work stays 45 minutes even when
+    // two P4 topics share the block (asserted as a day total below), so the
+    // largest single row is 45.
+    expect(bySlot.get("P3/P4 Third")).toMatchObject({ n: 116, minutes: 45 });
+    // No MCQ column in this routine.
+    expect(bySlot.has("MCQ ও ভুল বিশ্লেষণ")).toBe(false);
 
     // Day 1 = 2026-11-28 and the last day = 2027-02-25.
     const { rows: span } = await db.query<{ first: string; last: string }>(`
@@ -68,17 +75,75 @@ describe("90-day BCS routine", () => {
     `);
     expect(span[0]).toEqual({ first: "2026-11-28", last: "2027-02-25" });
 
-    // Day 1's P2 slot is English Voice — a real English subject_id, not বাংলা.
-    const { rows: day1 } = await db.query<{ title_bn: string; subject: string | null }>(`
-      select r.title_bn, su.slug as subject
+    // Day 1's P2 slot is সাধারণ বিজ্ঞান (পদার্থের অবস্থা ও ধর্ম) — a real
+    // science subject_id, and the P3 slot is English, as the spec's table says.
+    const { rows: day1 } = await db.query<{ slot: string; subject: string | null; title_bn: string }>(`
+      select split_part(r.slot_label, ' ·', 1) as slot, su.slug as subject, r.title_bn
       from public.routines r
       join public.courses c on c.id = r.course_id
       left join public.subjects su on su.id = r.subject_id
       where c.slug = 'bcs' and r.routine_date = '2026-11-28'
-        and r.slot_label like 'P2 Second%'
+      order by r.slot_label
     `);
-    expect(day1[0].subject).toBe("english");
-    expect(day1[0].title_bn).toContain("Voice");
+    const day1BySlot = new Map(day1.map((row) => [row.slot, row]));
+    expect(day1BySlot.get("P1 Main")?.subject).toBe("bangla");
+    expect(day1BySlot.get("P1 Main")?.title_bn).toContain("ধ্বনি ও বর্ণ");
+    expect(day1BySlot.get("P2 Second")?.subject).toBe("science");
+    expect(day1BySlot.get("P3/P4 Third")?.subject).toBe("english");
+    expect(day1BySlot.get("P3/P4 Third")?.title_bn).toContain("Clauses & Phrases");
+  });
+
+  it("keeps one P3-or-P4 priority a day and covers all 55 P4 topics", async () => {
+    const db = await createDatabase();
+    await migrate(db);
+    await db.exec(SQL);
+
+    // Two P4 topics on the same day share the 45-minute block: the label says
+    // so, and the day's P3/P4 minutes stay 45 — not 90.
+    const { rows: shared } = await db.query<{ day: string; n: number; minutes: number }>(`
+      select r.routine_date::text as day, count(*)::int as n, sum(r.minutes)::int as minutes
+      from public.routines r join public.courses c on c.id = r.course_id
+      where c.slug = 'bcs' and r.slot_label like 'P3/P4 Third%'
+      group by 1 having count(*) > 1 order by 1
+    `);
+    expect(shared).toHaveLength(26);
+    for (const row of shared) {
+      expect(row.n).toBe(2);
+      expect(row.minutes).toBe(45);
+      // P4 starts on day 62 = 2027-01-28 and runs to day 87 = 2027-02-22.
+      expect(row.day >= "2027-01-28" && row.day <= "2027-02-22").toBe(true);
+    }
+
+    // Every other day has exactly one P3/P4 row, and no day loses the slot.
+    const { rows: perDay } = await db.query<{ n: number; days: number }>(`
+      select n, count(*)::int as days from (
+        select r.routine_date, count(*)::int as n
+        from public.routines r join public.courses c on c.id = r.course_id
+        where c.slug = 'bcs' and r.slot_label like 'P3/P4 Third%'
+        group by 1) x
+      group by 1 order by 1
+    `);
+    expect(perDay).toEqual([
+      { n: 1, days: 64 },
+      { n: 2, days: 26 },
+    ]);
+
+    // 55 P4 topics in total, and the P4 block never repeats a subject that day.
+    const { rows: p4 } = await db.query<{ topics: number }>(`
+      select count(*)::int as topics
+      from public.routines r join public.courses c on c.id = r.course_id
+      where c.slug = 'bcs' and r.slot_label like 'P3/P4 Third%' and r.routine_date >= '2027-01-28'
+    `);
+    expect(p4[0].topics).toBe(55);
+
+    const { rows: dup } = await db.query<{ day: string; subject: string }>(`
+      select r.routine_date::text as day, su.slug as subject
+      from public.routines r join public.courses c on c.id = r.course_id
+      left join public.subjects su on su.id = r.subject_id
+      where c.slug = 'bcs'
+      group by 1, 2 having count(*) > 1
+    `);
+    expect(dup).toEqual([]);
   });
 
   it("is idempotent on re-run, archiving referenced rows and deleting only orphans", async () => {
@@ -118,6 +183,6 @@ describe("90-day BCS routine", () => {
     expect(stale).toEqual([{ title_bn: "পুরোনো · রেফারেন্সড", status: "archived" }]);
 
     // And the fresh 90-day rows are all published.
-    expect((await snapshot(db as never)).rows).toBe(360);
+    expect((await snapshot(db as never)).rows).toBe(296);
   });
 });

@@ -56,14 +56,14 @@ export function dayNumber(date: string, planStart: string): number {
  *  * course-level activities (weekly exam/revision, mock, rest) stay as-is.
  */
 /**
- * Slot order within a day: P1 → P2 → P3/P4 → MCQ → everything else.
+ * Slot order within a day: P1 → P2 → P3/P4 → everything else.
  *
- * The slot label is `P1 Main · সকাল ৭:০০–৯:৩০`, and sorting that text
- * alphabetically would put `MCQ …` before `P1 …` and break the day's
- * chronology. Only the *first* occurrence of a slot contributes its label, so
- * merged subject lines keep the position of the slot that opened them.
+ * Only the *first* occurrence of a slot contributes its label, so merged
+ * subject lines keep the position of the slot that opened them. Slots the list
+ * does not know (an older plan's MCQ block, another course's label) rank last
+ * rather than being reordered by accident.
  */
-const SLOT_ORDER = ["P1 Main", "P2 Second", "P3/P4 Third", "MCQ"];
+const SLOT_ORDER = ["P1 Main", "P2 Second", "P3/P4 Third"];
 
 function slotRank(slots: string[]): number {
   const first = slots[0];
@@ -149,14 +149,23 @@ export function phaseForDay(day: number): { from: number; to: number; label: str
   return PHASES.find((phase) => day >= phase.from && day <= phase.to) ?? null;
 }
 
-/** The three study columns of the daily grid, in clock order. */
+/**
+ * The three study columns of the daily grid, in clock order.
+ *
+ * The current plan is P1 ২ ঘণ্টা + P2 ১ ঘণ্টা + P3 *or* P4 ৪৫ মিনিট, i.e.
+ * ৩ ঘণ্টা ৪৫ মিনিট a day. There is no fourth (MCQ) column: the plan the user
+ * approved carries no MCQ or Revision block, so one must never be rendered here.
+ */
 export type GridSlot = "p1" | "p2" | "p3";
 
 export const GRID_SLOTS: { slot: GridSlot; title: string; minutes: number; dot: string }[] = [
-  { slot: "p1", title: "Main — P1", minutes: 150, dot: "#d03030" },
-  { slot: "p2", title: "Second — P2", minutes: 75, dot: "#d97a06" },
+  { slot: "p1", title: "Main — P1", minutes: 120, dot: "#d03030" },
+  { slot: "p2", title: "Second — P2", minutes: 60, dot: "#d97a06" },
   { slot: "p3", title: "Third — P3/P4", minutes: 45, dot: "#1f9d55" },
 ];
+
+/** Total study minutes a single day of the plan asks for (৩ ঘণ্টা ৪৫ মিনিট). */
+export const DAILY_STUDY_MINUTES = 225;
 
 /** Which grid column a routine row's slot label belongs to. */
 export function gridSlotFor(slotLabel: string | null): GridSlot | null {
@@ -168,45 +177,13 @@ export function gridSlotFor(slotLabel: string | null): GridSlot | null {
 }
 
 /**
- * The nightly MCQ block is derived from the published MCQ row rather than
- * hard-coded: its focus note carries the official split
- * (P1 ৫০ + P2 ২৫ + P3/P4 ১৫ + পূর্বে-পড়া ১০ = ১০০). If the plan's split ever
- * changes, the table on screen follows the plan, not this file.
- */
-export const MCQ_DEFAULT_SPLIT = { p1: 50, p2: 25, p3: 15, revisit: 10 };
-
-export function parseMcqSplit(note: string | null | undefined): {
-  p1: number;
-  p2: number;
-  p3: number;
-  revisit: number;
-} {
-  if (!note) return MCQ_DEFAULT_SPLIT;
-  const num = (pattern: RegExp) => {
-    const match = note.match(pattern);
-    return match ? Number.parseInt(match[1], 10) : 0;
-  };
-  // The note is Bengali-numeral text; only trust it when all four are found.
-  const p1 = num(/P1\s*([0-9]+)/);
-  const p2 = num(/P2\s*([0-9]+)/);
-  const p3 = num(/P3\/P4\s*([0-9]+)/);
-  const revisit = num(/পূর্বে-পড়া\s*([0-9]+)/);
-  if (!p1 || !p2 || !p3 || !revisit) return MCQ_DEFAULT_SPLIT;
-  return { p1, p2, p3, revisit };
-}
-
-/**
- * MCQ marking scheme, as the platform actually scores it.
+ * There is deliberately no MCQ / Revision helper in this module any more.
  *
- * These must NOT be re-typed per view: `exam_schedules` defaults to
- * `positive_marks 1` / `negative_marks 0.5`, and the routine's own handout said
- * −০.২৫. Shipping the wrong penalty on a study plan is the kind of error a
- * student only discovers in a mock, so the defaults live in one place and a
- * caller with real exam config should pass it in.
+ * The approved 90-day plan has exactly three study blocks a day — P1 ২ ঘণ্টা,
+ * P2 ১ ঘণ্টা, P3 *or* P4 ৪৫ মিনিট — and no fourth MCQ column. Keeping a
+ * ৫০ + ২৫ + ১৫ + ১০ split exported here would let a view resurrect a block the
+ * plan does not contain, so the helpers were removed with the column itself.
  */
-export const MCQ_MARKING = { correct: 1, wrong: 0.5, unanswered: 0 };
-
-export type McqMarking = { correct: number; wrong: number; unanswered: number };
 
 /** Attach টপিক → সাবটপিক pairs (study_plan_assignments) to each routine row. */
 export function topicsForRoutine(

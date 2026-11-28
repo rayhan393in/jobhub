@@ -18,7 +18,7 @@ function row(overrides: Partial<RoutineLineInput> & { id: string; slot_label: st
     routine_date: "2026-11-28",
     title_bn: "দিন ১",
     subject_title_bn: "বাংলা",
-    minutes: 150,
+    minutes: 120,
     task_kind: "study",
     focus_note_bn: null,
     topics: [],
@@ -48,7 +48,7 @@ const course: SheetCourse = {
           id: "p2",
           slot_label: "P2 Second · সকাল ১০:০০–১১:১৫",
           subject_title_bn: "English",
-          minutes: 75,
+          minutes: 60,
           topics: [{ topic: "Voice", subtopics: ["Active", "Passive"] }],
         }),
         row({
@@ -58,15 +58,6 @@ const course: SheetCourse = {
           minutes: 45,
           task_kind: "revision",
           topics: [{ topic: "শব্দার্থ", subtopics: ["সমার্থক", "বিপরীতার্থক"] }],
-        }),
-        row({
-          id: "mcq",
-          slot_label: "MCQ ও ভুল বিশ্লেষণ · রাত ৮:০০–৮:৫০",
-          title_bn: "MCQ",
-          subject_title_bn: null,
-          minutes: 50,
-          task_kind: "practice",
-          focus_note_bn: "P1 50 + P2 25 + P3/P4 15 + পূর্বে-পড়া 10 = ১০০ প্রশ্ন",
         }),
       ],
     },
@@ -186,6 +177,51 @@ describe("UniversalRoutineSheet", () => {
     expect(body).toContain("Electrical Engineering");
     expect(body).toContain("Circuit Theory");
     expect(body).not.toContain("আজকের পরীক্ষার নির্দেশনা");
+  });
+
+  it("shows both subjects of a shared 45-minute P3/P4 block", () => {
+    // 26 of the plan's 29 P4 days carry two topics in the same 45-minute block
+    // (23 + 22 minutes). Both subjects must appear, joined — keeping only the
+    // first would hide half the day's work, and showing two plates would claim
+    // 90 minutes of study.
+    const sharedCourse: SheetCourse = {
+      ...course,
+      days: [
+        {
+          date: "2027-01-28",
+          day_number: 62,
+          rows: [
+            row({
+              id: "g",
+              routine_date: "2027-01-28",
+              slot_label: "P3/P4 Third · ৪৫ মিনিট",
+              subject_title_bn: "ভূগোল, পরিবেশ ও দুর্যোগ",
+              minutes: 23,
+              topics: [{ topic: "মানচিত্র ও সময় অঞ্চল", subtopics: [] }],
+            }),
+            row({
+              id: "b",
+              routine_date: "2027-01-28",
+              slot_label: "P3/P4 Third · ৪৫ মিনিট",
+              subject_title_bn: "বাংলাদেশ বিষয়াবলি",
+              minutes: 22,
+              topics: [{ topic: "প্রাচীন ও মধ্যযুগের বাংলা", subtopics: ["রাজবংশ"] }],
+            }),
+          ],
+        },
+      ],
+    };
+    const body = text(render({ course: sharedCourse, today: "2027-01-28" }));
+    expect(body).toContain("ভূগোল, পরিবেশ ও দুর্যোগ · বাংলাদেশ বিষয়াবলি");
+    expect(body).toContain("মানচিত্র ও সময় অঞ্চল");
+    expect(body).toContain("প্রাচীন ও মধ্যযুগের বাংলা");
+    expect(body).toContain("রাজবংশ");
+  });
+
+  it("renders no MCQ or Revision block — the plan has neither", () => {
+    const body = text(render());
+    expect(body).not.toContain("MCQ");
+    expect(body).not.toContain("পূর্বে-পড়া");
   });
 
   it("shows real progress and never invents it", () => {
