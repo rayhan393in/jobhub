@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getServerClient } from "@/lib/supabase/server";
 import { fromDbError, assertSameOrigin, requireApiPermission } from "@/lib/api";
+import { writeAudit } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
 
@@ -60,11 +61,10 @@ export async function PATCH(request: Request) {
     .single();
   if (error) return fromDbError(error);
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: payload.roleId ? "student.role_update" : "student.activation_update",
-    entity_type: "profile",
-    entity_id: payload.userId,
+    entityType: "profile",
+    entityId: payload.userId,
     details: payload.roleId ? { role_id: payload.roleId } : { is_active: payload.isActive },
   });
 

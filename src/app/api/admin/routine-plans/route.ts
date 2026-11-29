@@ -5,6 +5,7 @@ import { getServerClient } from "@/lib/supabase/server";
 import { fromDbError, requireApiPermission } from "@/lib/api";
 import { dhakaDateKey } from "@/lib/format";
 import { sortSessions, type PlanSession, type RoutinePlan } from "@/lib/routines/plan";
+import { writeAudit } from "@/lib/audit";
 
 /**
  * Routine plans — the grouping level above study sessions.
@@ -200,11 +201,10 @@ export async function POST(request: Request) {
     .single();
   if (error) return fromDbError(error);
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: "routine_plan.create",
-    entity_type: "routine_plans",
-    entity_id: data.id,
+    entityType: "routine_plans",
+    entityId: data.id,
     details: { course_id: body.courseId, title_bn: body.titleBn, duration_days: body.durationDays },
   });
 
@@ -302,11 +302,10 @@ export async function PATCH(request: Request) {
       if (copyError) return fromDbError(copyError);
     }
 
-    await supabase.from("audit_logs").insert({
-      actor_id: user.id,
+    await writeAudit(supabase, {
       action: "routine_plan.duplicate",
-      entity_type: "routine_plans",
-      entity_id: copy.id,
+      entityType: "routine_plans",
+      entityId: copy.id,
       details: { source_plan_id: plan.id, sessions: sessions?.length ?? 0 },
     });
     return NextResponse.json({ plan: copy }, { status: 201 });
@@ -454,11 +453,10 @@ export async function PATCH(request: Request) {
     .single();
   if (error) return fromDbError(error);
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: `routine_plan.${body.action}`,
-    entity_type: "routine_plans",
-    entity_id: plan.id,
+    entityType: "routine_plans",
+    entityId: plan.id,
     details: { course_id: plan.course_id, patch, snapshot },
   });
 
@@ -469,7 +467,7 @@ export async function PATCH(request: Request) {
 export async function DELETE(request: Request) {
   const guard = await requireApiPermission("routine.manage");
   if ("error" in guard) return guard.error;
-  const { user } = guard;
+  // The audit actor comes from the session inside jh_staff_write_audit().
 
   const parsed = z.object({ id: z.string().uuid() }).safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "অবৈধ আইডি।" }, { status: 422 });
@@ -489,11 +487,10 @@ export async function DELETE(request: Request) {
   const { error } = await supabase.from("routine_plans").delete().eq("id", parsed.data.id);
   if (error) return fromDbError(error);
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: "routine_plan.delete",
-    entity_type: "routine_plans",
-    entity_id: parsed.data.id,
+    entityType: "routine_plans",
+    entityId: parsed.data.id,
     details: {},
   });
   return NextResponse.json({ ok: true });

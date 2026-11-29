@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getServerClient } from "@/lib/supabase/server";
 import { fromDbError, assertSameOrigin, requireApiPermission } from "@/lib/api";
+import { writeAudit } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
 
@@ -82,11 +83,10 @@ export async function PATCH(request: Request) {
     .upsert({ key: parsed.data.key, value, updated_by: user.id, updated_at: new Date().toISOString() });
   if (error) return fromDbError(error);
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: "settings.update",
-    entity_type: "system_settings",
-    entity_id: parsed.data.key,
+    entityType: "system_settings",
+    entityId: parsed.data.key,
     details: { key: parsed.data.key, value },
   });
 

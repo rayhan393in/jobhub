@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getServerClient } from "@/lib/supabase/server";
 import { fromDbError, assertSameOrigin, requireApiPermission } from "@/lib/api";
+import { writeAudit } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
 
@@ -125,7 +126,7 @@ export async function PATCH(request: Request) {
 export async function DELETE(request: Request) {
   const guard = await requireApiPermission("routine.manage");
   if ("error" in guard) return guard.error;
-  const { user } = guard;
+  // The audit actor comes from the session inside jh_staff_write_audit().
   if (!assertSameOrigin(request)) return NextResponse.json({ error: "অবৈধ অনুরোধ।" }, { status: 403 });
 
   const parsed = idSchema.safeParse(await request.json().catch(() => null));
@@ -151,11 +152,10 @@ export async function DELETE(request: Request) {
   const { error } = await supabase.from("routines").delete().eq("id", parsed.data.id);
   if (error) return fromDbError(error);
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: "routine.delete",
-    entity_type: "routines",
-    entity_id: parsed.data.id,
+    entityType: "routines",
+    entityId: parsed.data.id,
     details: {},
   });
 

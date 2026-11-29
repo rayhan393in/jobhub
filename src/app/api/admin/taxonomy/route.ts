@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getServerClient } from "@/lib/supabase/server";
 import { fromDbError, assertSameOrigin, requireApiPermission } from "@/lib/api";
+import { writeAudit } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
 
@@ -426,11 +427,10 @@ export async function PATCH(request: Request) {
     }
   }
 
-  await supabase.from("audit_logs").insert({
-    actor_id: gate.user.id,
+  await writeAudit(supabase, {
     action: `taxonomy.${parsed.data.action}`,
-    entity_type: table,
-    entity_id: parsed.data.ids[0],
+    entityType: table,
+    entityId: parsed.data.ids[0],
     details: { count: rows?.length ?? 0 },
   });
 
@@ -525,11 +525,10 @@ export async function DELETE(request: Request) {
     if (error) return fromDbError(error);
   }
 
-  await supabase.from("audit_logs").insert({
-    actor_id: gate.user.id,
+  await writeAudit(supabase, {
     action: "taxonomy.delete",
-    entity_type: entity,
-    entity_id: id,
+    entityType: entity,
+    entityId: id,
     details: {},
   });
 

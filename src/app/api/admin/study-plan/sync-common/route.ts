@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getServerClient } from "@/lib/supabase/server";
 import { fromDbError, assertSameOrigin, requireApiPermission } from "@/lib/api";
+import { writeAudit } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -129,7 +130,7 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const guard = await requireApiPermission("routine.manage");
   if ("error" in guard) return guard.error;
-  const { user } = guard;
+  // The audit actor comes from the session inside jh_staff_write_audit().
   if (!assertSameOrigin(request)) return NextResponse.json({ error: "অবৈধ অনুরোধ।" }, { status: 403 });
   const supabase = await getServerClient();
   if (!supabase) return NextResponse.json({ error: "সার্ভার কনফিগারেশন নেই।" }, { status: 500 });
@@ -148,11 +149,10 @@ export async function POST(request: Request) {
   if (error) return fromDbError(error);
 
   if (body.apply) {
-    await supabase.from("audit_logs").insert({
-      actor_id: user.id,
+    await writeAudit(supabase, {
       action: "study_plan.sync_common",
-      entity_type: "study_plan_assignments",
-      entity_id: body.courseIds.join(","),
+      entityType: "study_plan_assignments",
+      entityId: body.courseIds.join(","),
       details: { course_ids: body.courseIds, result: data },
     });
   }

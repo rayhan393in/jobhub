@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { assertSameOrigin, requireApiPermission } from "@/lib/api";
 import { z } from "zod";
 import { getAdminClient } from "@/lib/supabase/admin";
+import { writeAudit } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -42,7 +43,7 @@ const bodySchema = z.discriminatedUnion("action", [mapSchema, unmapSchema, creat
 export async function POST(request: Request) {
   const guard = await requireApiPermission("taxonomy.manage");
   if ("error" in guard) return guard.error;
-  const { user } = guard;
+  // The audit actor comes from the session inside jh_staff_write_audit().
   if (!assertSameOrigin(request)) return NextResponse.json({ error: "অবৈধ অনুরোধ।" }, { status: 403 });
 
   let body: z.infer<typeof bodySchema>;
@@ -54,12 +55,11 @@ export async function POST(request: Request) {
 
   const supabase = getAdminClient();
   const audit = async (action: string, entityId: string | null, details: Record<string, unknown>) => {
-    await supabase.from("audit_logs").insert({
-      actor_id: user.id,
-      action,
-      entity_type: "canonical_subjects",
-      entity_id: entityId,
-      details,
+    await writeAudit(supabase, {
+      action: action,
+      entityType: "canonical_subjects",
+      entityId: entityId,
+      details: details,
     });
   };
 

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getServerClient } from "@/lib/supabase/server";
 import { fromDbError, assertSameOrigin, requireApiPermission } from "@/lib/api";
+import { writeAudit } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
 
@@ -53,7 +54,7 @@ function toSlug(preferred: string, fallback: string): string {
 export async function POST(request: Request) {
   const guard = await requireApiPermission("taxonomy.manage");
   if ("error" in guard) return guard.error;
-  const { user } = guard;
+  // The audit actor comes from the session inside jh_staff_write_audit().
   if (!assertSameOrigin(request)) return NextResponse.json({ error: "অবৈধ অনুরোধ।" }, { status: 403 });
 
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
@@ -205,11 +206,10 @@ export async function POST(request: Request) {
   }
 
   if (!dryRun) {
-    await supabase.from("audit_logs").insert({
-      actor_id: user.id,
+    await writeAudit(supabase, {
       action: "taxonomy.bulk_import",
-      entity_type: "topics",
-      entity_id: courseId,
+      entityType: "topics",
+      entityId: courseId,
       details: { createdSubjects, createdTopics, createdSubtopics, skipped },
     });
   }

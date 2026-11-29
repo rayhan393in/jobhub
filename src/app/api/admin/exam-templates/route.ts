@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { requireApiPermissionSameOrigin, requireApiPermission } from "@/lib/api";
 import { configIssues, dhakaInstant, parseTimeOfDay } from "@/lib/exams/status";
+import { writeAudit } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -125,11 +126,10 @@ export async function POST(request: Request) {
       console.error("[exam-templates] insert failed:", error.message);
       return NextResponse.json({ error: "টেমপ্লেট তৈরি করা যায়নি।" }, { status: 500 });
     }
-    await supabase.from("audit_logs").insert({
-      actor_id: user.id,
+    await writeAudit(supabase, {
       action: "exam_template.create",
-      entity_type: "exam_template",
-      entity_id: data.id,
+      entityType: "exam_template",
+      entityId: data.id,
       details: { name: body.nameBn, course_id: body.courseId },
     });
     return NextResponse.json({ ok: true, id: data.id }, { status: 201 });
@@ -142,11 +142,10 @@ export async function POST(request: Request) {
     }
     return NextResponse.json({ error: "সংরক্ষণ করা যায়নি।" }, { status: 500 });
   }
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: "exam_template.update",
-    entity_type: "exam_template",
-    entity_id: body.id,
+    entityType: "exam_template",
+    entityId: body.id,
     details: { name: body.nameBn },
   });
   return NextResponse.json({ ok: true });

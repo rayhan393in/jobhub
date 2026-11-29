@@ -4,6 +4,7 @@ import { getServerClient } from "@/lib/supabase/server";
 import { fromDbError, assertSameOrigin, requireApiPermission } from "@/lib/api";
 import { weeklyExamComposition } from "@/lib/routines/weekly-plan";
 import { flattenEmbeddedTitle } from "@/lib/postgrest";
+import { writeAudit } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -222,11 +223,10 @@ export async function POST(request: Request) {
     }
   }
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: body.publish ? "weekly_exam.publish" : "weekly_exam.draft",
-    entity_type: "exam_schedules",
-    entity_id: schedule.id,
+    entityType: "exam_schedules",
+    entityId: schedule.id,
     details: { week_start: body.weekStart, topics: composition.length, questions: body.questionCount, mix },
   });
 

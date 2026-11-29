@@ -4,6 +4,7 @@ import { assertSameOrigin, requireApiPermission } from "@/lib/api";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { parseCsvRows, toLatinDigits, validateRoutineRows, weekMeta } from "@/lib/routines/parse";
 import { priorityFromSlot } from "@/lib/routines/plan";
+import { writeAudit } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -408,19 +409,11 @@ export async function POST(request: Request) {
     })
     .eq("id", plan.id);
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: "routine_plan.import",
-    entity_type: "routine_plans",
-    entity_id: plan.id,
-    details: {
-      batch_id: batchId,
-      mode: body.importMode,
-      inserted: payload.length,
-      updated: toUpdate.length,
-      rejected: rejects.length,
-      skipped,
-    },
+    entityType: "routine_plans",
+    entityId: plan.id,
+    details: { batch_id: batchId, mode: body.importMode, inserted: payload.length, updated: toUpdate.length, rejected: rejects.length, skipped, },
   });
 
   return NextResponse.json({

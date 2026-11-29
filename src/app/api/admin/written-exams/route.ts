@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getServerClient } from "@/lib/supabase/server";
 import { fromDbError, assertSameOrigin, requireApiPermission } from "@/lib/api";
+import { writeAudit } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -146,11 +147,10 @@ export async function POST(request: Request) {
   );
   if (qErr) return fromDbError(qErr);
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: "written_exam.create",
-    entity_type: "written_exams",
-    entity_id: exam.id,
+    entityType: "written_exams",
+    entityId: exam.id,
     details: { course_id: body.courseId, title_bn: body.titleBn, questions: body.questions.length },
   });
 
@@ -173,7 +173,7 @@ const patchSchema = z.object({
 export async function PATCH(request: Request) {
   const g = await guard();
   if ("error" in g) return g.error;
-  const { user, supabase } = g;
+  const { supabase } = g;
   if (!assertSameOrigin(request)) return NextResponse.json({ error: "অবৈধ অনুরোধ।" }, { status: 403 });
 
   let body: z.infer<typeof patchSchema>;
@@ -237,11 +237,10 @@ export async function PATCH(request: Request) {
     }
   }
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: `written_exam.${body.action}`,
-    entity_type: "written_exams",
-    entity_id: body.examId,
+    entityType: "written_exams",
+    entityId: body.examId,
     details: { action: body.action },
   });
 
@@ -251,7 +250,7 @@ export async function PATCH(request: Request) {
 export async function DELETE(request: Request) {
   const g = await guard();
   if ("error" in g) return g.error;
-  const { user, supabase } = g;
+  const { supabase } = g;
   if (!assertSameOrigin(request)) return NextResponse.json({ error: "অবৈধ অনুরোধ।" }, { status: 403 });
 
   const examId = new URL(request.url).searchParams.get("examId");
@@ -270,11 +269,10 @@ export async function DELETE(request: Request) {
   const { error } = await supabase.from("written_exams").delete().eq("id", examId);
   if (error) return fromDbError(error);
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: "written_exam.delete",
-    entity_type: "written_exams",
-    entity_id: examId,
+    entityType: "written_exams",
+    entityId: examId,
     details: {},
   });
 

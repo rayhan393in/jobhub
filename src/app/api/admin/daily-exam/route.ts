@@ -17,6 +17,7 @@ import {
   type SubjectPlan,
   type ValidationCheck,
 } from "@/lib/daily-exam";
+import { writeAudit } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -738,23 +739,11 @@ export async function POST(request: Request) {
     }
   }
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: body.publish ? "daily_exam.publish" : "daily_exam.draft",
-    entity_type: "exam_schedules",
-    entity_id: schedule.id,
-    details: {
-      exam_date: body.date,
-      rotation_position: plan.position,
-      overridden: plan.overridden,
-      main_subject_id: plan.mainSubjectId,
-      secondary_subject_id: plan.secondarySubjectId,
-      main_count: plan.mainPlan.planned,
-      secondary_count: plan.secondaryPlan.planned,
-      third_subject_id: plan.thirdSubjectId,
-      third_count: plan.thirdPlan?.planned ?? 0,
-      mix: context.config.difficulty_mix,
-    },
+    entityType: "exam_schedules",
+    entityId: schedule.id,
+    details: { exam_date: body.date, rotation_position: plan.position, overridden: plan.overridden, main_subject_id: plan.mainSubjectId, secondary_subject_id: plan.secondarySubjectId, main_count: plan.mainPlan.planned, secondary_count: plan.secondaryPlan.planned, third_subject_id: plan.thirdSubjectId, third_count: plan.thirdPlan?.planned ?? 0, mix: context.config.difficulty_mix, },
   });
 
   return NextResponse.json(
@@ -875,11 +864,10 @@ export async function PATCH(request: Request) {
     const { error } = await supabase.from("daily_exam_config").update(patch).eq("course_id", body.courseId);
     if (error) return fromDbError(error);
 
-    await supabase.from("audit_logs").insert({
-      actor_id: user.id,
+    await writeAudit(supabase, {
       action: "daily_exam.config",
-      entity_type: "daily_exam_config",
-      entity_id: body.courseId,
+      entityType: "daily_exam_config",
+      entityId: body.courseId,
       details: patch,
     });
     return NextResponse.json({ ok: true });
@@ -910,11 +898,10 @@ export async function PATCH(request: Request) {
     );
     if (error) return fromDbError(error);
 
-    await supabase.from("audit_logs").insert({
-      actor_id: user.id,
+    await writeAudit(supabase, {
       action: "daily_exam.override",
-      entity_type: "daily_rotation_overrides",
-      entity_id: body.courseId,
+      entityType: "daily_rotation_overrides",
+      entityId: body.courseId,
       details: { exam_date: body.date, main: body.mainSubjectId, secondary: body.secondarySubjectId, note: body.note },
     });
     return NextResponse.json({ ok: true });
@@ -927,11 +914,10 @@ export async function PATCH(request: Request) {
     .eq("exam_date", body.date);
   if (error) return fromDbError(error);
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: "daily_exam.override_clear",
-    entity_type: "daily_rotation_overrides",
-    entity_id: body.courseId,
+    entityType: "daily_rotation_overrides",
+    entityId: body.courseId,
     details: { exam_date: body.date },
   });
   return NextResponse.json({ ok: true });
