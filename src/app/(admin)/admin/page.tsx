@@ -62,9 +62,9 @@ export default async function AdminOverviewPage({
               </ButtonLink>
             ) : null}
             {can(user.role, "exam.publish") ? (
-              <ButtonLink href="/admin/exams" variant="secondary" size="sm">
+              <ButtonLink href="/admin/live-exams" variant="secondary" size="sm">
                 <Radio className="size-3.5" aria-hidden />
-                পরীক্ষা প্রকাশ
+                লাইভ পরীক্ষা
               </ButtonLink>
             ) : null}
           </div>
@@ -110,7 +110,7 @@ export default async function AdminOverviewPage({
             icon={<Radio className="size-4" aria-hidden />}
             title={`${formatNumber(overview.schedules.draft)}টি ড্রাফট পরীক্ষা প্রকাশের অপেক্ষায়`}
             text="প্রকাশের সময় যাচাইকৃত প্রশ্নের সংখ্যা যাচাই করা হয়; অপর্যাপ্ত হলে প্রকাশ বন্ধ থাকে।"
-            href="/admin/schedules"
+            href="/admin/live-exams"
             cta="সময়সূচি"
           />
         ) : null}
@@ -200,7 +200,7 @@ export default async function AdminOverviewPage({
             {[
               { icon: <CalendarDays className="size-3.5" />, label: "প্রকাশিত রুটিন", value: overview.routines.published, href: "/admin/routines" },
               { icon: <FileUp className="size-3.5" />, label: "ইমপোর্ট ব্যাচ", value: overview.importBatches, href: "/admin/import" },
-              { icon: <Radio className="size-3.5" />, label: "প্রকাশিত পরীক্ষা", value: overview.schedules.published, href: "/admin/schedules" },
+              { icon: <Radio className="size-3.5" />, label: "প্রকাশিত পরীক্ষা", value: overview.schedules.published, href: "/admin/live-exams" },
               { icon: <ScrollText className="size-3.5" />, label: "অডিট এন্ট্রি", value: overview.recentAudit.length, href: "/admin/audit" },
             ].map((row) => (
               <Link

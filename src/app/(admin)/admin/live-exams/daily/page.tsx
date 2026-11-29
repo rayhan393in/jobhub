@@ -4,6 +4,8 @@ import { getServerClient } from "@/lib/supabase/server";
 import { listCourses } from "@/lib/queries";
 import { requirePermission } from "@/lib/permissions";
 import { getSystemSettings } from "@/lib/admin-queries";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { AdminNote, AdminPageHeader } from "@/components/admin/admin-ui";
 import { ExamPublisher } from "./exam-publisher";
 import { WeeklyExamPanel } from "./weekly-exam-panel";
@@ -51,8 +53,14 @@ export default async function ExamsAdminPage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl">
+      <Link
+        href="/admin/live-exams"
+        className="mb-1.5 inline-flex items-center gap-1 text-[0.6875rem] font-medium text-[var(--text-subtle)] hover:text-[var(--brand)]"
+      >
+        <ArrowLeft className="size-3" aria-hidden /> লাইভ এক্সাম ম্যানেজার
+      </Link>
       <AdminPageHeader
-        eyebrow="পরীক্ষা প্রকাশ"
+        eyebrow="দৈনিক ও সাপ্তাহিক জেনারেটর"
         title="ড্রাফট তৈরি করুন, যাচাই করে প্রকাশ করুন"
         description="প্রকাশের সময় সার্ভার নিজে যাচাই করে — যথেষ্ট যাচাইকৃত প্রশ্ন না থাকলে প্রকাশ আটকে যায়। প্রকাশিত প্রশ্নপত্র অপরিবর্তনীয়।"
         action={<Radio className="size-5 text-[var(--brand)]" aria-hidden />}

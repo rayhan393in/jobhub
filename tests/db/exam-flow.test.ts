@@ -295,12 +295,17 @@ describe("attempt lifecycle", () => {
 
     // Simulate the release instant passing.
     await actAsService(db);
+    // Move the clock forward by moving the exam: the freeze guard protects
+    // started exams, so this simulated time-travel uses the documented bypass.
+    // (session-scoped: PGlite autocommits, so `set local` would be discarded)
+    await db.query(`set jh.exam_freeze_bypass = 'on'`);
     await db.query(
       `update public.exam_schedules set ends_at = now() - interval '30 minutes',
         result_release_at = now() - interval '20 minutes', starts_at = now() - interval '200 minutes'
        where id = $1`,
       [scheduleId],
     );
+    await db.query(`reset jh.exam_freeze_bypass`);
     await db.query(`update public.results set is_released = true where attempt_id = $1`, [attemptId]);
 
     await actAs(db, STUDENT_A);

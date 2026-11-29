@@ -431,11 +431,13 @@ describe("scheduled exams", () => {
 
     // Publication must precede the start time; then the clock advances.
     await actAsService(db);
+    await db.query(`set jh.exam_freeze_bypass = 'on'`);
     await db.query(
       `update public.exam_schedules set starts_at = now() - interval '5 minutes',
          ends_at = now() + interval '30 minutes', result_release_at = now() + interval '45 minutes' where id=$1`,
       [liveId],
     );
+    await db.query(`reset jh.exam_freeze_bypass`);
 
     await actAs(db, student);
     const started = await rows<{ r: Record<string, unknown> }>(
@@ -463,6 +465,7 @@ describe("scheduled exams", () => {
 
     // Release the embargo and confirm the key becomes visible.
     await actAsService(db);
+    await db.query(`set jh.exam_freeze_bypass = 'on'`);
     await db.query(
       `update public.exam_schedules
          set starts_at = now() - interval '40 minutes',
@@ -471,6 +474,7 @@ describe("scheduled exams", () => {
        where id=$1`,
       [liveId],
     );
+    await db.query(`reset jh.exam_freeze_bypass`);
     await actAs(db, student);
     const released = await rows<{ r: Record<string, unknown> }>(
       db,

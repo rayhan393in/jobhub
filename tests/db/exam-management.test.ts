@@ -344,3 +344,42 @@ describe("students", () => {
     expect(visible).toHaveLength(1);
   });
 });
+
+describe("the clock-simulation bypass cannot rewrite a paper", () => {
+  it("still refuses question_count / total_marks / settings changes under bypass", async () => {
+    await actAsService(db);
+    const id = await makeSchedule({
+      status: "published",
+      startsAt: "2020-03-01T21:00:00+06:00",
+      endsAt: "2020-03-01T22:00:00+06:00",
+    });
+    await db.query(`set jh.exam_freeze_bypass = 'on'`);
+    try {
+      await expect(
+        db.query(`update public.exam_schedules set question_count = 50 where id=$1`, [id]),
+      ).rejects.toThrow(/bypass/);
+      await expect(
+        db.query(`update public.exam_schedules set settings = '{"x":1}'::jsonb where id=$1`, [id]),
+      ).rejects.toThrow(/bypass/);
+      // Timestamps alone are permitted, which is the only documented purpose.
+      await db.query(`update public.exam_schedules set ends_at = '2020-03-01T22:30:00+06:00' where id=$1`, [id]);
+    } finally {
+      await db.query(`reset jh.exam_freeze_bypass`);
+    }
+  });
+
+  it("is off by default, so the guard is the normal path", async () => {
+    await actAsService(db);
+    // An unset custom GUC reads as '' (not NULL) — the trigger treats anything
+    // other than 'on' as off, which is what makes the guard the default path.
+    const value = await scalar<string>(db, `select current_setting('jh.exam_freeze_bypass', true)`);
+    expect(value === "" || value === null || value === "off").toBe(true);
+    const frozenButChangeable = await (async () => {
+      const id = await makeSchedule({ status: "completed", startsAt: "2020-04-01T21:00:00+06:00", endsAt: "2020-04-01T22:00:00+06:00" });
+      return id;
+    })();
+    await expect(
+      db.query(`update public.exam_schedules set starts_at = '2020-04-05T21:00:00+06:00' where id=$1`, [frozenButChangeable]),
+    ).rejects.toThrow(/পরিবর্তন করা যাবে না/);
+  });
+});

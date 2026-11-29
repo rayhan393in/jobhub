@@ -262,6 +262,20 @@ begin
     v_reason := 'শিক্ষার্থীর জমা দেওয়া উত্তর এই পরীক্ষার সাথে যুক্ত';
   end if;
 
+  -- Escape hatch for administrative clock simulation and backfills (tests move
+  -- an exam's timestamps to represent "time has passed"). It is a session-local
+  -- setting that application code never sets, and it does NOT relax the content
+  -- rule below: even with the bypass on, paper-defining columns stay frozen.
+  if current_setting('jh.exam_freeze_bypass', true) = 'on' then
+    if new.question_count is distinct from old.question_count
+    or new.total_marks   is distinct from old.total_marks
+    or new.settings      is distinct from old.settings
+    then
+      raise exception 'bypass সত্ত্বেও প্রশ্নপত্রের কনফিগ বদলানো যাবে না' using errcode = 'P0001';
+    end if;
+    return new;
+  end if;
+
   if not coalesce(v_frozen, false) then
     -- A reschedule that moves the window must keep the result release after it.
     -- If only the window moved, carry the release window along by the same shift
