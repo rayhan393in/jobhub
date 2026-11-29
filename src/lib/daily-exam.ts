@@ -255,6 +255,49 @@ export function hasCriticalFailure(checks: ValidationCheck[]): boolean {
 // ---------------------------------------------------------------------------
 
 /**
+ * Per-block split of the daily paper, following the routine's own three slots.
+ *
+ * The approved 90-day plan gives each day exactly three blocks — P1 ২ ঘণ্টা,
+ * P2 ১ ঘণ্টা and P3 *or* P4 ৪৫ মিনিট. A 90:10 paper that only reads P1 and P2
+ * silently ignores the third block, so the student sits an exam over two thirds
+ * of what the routine told them to study. `BLOCK_WEIGHTS` mirrors those blocks
+ * by study time, so 100 questions split ৭০ / ২০ / ১০ and 70 PYQs split
+ * ৪৯ / ১৪ / ৭. Two blocks still get 90:10 through the same helper.
+ */
+export const BLOCK_WEIGHTS = [7, 2, 1] as const;
+
+export function splitAcrossBlocks(total: number, blocks: readonly number[] = BLOCK_WEIGHTS): number[] {
+  const weightSum = blocks.reduce((sum, weight) => sum + weight, 0);
+  if (weightSum <= 0 || total <= 0) return blocks.map(() => 0);
+  return largestRemainder(
+    blocks.map((weight) => (weight * total) / weightSum),
+    total,
+  );
+}
+
+/**
+ * Largest-remainder rounding: floor every share, then hand the leftover units
+ * to the largest remainders (ties to the earlier slot). Guarantees the result
+ * sums to `total` exactly, so a paper can never lose or gain a question.
+ */
+function largestRemainder(shares: number[], total: number): number[] {
+  const alloc = shares.map((share) => Math.floor(share));
+  const remainders = shares.map((share, index) => share - alloc[index]);
+  let left = total - alloc.reduce((sum, value) => sum + value, 0);
+  while (left > 0) {
+    let best = 0;
+    for (let index = 1; index < remainders.length; index += 1) {
+      if (remainders[index] > remainders[best]) best = index;
+    }
+    if (remainders[best] < 0) break;
+    alloc[best] += 1;
+    remainders[best] = -1;
+    left -= 1;
+  }
+  return alloc;
+}
+
+/**
  * Largest-remainder split of the PYQ quota across subject sections. Mirrors
  * the SQL in jh_build_paper_7030 exactly (ties resolve to the earlier
  * section), so the preview the admin sees is the split the builder enforces.
@@ -263,20 +306,10 @@ export function hasCriticalFailure(checks: ValidationCheck[]): boolean {
 export function splitPyqAcrossSections(sectionCounts: number[], pyqTotal: number): number[] {
   const total = sectionCounts.reduce((sum, count) => sum + count, 0);
   if (total <= 0 || pyqTotal <= 0) return sectionCounts.map(() => 0);
-  const shares = sectionCounts.map((count) => (count * pyqTotal) / total);
-  const alloc = shares.map((share) => Math.floor(share));
-  const remainders = shares.map((share, index) => share - alloc[index]);
-  let left = pyqTotal - alloc.reduce((sum, value) => sum + value, 0);
-  while (left > 0) {
-    let best = 0;
-    for (let index = 1; index < remainders.length; index += 1) {
-      if (remainders[index] > remainders[best]) best = index;
-    }
-    alloc[best] += 1;
-    remainders[best] = -1;
-    left -= 1;
-  }
-  return alloc;
+  return largestRemainder(
+    sectionCounts.map((count) => (count * pyqTotal) / total),
+    pyqTotal,
+  );
 }
 
 export type PyqAvailability = {
@@ -305,7 +338,18 @@ export function strict7030Checks(input: {
   pyqCount: number;
   practiceCount: number;
   sections: StrictSectionInput[];
+  /**
+   * `strict` (default) treats the PYQ quota as a hard floor: a shortfall blocks
+   * publishing, which is the right rule for a fixed-size archive.
+   *
+   * `fill` treats the quota as a *target*: when a subject's PYQ pool cannot
+   * cover its share, the difference is made up with approved practice questions
+   * from the same subject, so the day still has a full paper. Every shortfall is
+   * still reported — the ratio is shown as achieved, never as claimed.
+   */
+  pyqMode?: "strict" | "fill";
 }): ValidationCheck[] {
+  const pyqMode = input.pyqMode ?? "strict";
   const sectionSum = input.sections.reduce((sum, section) => sum + section.count, 0);
   const sumOk =
     input.pyqCount + input.practiceCount === input.questionCount &&
@@ -315,12 +359,21 @@ export function strict7030Checks(input: {
     .map((s) => `${s.label}: প্রস্তুত PYQ ${s.availability.pyq_ready}/${s.pyqNeed}`)
     .join(" · ");
   const pyqOk = input.sections.every((s) => s.availability.pyq_ready >= s.pyqNeed);
+  const pyqFilled = input.sections.map(
+    (s) => Math.min(s.pyqNeed, Math.max(0, s.availability.pyq_ready)),
+  );
+  const pyqAchieved = pyqFilled.reduce((sum, value) => sum + value, 0);
 
+  // In fill mode a section needs practice questions for everything its PYQ
+  // pool could not supply, so the practice requirement grows by the shortfall.
+  const practiceNeed = input.sections.map(
+    (s, index) => s.count - (pyqMode === "fill" ? pyqFilled[index] : s.pyqNeed),
+  );
   const practiceDetail = input.sections
-    .map((s) => `${s.label}: practice ${s.availability.practice_pool}/${s.count - s.pyqNeed}`)
+    .map((s, index) => `${s.label}: practice ${s.availability.practice_pool}/${practiceNeed[index]}`)
     .join(" · ");
   const practiceOk = input.sections.every(
-    (s) => s.availability.practice_pool >= s.count - s.pyqNeed,
+    (s, index) => s.availability.practice_pool >= practiceNeed[index],
   );
 
   const missingMeta = input.sections.reduce(
@@ -339,11 +392,15 @@ export function strict7030Checks(input: {
     },
     {
       rule: "২) যাচাইকৃত PYQ কোটা",
+      // In fill mode a shortfall is reported, not fatal — the paper still has
+      // to run today, just with a lower real PYQ share.
       ok: pyqOk,
-      critical: true,
+      critical: pyqMode === "strict",
       detail: pyqOk
         ? pyqDetail
-        : `${pyqDetail} — ঘাটতি practice প্রশ্ন দিয়ে পূরণ করা হবে না, প্রকাশ বন্ধ থাকবে`,
+        : pyqMode === "fill"
+          ? `${pyqDetail} — ঘাটতির ${input.pyqCount - pyqAchieved}টি একই বিষয়ের practice প্রশ্ন দিয়ে পূরণ হবে (এই পেপারে PYQ ${pyqAchieved}/${input.questionCount})`
+          : `${pyqDetail} — ঘাটতি practice প্রশ্ন দিয়ে পূরণ করা হবে না, প্রকাশ বন্ধ থাকবে`,
     },
     {
       rule: "৩) Practice কোটা",

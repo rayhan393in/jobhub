@@ -7,7 +7,7 @@ import {
   hasCriticalFailure,
   planSubject,
   resolveRotation,
-  splitNinetyTen,
+  splitAcrossBlocks,
   splitPyqAcrossSections,
   strict7030Checks,
   validateDailyPlan,
@@ -48,6 +48,7 @@ type DayContext = {
     pyq_count: number;
     practice_count: number;
     strict_pyq_validation: boolean;
+    pyq_mode: "strict" | "fill";
   };
   slots: RotationSlot[];
 };
@@ -93,6 +94,7 @@ async function loadContext(supabase: Supabase, courseId: string): Promise<DayCon
       pyq_count: config.pyq_count ?? 70,
       practice_count: config.practice_count ?? 30,
       strict_pyq_validation: Boolean(config.strict_pyq_validation),
+      pyq_mode: config.pyq_mode === "fill" ? "fill" : "strict",
     },
     slots: (slots ?? []) as RotationSlot[],
   };
@@ -203,13 +205,60 @@ async function subjectPools(
   };
 }
 
+/**
+ * Subjects in the day's third block (P3/P4), read from the *published* routine.
+ *
+ * The rotation tables only know P1 and P2, and deliberately so: the third
+ * block is P3 on days 1–61 and P4 on days 62–90, and on 26 of the P4 days it
+ * holds two subjects in one 45-minute slot. Hard-coding a third subject would
+ * therefore be wrong on most days; the routine is the only truthful source.
+ * Returns [] when the course's routine has no third block at all, in which case
+ * the paper stays on its two sections.
+ */
+async function routineThirdBlockSubjects(
+  supabase: Supabase,
+  courseId: string,
+  examDate: string,
+): Promise<string[]> {
+  const { data } = await supabase
+    .from("routines")
+    .select("subject_id")
+    .eq("course_id", courseId)
+    .eq("status", "published")
+    .eq("routine_date", examDate)
+    .like("slot_label", "P3/P4%");
+  const ids = new Set<string>();
+  for (const row of (data ?? []) as { subject_id: string | null }[]) {
+    if (row.subject_id) ids.add(row.subject_id);
+  }
+  return [...ids];
+}
+
+/** Course subject id → Bengali title, for admin-facing section labels. */
+async function subjectTitleMap(
+  supabase: Supabase,
+  courseId: string,
+): Promise<Map<string, string>> {
+  const { data } = await supabase
+    .from("subjects")
+    .select("id, title_bn")
+    .eq("course_id", courseId);
+  return new Map((data ?? []).map((row) => [row.id as string, row.title_bn as string]));
+}
+
+type StrictSection = {
+  subjectId: string;
+  titleBn: string;
+  count: number;
+  pyqNeed: number;
+  availability: PyqAvailability;
+};
+
 type StrictInfo = {
   pyqCount: number;
   practiceCount: number;
-  mainPyqNeed: number;
-  secondaryPyqNeed: number;
-  mainAvailability: PyqAvailability;
-  secondaryAvailability: PyqAvailability;
+  pyqMode: "strict" | "fill";
+  sections: StrictSection[];
 };
 
 type DailyPlan = {
@@ -218,8 +267,10 @@ type DailyPlan = {
   overridden: boolean;
   mainSubjectId: string;
   secondarySubjectId: string;
+  thirdSubjectId: string | null;
   mainPlan: SubjectPlan;
   secondaryPlan: SubjectPlan;
+  thirdPlan: SubjectPlan | null;
   items: { subject_id?: string; topic_id?: string; subtopic_id?: string; count: number }[];
   checks: ValidationCheck[];
   blocked: boolean;
@@ -244,32 +295,55 @@ async function buildDayPlan(
   if (!day) return { kind: "none" };
   if (day.kind === "grand") return { kind: "grand", position: day.position };
 
-  const { main, secondary } = splitNinetyTen(context.config.question_count);
-  const [mainTopics, secondaryTopics] = await Promise.all([
-    eligibleTopicIds(supabase, courseId, day.mainSubjectId, examDate, context.config.cumulative_revision),
-    eligibleTopicIds(supabase, courseId, day.secondarySubjectId, examDate, context.config.cumulative_revision),
-  ]);
-  const [mainPools, secondaryPools] = await Promise.all([
-    subjectPools(supabase, courseId, day.mainSubjectId, mainTopics),
-    subjectPools(supabase, courseId, day.secondarySubjectId, secondaryTopics),
+  // The paper follows the routine's own blocks: P1 ৭০, P2 ২০, P3/P4 ১০.
+  // The third block is read from the PUBLISHED routine for that date, because
+  // only the routine knows whether the day is a P3 day or a P4 day — and on 26
+  // of the plan's P4 days that block carries two subjects, so its 10 questions
+  // are shared between them rather than dropping one.
+  const thirdSubjects = await routineThirdBlockSubjects(supabase, courseId, examDate);
+  const blocks = splitAcrossBlocks(context.config.question_count);
+  const block3 = blocks[2] ?? 0;
+  const thirdCounts = splitAcrossBlocks(block3, thirdSubjects.length > 0
+    ? thirdSubjects.map(() => 1)
+    : [1]);
+
+  const sectionSeeds = [
+    { subjectId: day.mainSubjectId, count: blocks[0] ?? 0 },
+    { subjectId: day.secondarySubjectId, count: blocks[1] ?? 0 },
+    ...thirdSubjects.map((subjectId, index) => ({ subjectId, count: thirdCounts[index] ?? 0 })),
+  ].filter((section) => section.count > 0);
+
+  const [subjectTitles, planRows] = await Promise.all([
+    subjectTitleMap(supabase, courseId),
+    Promise.all(
+      sectionSeeds.map(async (section) => {
+        const topics = await eligibleTopicIds(
+          supabase, courseId, section.subjectId, examDate, context.config.cumulative_revision,
+        );
+        const pools = await subjectPools(supabase, courseId, section.subjectId, topics);
+        return {
+          ...section,
+          plan: planSubject(
+            section.subjectId, section.count, pools.topicPools,
+            pools.wholeSubject, context.config.allow_whole_subject_fallback,
+          ),
+        };
+      }),
+    ),
   ]);
 
-  const mainPlan = planSubject(
-    day.mainSubjectId, main, mainPools.topicPools,
-    mainPools.wholeSubject, context.config.allow_whole_subject_fallback,
-  );
-  const secondaryPlan = planSubject(
-    day.secondarySubjectId, secondary, secondaryPools.topicPools,
-    secondaryPools.wholeSubject, context.config.allow_whole_subject_fallback,
-  );
+  const mainPlan = planRows[0]?.plan as SubjectPlan;
+  const secondaryPlan = planRows[1]?.plan as SubjectPlan;
+  const thirdPlan = planRows[2]?.plan ?? null;
+  const thirdSubjectId = sectionSeeds[2]?.subjectId ?? null;
 
-  // Both subjects must belong to this course — override values are the only
+  // Every subject must belong to this course — override values are the only
   // way a foreign subject could sneak in, so verify them against the DB.
   const { count: subjectCount } = await supabase
     .from("subjects")
     .select("id", { count: "exact", head: true })
     .eq("course_id", courseId)
-    .in("id", [day.mainSubjectId, day.secondarySubjectId]);
+    .in("id", sectionSeeds.map((section) => section.subjectId));
 
   const checks = validateDailyPlan({
     questionCount: context.config.question_count,
@@ -277,45 +351,66 @@ async function buildDayPlan(
     secondaryPlan,
     mainSubjectId: day.mainSubjectId,
     secondarySubjectId: day.secondarySubjectId,
-    subjectsBelongToCourse: (subjectCount ?? 0) === 2,
+    subjectsBelongToCourse: (subjectCount ?? 0) === sectionSeeds.length,
     durationMinutes: context.config.duration_minutes,
     mix: context.config.difficulty_mix,
     startsInFuture,
   });
+
+  // The third block is a real part of the day: if the routine scheduled it but
+  // the paper could not cover it, say so rather than letting the totals hide it.
+  if (thirdSubjects.length > 0) {
+    const planned = planRows.slice(2).reduce((sum, row) => sum + row.plan.planned, 0);
+    checks.push({
+      rule: "P3/P4 ব্লক কাভারেজ",
+      ok: planned === block3,
+      critical: true,
+      detail:
+        planned === block3
+          ? `রুটিনের তৃতীয় ব্লকের ${planned}টি প্রশ্ন যোগ হয়েছে`
+          : `তৃতীয় ব্লকের ${block3}টির মধ্যে ${planned}টি প্রশ্নই যোগানো গেছে — ওই বিষয়ের পুল ছোট`,
+    });
+  }
 
   // Strict 70:30 mode — the 8-point checklist with REAL pool counts. A PYQ
   // shortfall blocks publishing; it is never patched over with practice
   // questions (master-prompt core rule).
   let strict: StrictInfo | null = null;
   if (context.config.strict_pyq_validation) {
-    const [mainPyqNeed, secondaryPyqNeed] = splitPyqAcrossSections(
-      [main, secondary], context.config.pyq_count,
+    const pyqNeeds = splitPyqAcrossSections(
+      sectionSeeds.map((section) => section.count), context.config.pyq_count,
     );
-    const mainScope = mainPlan.usedWholeSubjectFallback
-      ? [] : mainPlan.items.map((item) => item.topic_id).filter((id): id is string => Boolean(id));
-    const secondaryScope = secondaryPlan.usedWholeSubjectFallback
-      ? [] : secondaryPlan.items.map((item) => item.topic_id).filter((id): id is string => Boolean(id));
-    const [mainAvailability, secondaryAvailability] = await Promise.all([
-      sectionAvailability(supabase, courseId, day.mainSubjectId, mainScope),
-      sectionAvailability(supabase, courseId, day.secondarySubjectId, secondaryScope),
-    ]);
+    const sections: StrictSection[] = await Promise.all(
+      planRows.map(async (row, index) => {
+        const scope = row.plan.usedWholeSubjectFallback
+          ? [] : row.plan.items.map((item) => item.topic_id).filter((id): id is string => Boolean(id));
+        return {
+          subjectId: row.subjectId,
+          titleBn: subjectTitles.get(row.subjectId) ?? "বিষয়",
+          count: row.count,
+          pyqNeed: pyqNeeds[index] ?? 0,
+          availability: await sectionAvailability(supabase, courseId, row.subjectId, scope),
+        };
+      }),
+    );
     strict = {
       pyqCount: context.config.pyq_count,
       practiceCount: context.config.practice_count,
-      mainPyqNeed,
-      secondaryPyqNeed,
-      mainAvailability,
-      secondaryAvailability,
+      pyqMode: context.config.pyq_mode,
+      sections,
     };
     checks.push(
       ...strict7030Checks({
         questionCount: context.config.question_count,
         pyqCount: context.config.pyq_count,
         practiceCount: context.config.practice_count,
-        sections: [
-          { label: "মূল", count: main, pyqNeed: mainPyqNeed, availability: mainAvailability },
-          { label: "সহ", count: secondary, pyqNeed: secondaryPyqNeed, availability: secondaryAvailability },
-        ],
+        sections: sections.map((section, index) => ({
+          label: index === 0 ? `মূল (${section.titleBn})` : index === 1 ? `সহ (${section.titleBn})` : `তৃতীয় (${section.titleBn})`,
+          count: section.count,
+          pyqNeed: section.pyqNeed,
+          availability: section.availability,
+        })),
+        pyqMode: context.config.pyq_mode,
       }),
     );
   }
@@ -326,9 +421,11 @@ async function buildDayPlan(
     overridden: day.overridden,
     mainSubjectId: day.mainSubjectId,
     secondarySubjectId: day.secondarySubjectId,
+    thirdSubjectId,
     mainPlan,
     secondaryPlan,
-    items: [...mainPlan.items, ...secondaryPlan.items],
+    thirdPlan,
+    items: planRows.flatMap((row) => row.plan.items),
     checks,
     blocked: hasCriticalFailure(checks),
     strict,
@@ -424,6 +521,7 @@ export async function GET(request: Request) {
               ...plan,
               mainTitle: titleOf.get(plan.mainSubjectId) ?? "?",
               secondaryTitle: titleOf.get(plan.secondarySubjectId) ?? "?",
+              thirdTitle: plan.thirdSubjectId ? (titleOf.get(plan.thirdSubjectId) ?? "?") : null,
             }
           : plan,
       upcoming,
@@ -550,6 +648,11 @@ export async function POST(request: Request) {
       secondary_subject_id: plan.secondarySubjectId,
       main_count: plan.mainPlan.planned,
       secondary_count: plan.secondaryPlan.planned,
+      third_subject_id: plan.thirdSubjectId,
+      third_count: plan.thirdPlan?.planned ?? 0,
+      blocks: [plan.mainPlan, plan.secondaryPlan, plan.thirdPlan]
+        .filter((block): block is SubjectPlan => block !== null)
+        .map((block) => block.planned),
     },
     created_by: user.id,
   };
@@ -564,8 +667,9 @@ export async function POST(request: Request) {
   if (body.publish) {
     // jh_build_paper_with_mix flattens its composition and loses the section
     // split, so the daily exam uses the sectioned builder: exact per-subject
-    // counts (90:10 by construction), eligible-topic restriction per section,
-    // difficulty top-up only inside the section, loud failure when short.
+    // counts, eligible-topic restriction per section, difficulty top-up only
+    // inside the section, loud failure when short. Sections follow the
+    // routine's blocks — P1, P2, and the day's P3/P4 block when it exists.
     const sections = [
       {
         subject_id: plan.mainSubjectId,
@@ -577,15 +681,30 @@ export async function POST(request: Request) {
         count: plan.secondaryPlan.planned,
         topic_ids: plan.secondaryPlan.items.map((item) => item.topic_id).filter(Boolean),
       },
+      ...(plan.thirdSubjectId && plan.thirdPlan && plan.thirdPlan.planned > 0
+        ? [{
+            subject_id: plan.thirdSubjectId,
+            count: plan.thirdPlan.planned,
+            topic_ids: plan.thirdPlan.items.map((item) => item.topic_id).filter(Boolean),
+          }]
+        : []),
     ];
     // Strict mode uses the 70:30 builder: exact PYQ + practice totals, loud
     // P0001 with the real pool counts on any shortfall — never substituted.
-    const { data: paper, error } = plan.strict
-      ? await supabase.rpc("jh_build_paper_7030", {
+    // `fill` mode goes through the soft builder, which turns a PYQ shortfall
+    // into extra same-subject practice questions instead of an error. `strict`
+    // keeps the hard-fail builder with its real-count error message.
+    const strictInfo = plan.strict;
+    const builder: "jh_build_paper_sectioned" | "jh_build_paper_daily_soft" | "jh_build_paper_7030" =
+      !strictInfo
+        ? "jh_build_paper_sectioned"
+        : strictInfo.pyqMode === "fill" ? "jh_build_paper_daily_soft" : "jh_build_paper_7030";
+    const { data: paper, error } = strictInfo && builder !== "jh_build_paper_sectioned"
+      ? await supabase.rpc(builder, {
           p_course_id: body.courseId,
           p_sections: sections,
-          p_pyq_total: plan.strict.pyqCount,
-          p_practice_total: plan.strict.practiceCount,
+          p_pyq_total: strictInfo.pyqCount,
+          p_practice_total: strictInfo.practiceCount,
           p_title_en: titleBn,
           p_title_bn: titleBn,
           p_duration_minutes: context.config.duration_minutes,
@@ -632,6 +751,8 @@ export async function POST(request: Request) {
       secondary_subject_id: plan.secondarySubjectId,
       main_count: plan.mainPlan.planned,
       secondary_count: plan.secondaryPlan.planned,
+      third_subject_id: plan.thirdSubjectId,
+      third_count: plan.thirdPlan?.planned ?? 0,
       mix: context.config.difficulty_mix,
     },
   });
@@ -642,6 +763,9 @@ export async function POST(request: Request) {
       date: body.date,
       main: { subjectId: plan.mainSubjectId, count: plan.mainPlan.planned },
       secondary: { subjectId: plan.secondarySubjectId, count: plan.secondaryPlan.planned },
+      third: plan.thirdSubjectId
+        ? { subjectId: plan.thirdSubjectId, count: plan.thirdPlan?.planned ?? 0 }
+        : null,
       checks: plan.checks,
       paperId,
       published: Boolean(paperId),
@@ -671,6 +795,7 @@ const patchSchema = z.discriminatedUnion("action", [
     pyqCount: z.number().int().min(0).max(200).optional(),
     practiceCount: z.number().int().min(0).max(200).optional(),
     strictPyqValidation: z.boolean().optional(),
+    pyqMode: z.enum(["strict", "fill"]).optional(),
   }),
   z.object({
     action: z.literal("override"),
@@ -721,6 +846,7 @@ export async function PATCH(request: Request) {
     if (body.pyqCount !== undefined) patch.pyq_count = body.pyqCount;
     if (body.practiceCount !== undefined) patch.practice_count = body.practiceCount;
     if (body.strictPyqValidation !== undefined) patch.strict_pyq_validation = body.strictPyqValidation;
+    if (body.pyqMode !== undefined) patch.pyq_mode = body.pyqMode;
 
     // Strict mode demands pyq + practice === total — verified on the MERGED
     // config (DB CHECK daily_exam_config_strict_sum is the backstop).

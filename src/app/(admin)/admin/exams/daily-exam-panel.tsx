@@ -19,13 +19,18 @@ type Availability = {
   practice_pool: number; missing_explanation: number;
 };
 
+type StrictSection = {
+  subjectId: string;
+  titleBn: string;
+  count: number;
+  pyqNeed: number;
+  availability: Availability;
+};
+
 type StrictInfo = {
   pyqCount: number;
   practiceCount: number;
-  mainPyqNeed: number;
-  secondaryPyqNeed: number;
-  mainAvailability: Availability;
-  secondaryAvailability: Availability;
+  sections: StrictSection[];
 };
 
 type DayPlan =
@@ -39,6 +44,9 @@ type DayPlan =
       secondarySubjectId: string;
       mainTitle: string;
       secondaryTitle: string;
+      thirdSubjectId?: string | null;
+      thirdTitle?: string | null;
+      thirdPlan?: { planned: number; requested: number; availableTotal: number; usedWholeSubjectFallback: boolean } | null;
       mainPlan: { planned: number; requested: number; availableTotal: number; usedWholeSubjectFallback: boolean };
       secondaryPlan: { planned: number; requested: number; availableTotal: number; usedWholeSubjectFallback: boolean };
       checks: Check[];
@@ -65,6 +73,7 @@ type Config = {
   pyq_count: number;
   practice_count: number;
   strict_pyq_validation: boolean;
+  pyq_mode: "strict" | "fill";
 };
 
 type Preview = {
@@ -176,6 +185,7 @@ export function DailyExamPanel({ courses, today }: { courses: Course[]; today: s
           pyqCount: configDraft.pyq_count,
           practiceCount: configDraft.practice_count,
           strictPyqValidation: configDraft.strict_pyq_validation,
+          pyqMode: configDraft.pyq_mode,
         }),
       });
       const payload = await response.json();
@@ -326,7 +336,7 @@ export function DailyExamPanel({ courses, today }: { courses: Course[]; today: s
           </div>
           <div className="mt-2 rounded-md border border-dashed border-[var(--border)] p-2">
             <p className="text-[0.625rem] font-semibold text-[var(--text)]">
-              PYQ : Practice অনুপাত (মাস্টার-স্পেক: ৭০ + ৩০ = ১০০, কঠোর)
+              PYQ : Practice অনুপাত (PYQ কোটা লক্ষ্য, ঘাটতি একই বিষয়ের practice দিয়ে পূরণ)
             </p>
             <div className="mt-1.5 flex flex-wrap items-end gap-2">
               <label className="block w-28">
@@ -341,10 +351,23 @@ export function DailyExamPanel({ courses, today }: { courses: Course[]; today: s
                   onChange={(e) => setConfigDraft({ ...configDraft, practice_count: Math.max(0, Number(e.target.value) || 0) })}
                   className="jh-input h-8 text-[0.75rem]" />
               </label>
+              <label className="block w-40">
+                <span className="mb-0.5 block text-[0.5625rem] text-[var(--text-subtle)]">PYQ ঘাটতিতে কী হবে</span>
+                <select
+                  value={configDraft.pyq_mode ?? "strict"}
+                  onChange={(e) =>
+                    setConfigDraft({ ...configDraft, pyq_mode: e.target.value as "strict" | "fill" })
+                  }
+                  className="jh-input h-8 text-[0.75rem]"
+                >
+                  <option value="strict">প্রকাশ বন্ধ (কঠোর)</option>
+                  <option value="fill">practice দিয়ে পূরণ</option>
+                </select>
+              </label>
               <label className="flex items-center gap-1.5 pb-1.5 text-[0.625rem] text-[var(--text-muted)]">
                 <input type="checkbox" checked={configDraft.strict_pyq_validation}
                   onChange={(e) => setConfigDraft({ ...configDraft, strict_pyq_validation: e.target.checked })} />
-                কঠোর যাচাই — PYQ ঘাটতিতে প্রকাশ বন্ধ, practice দিয়ে পূরণ কখনোই নয়
+                PYQ যাচাই চালু
               </label>
             </div>
             {strictSumBad ? (
@@ -421,33 +444,37 @@ export function DailyExamPanel({ courses, today }: { courses: Course[]; today: s
 
       {plan?.kind === "daily" ? (
         <>
-          {/* 90:10 preview */}
+          {/* block-wise preview: P1 / P2 / P3-P4, per the routine */}
           <div className="mt-2 rounded-lg border border-[var(--border)] p-2.5">
             <div className="flex flex-wrap items-center gap-1.5">
               <Badge tone="brand">স্লট {formatNumber(plan.position)}</Badge>
               {plan.overridden ? <Badge tone="warning">ম্যানুয়াল ওভাররাইড</Badge> : null}
               <Badge tone="success">মূল: {plan.mainTitle} — {formatNumber(plan.mainPlan.planned)}/{formatNumber(plan.mainPlan.requested)}</Badge>
               <Badge tone="neutral">সহ: {plan.secondaryTitle} — {formatNumber(plan.secondaryPlan.planned)}/{formatNumber(plan.secondaryPlan.requested)}</Badge>
+              {plan.thirdTitle && plan.thirdPlan ? (
+                <Badge tone="neutral">
+                  P3/P4: {plan.thirdTitle} — {formatNumber(plan.thirdPlan.planned)}/{formatNumber(plan.thirdPlan.requested)}
+                </Badge>
+              ) : null}
               {plan.strict ? (
                 <Badge
-                  tone={
-                    plan.strict.mainAvailability.pyq_ready >= plan.strict.mainPyqNeed &&
-                    plan.strict.secondaryAvailability.pyq_ready >= plan.strict.secondaryPyqNeed
-                      ? "success"
-                      : "danger"
-                  }
+                  tone={plan.strict.sections.every((s) => s.availability.pyq_ready >= s.pyqNeed) ? "success" : "danger"}
                 >
-                  PYQ প্রস্তুত: মূল {formatNumber(plan.strict.mainAvailability.pyq_ready)}/{formatNumber(plan.strict.mainPyqNeed)} · সহ{" "}
-                  {formatNumber(plan.strict.secondaryAvailability.pyq_ready)}/{formatNumber(plan.strict.secondaryPyqNeed)}
+                  PYQ প্রস্তুত:{" "}
+                  {plan.strict.sections
+                    .map((s) => `${s.titleBn} ${formatNumber(s.availability.pyq_ready)}/${formatNumber(s.pyqNeed)}`)
+                    .join(" · ")}
                 </Badge>
               ) : null}
             </div>
-            {plan.strict &&
-            (plan.strict.mainAvailability.pyq_missing_meta > 0 ||
-              plan.strict.secondaryAvailability.pyq_missing_meta > 0) ? (
+            {plan.strict && plan.strict.sections.some((s) => s.availability.pyq_missing_meta > 0) ? (
               <p className="mt-1.5 rounded-md bg-amber-50 px-2 py-1.5 text-[0.625rem] font-medium text-amber-800 dark:bg-amber-500/10 dark:text-amber-300">
-                মেটাডাটা-অসম্পূর্ণ PYQ: মূল বিষয়ে {formatNumber(plan.strict.mainAvailability.pyq_missing_meta)}টি, সহ-বিষয়ে{" "}
-                {formatNumber(plan.strict.secondaryAvailability.pyq_missing_meta)}টি — পরীক্ষার নাম, সাল, ধরন ও উৎস পূরণ করলেই এগুলো PYQ কোটায় গণনা হবে।
+                মেটাডাটা-অসম্পূর্ণ PYQ:{" "}
+                {plan.strict.sections
+                  .filter((s) => s.availability.pyq_missing_meta > 0)
+                  .map((s) => `${s.titleBn}-এ ${formatNumber(s.availability.pyq_missing_meta)}টি`)
+                  .join(", ")}{" "}
+                — পরীক্ষার নাম, সাল, ধরন ও উৎস পূরণ করলেই এগুলো PYQ কোটায় গণনা হবে।
                 এগুলো কখনো practice প্রশ্ন দিয়ে প্রতিস্থাপন করা হয় না।
               </p>
             ) : null}
