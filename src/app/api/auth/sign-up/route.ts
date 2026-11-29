@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { fromZodError, fail } from "@/lib/api";
 import { signUpSchema } from "@/lib/validation";
-import { isSupabaseConfigured, supabaseEnv, hasServiceRole } from "@/lib/supabase/env";
+import { isSupabaseConfigured, supabaseEnv, hasPrivilegedKey } from "@/lib/supabase/env";
 import { getServerClient } from "@/lib/supabase/server";
 import { getAdminClient } from "@/lib/supabase/admin";
 
@@ -62,9 +62,9 @@ export async function POST(request: Request) {
   // V7 multi-course onboarding: resolve the selected slugs to published
   // courses and enroll the new account server-side. The caller has no
   // session yet (email confirmation may be pending), so this uses the
-  // service-role client — inputs are validated and scoped to the new user.
+  // privileged client — inputs are validated and scoped to the new user.
   const requestedSlugs = [...new Set([...(body.courses ?? []), body.targetCourse].filter(Boolean))] as string[];
-  if (data.user && requestedSlugs.length > 0 && hasServiceRole) {
+  if (data.user && requestedSlugs.length > 0 && hasPrivilegedKey) {
     try {
       const admin = getAdminClient();
       const { data: courseRows } = await admin
