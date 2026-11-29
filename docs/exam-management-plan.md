@@ -186,8 +186,8 @@ data shown next to the recommendation.
 | Step | Module | Status |
 |---|---|---|
 | 1 | **Routine Manager** | ✅ shipped, live (#46) |
-| 2 | **Live Exam Manager** | next |
-| 3 | **Exam Automation** | after 2 |
+| 2 | **Live Exam Manager** | ✅ shipped (`d3f344b`), migration applied |
+| 3 | **Exam Automation** | next |
 | 4 | **Performance & Analytics** | after 3 |
 | — | Student dashboard integration | with each step |
 | — | Sidebar group + shared course context | step 2 |
@@ -246,7 +246,30 @@ data shown next to the recommendation.
 - **No deletion of anything with an attempt** (12 attempts, 12 results live).
 - **No `scheduled`/`live` rows in the DB** — derived from the window.
 
-## 5. Small defects this audit already found (fixed as part of step 2)
+## 5. Step 2 outcome (what actually shipped)
+
+- `exam_schedules` gained `archived` + `archived_at`, `source_plan_id`,
+  `source_routine_day`, `config_version`, `sync_status`, `generated_by_rule_id`.
+  **Production verified after applying**: 25 schedules, 13 papers, 12 attempts,
+  12 results and 478 routines all unchanged.
+- `jh_guard_exam_freeze()` and `jh_guard_exam_delete()` are installed on
+  `exam_schedules`. Both are attacked directly by 24 database tests.
+- `/admin/live-exams` (registry + templates + create wizard), API at
+  `/api/admin/live-exams`, `/api/admin/exam-templates`,
+  `/api/admin/live-exams/availability`.
+- The production daily/weekly generator moved to `/admin/live-exams/daily`.
+  `/admin/exams` and `/admin/schedules` were removed and all links repointed —
+  one exam screen instead of three. (`/api/admin/exams` is untouched because the
+  moved publisher still calls it.)
+- Sidebar group is live with routine manager, live exam manager and analytics.
+  Automation is deliberately **not** linked yet: a nav item to a page that does
+  not exist is a dead link.
+
+### Still open (step 3 and 4)
+
+Automation rules engine + sync runner + its dashboard; Performance & Analytics.
+
+### Small defects this audit already found (fixed as part of step 2)
 
 - `daily-exam` POST defaults `startTime` to `21:00`; the reference design shows a
   5 PM exam. Make it configurable per course with 21:00 kept as the default for
