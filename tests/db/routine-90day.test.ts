@@ -186,3 +186,71 @@ describe("90-day BCS routine", () => {
     expect((await snapshot(db as never)).rows).toBe(296);
   });
 });
+
+describe("90-day BCS routine · plan binding", () => {
+  it("binds every imported day to the course plan and derives the plan's span", async () => {
+    const db = await createDatabase();
+    await migrate(db);
+    await db.exec(SQL);
+
+    const { rows: plans } = await db.query<{
+      status: string;
+      start_date: string | null;
+      end_date: string | null;
+      duration_days: number;
+      bound: number;
+      days: number;
+    }>(`
+      select p.status, p.start_date::text, p.end_date::text, p.duration_days,
+             (select count(*)::int from public.routines r where r.plan_id = p.id) as bound,
+             (select count(distinct r.routine_date)::int from public.routines r where r.plan_id = p.id) as days
+        from public.routine_plans p
+        join public.courses c on c.id = p.course_id
+       where c.slug = 'bcs'
+    `);
+
+    expect(plans).toHaveLength(1);
+    // 296 sessions over 90 days, none of them left unbound — an unbound row is
+    // invisible to the student planner, which is the whole bug this guards.
+    expect(plans[0]).toMatchObject({
+      status: "published",
+      start_date: "2026-11-28",
+      end_date: "2027-02-25",
+      duration_days: 90,
+      bound: 296,
+      days: 90,
+    });
+
+    const { rows: unbound } = await db.query<{ n: number }>(`
+      select count(*)::int as n
+        from public.routines r join public.courses c on c.id = r.course_id
+       where c.slug = 'bcs' and r.plan_id is null
+    `);
+    expect(unbound[0].n).toBe(0);
+  });
+
+  it("creates a plan when the course has none, and stays idempotent", async () => {
+    const db = await createDatabase();
+    await migrate(db);
+    await db.exec(`reset role; delete from public.routine_plans;`);
+    await db.exec(SQL);
+
+    const { rows: first } = await db.query<{ id: string; start_date: string; days: number }>(`
+      select p.id, p.start_date::text, p.duration_days as days
+        from public.routine_plans p join public.courses c on c.id = p.course_id
+       where c.slug = 'bcs'
+    `);
+    expect(first).toHaveLength(1);
+    expect(first[0].start_date).toBe("2026-11-28");
+    expect(first[0].days).toBe(90);
+
+    // A second import must reuse the same plan, not mint a duplicate.
+    await db.exec(SQL);
+    const { rows: second } = await db.query<{ id: string; start_date: string; days: number }>(`
+      select p.id, p.start_date::text, p.duration_days as days
+        from public.routine_plans p join public.courses c on c.id = p.course_id
+       where c.slug = 'bcs'
+    `);
+    expect(second).toEqual(first);
+  });
+});
