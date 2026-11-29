@@ -89,9 +89,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
       { href: "/admin/routines", label: "রুটিন ম্যানেজার", icon: CalendarDays, permission: "routine.manage", hint: "কোর্সভিত্তিক স্টাডি প্ল্যান" },
       { href: "/admin/live-exams", label: "লাইভ এক্সাম ম্যানেজার", icon: CalendarClock, permission: "exam.publish", hint: "পরীক্ষা তৈরি · সময়সূচি · প্রকাশ" },
       { href: "/admin/exam-automation", label: "এক্সাম অটোমেশন", icon: Wand2, permission: "exam.publish", hint: "রুটিন → পরীক্ষা · অনুমোদন · ইতিহাস" },
-      // পারফরম্যান্স ও অ্যানালিটিক্স মডিউলটি এখনো তৈরি হয়নি, তাই সেখানে লিংক
-      // দেওয়া হচ্ছে না — মৃত লিংক তৈরি করা যাবে না।
-      { href: "/admin/analytics", label: "পারফরম্যান্স ও অ্যানালিটিক্স", icon: ChartNoAxesColumn, permission: "analytics.view", hint: "শিক্ষার্থী · টপিক · ফলাফল" },
+      { href: "/admin/performance", label: "পারফরম্যান্স ও অ্যানালিটিক্স", icon: ChartNoAxesColumn, permission: "analytics.view", hint: "শিক্ষার্থী · টপিক · ফলাফল · রিপোর্ট" },
     ],
   },
 ];
@@ -99,7 +97,8 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
 /**
  * The flat navigation. The five rows that moved into ADMIN_NAV_GROUPS —
  * /admin/routines, /admin/exams, /admin/schedules, /admin/attempts,
- * /admin/study-routine, /admin/analytics — keep working; this is a navigation
+ * /admin/study-routine, /admin/analytics — keep working (/admin/analytics now
+ * redirects into /admin/performance); this is a navigation
  * change, not a routing change.
  */
 export const ADMIN_NAV: AdminNavItem[] = [
@@ -268,7 +267,7 @@ export function AdminShell({
             <p className="mt-1.5 text-[0.6875rem] font-bold leading-snug text-white">Build a Better Future</p>
             <p className="text-[0.5625rem] text-violet-200/80">with JobHub</p>
             <Link
-              href="/admin/analytics"
+              href="/admin/performance"
               className="mt-2 inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[0.625rem] font-bold text-[#241b63] transition hover:bg-violet-50"
             >
               View Analytics →

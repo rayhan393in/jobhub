@@ -19,6 +19,7 @@ const MODULES = [
   { href: "/admin/routines", page: "src/app/(admin)/admin/routines/page.tsx" },
   { href: "/admin/live-exams", page: "src/app/(admin)/admin/live-exams/page.tsx" },
   { href: "/admin/exam-automation", page: "src/app/(admin)/admin/exam-automation/page.tsx" },
+  { href: "/admin/performance", page: "src/app/(admin)/admin/performance/page.tsx" },
 ];
 
 describe("routine & exam management navigation", () => {
@@ -32,7 +33,7 @@ describe("routine & exam management navigation", () => {
   it("keeps all four modules inside one group", () => {
     const source = read(NAV);
     const group = source.slice(source.indexOf('key: "routine-exam"'), source.indexOf("];", source.indexOf('key: "routine-exam"')));
-    for (const href of ["/admin/routines", "/admin/live-exams", "/admin/exam-automation"]) {
+    for (const href of ["/admin/routines", "/admin/live-exams", "/admin/exam-automation", "/admin/performance"]) {
       expect(group).toContain(href);
     }
   });
