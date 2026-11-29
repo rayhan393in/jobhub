@@ -227,12 +227,16 @@ data shown next to the recommendation.
 5. Tests: topic change → pending review; date change → reschedule per policy;
    started/completed → untouched; duplicate generation impossible.
 
-### Step 4 — Performance & Analytics
+### Step 4 — Performance & Analytics (shipped — see §7)
 
 1. `jh_student_performance(course, plan)`, `jh_topic_performance(...)`,
    `jh_exam_performance(...)` SQL functions (security definer, permission-checked).
-2. Recommendation rules with an explicit threshold setting.
+   **Done**, plus `jh_routine_progress` and `jh_my_performance` for the student.
+2. Recommendation rules with an explicit threshold setting. **Done** in
+   `src/lib/analytics/recommendations.ts` — 8 rules, every one reporting the
+   measured value AND the threshold it crossed.
 3. `/admin/performance` — overview, students, topics, exams, routine progress.
+   **Done**, plus `/admin/performance/report` (print → PDF) and five CSV exports.
 4. CSV/PDF export from the same data.
 
 ---
@@ -342,3 +346,72 @@ admin creates a rule. That is the intended safe default.
 
 Step 4 — Performance & Analytics. The sidebar row stays out until that page
 exists.
+
+## 7. Step 4 outcome (what actually shipped)
+
+Migration `20261224000000_performance_analytics.sql` — **applied to production**:
+
+| object | what it measures |
+| --- | --- |
+| `jh_assert_analytics(uuid)` | the permission gate every aggregate calls first |
+| `jh_student_performance(course, plan?)` | per-student attempts, avg/best/worst score, accuracy, duration, score series, routine days done vs the plan's real day count |
+| `jh_topic_performance(course, plan?)` | accuracy per topic **from answer rows only**, plus routine coverage for that topic |
+| `jh_exam_performance(course)` | per-exam participants, submissions, averages, pass rate (half marks), from real attempts |
+| `jh_routine_progress(course)` | per-plan completion (of recorded days) and adoption (of the whole plan) |
+| `jh_my_performance(course)` | the caller's own numbers; **takes no user id** — it reads `auth.uid()` |
+
+**A pre-existing production defect this module exposed and repaired.** The tests
+failed on `permission denied for table routine_progress` and it turned out to be
+real: `routine_progress` had RLS policies for students but `authenticated` was
+never GRANTed the table privileges those policies govern, and a policy cannot
+grant a privilege. So `POST /api/routines/progress` had never been able to save
+a tick and the 90-day tracker always read back empty — confirmed by production
+holding **0 rows**. The migration grants `select, insert, update` to
+`authenticated`, which is exactly what the existing policies already restrict to
+the student's own rows. Nothing is widened beyond that.
+
+Two schema facts the tests forced into the open, both now encoded in the SQL:
+
+- `routine_progress.plan_id` references **`student_routines`**, not
+  `routine_plans`, and the two are mutually exclusive by constraint. Progress on
+  a published plan therefore attaches through `routine_id`; every function joins
+  through `routines`.
+- the "completed" status is `'done'`, not `'completed'`.
+
+Application layer:
+
+- `src/lib/analytics/recommendations.ts` — 8 rule-based checks (`weak_topic`,
+  `content_gap`, `low_exam_accuracy`, `low_adoption`, `no_attempts`,
+  `disengaging_student`, `strong_topic`, `insufficient_data`) plus
+  `courseHealth()` whose component weights are printed on screen. No model, no
+  prediction: a rule fires on a stated threshold and reports the measured value.
+- `GET /api/admin/performance` and `GET /api/admin/performance/export?type=`
+  (5 CSV reports, UTF-8 BOM so Bengali survives Excel). Both read the same SQL
+  functions, so a download cannot disagree with the screen.
+- `/admin/performance` — six tabs (overview, students, topics, exams, routine,
+  recommendations), course + optional plan scope.
+- `/admin/performance/report` — an A4 print sheet: the PDF path is the browser's
+  own print-to-PDF, which keeps Bengali shaping intact where a canvas PDF
+  renderer would not.
+- `/my-performance` — the student's view, scoped by `auth.uid()` inside the
+  function. Only **released** results are counted.
+- `/admin/analytics` now redirects to `/admin/performance`; the sidebar row moved
+  into the group, so the group finally has all four modules.
+
+Tests: `tests/db/performance-analytics.test.ts` (13 — exact arithmetic over a
+known fixture, course isolation, unreleased results excluded, students refused
+course-wide aggregates, anon refused everywhere, unknown course rejected) and
+`tests/unit/recommendations.test.ts` (17 — each rule fires at its threshold and
+stays silent one step away).
+
+Production verified after applying: 25 schedules, 12 attempts, 12 results,
+478 routines — **unchanged**. Real BCS data is visible through the functions:
+11 submitted attempts, 2 students, avg score 15.14, best 55.50.
+
+### Still open
+
+- Routine progress reads 0 because the GRANT only takes effect from now on;
+  students have to tick days before the routine panels are non-empty. That is an
+  honest empty state, not a bug.
+- CSV + print-to-PDF only. A server-rendered PDF binary was deliberately not
+  added (Bengali shaping, and no PDF dependency in the project).
