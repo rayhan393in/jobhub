@@ -949,4 +949,71 @@ on conflict (course_id, kind, routine_date, subject_id, topic_id, slot_label) do
       archived_at = null,
       updated_at = now();
 
+-- ---------------------------------------------------------------------------
+-- Bind the freshly written days to the course's routine plan.
+--
+-- Importing the rows alone is not enough: the student planner reads a PLAN,
+-- not loose sessions. Without this step the plan keeps `start_date NULL` and
+-- zero linked sessions, so the page computes "Day ০ / ৯০" and "০%" while the
+-- admin manager happily counts 90 days of imported rows — the exact split that
+-- made the two views disagree.
+--
+-- Dates and duration are DERIVED from the rows just inserted, never typed, so a
+-- re-import of a changed plan moves the plan's span with it.
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_plan_id uuid;
+  v_course_id uuid;
+  v_first date;
+  v_last date;
+  v_days integer;
+begin
+  select id into v_course_id from public.courses where slug = 'bcs';
+  if v_course_id is null then
+    return;
+  end if;
+
+  select p.id into v_plan_id
+    from public.routine_plans p
+   where p.course_id = v_course_id
+   order by p.created_at
+   limit 1;
+
+  -- A course can legitimately have no plan row yet; create one rather than
+  -- silently leaving the imported days unbound.
+  if v_plan_id is null then
+    insert into public.routine_plans
+      (course_id, title_bn, title_en, description_bn, duration_days, level, status)
+    values
+      (v_course_id, 'BCS প্রিলিমিনারি ৯০ দিনের রুটিন', 'BCS Preliminary 90-day routine',
+       'P1 + P2 + P3 অথবা P4 — প্রতিদিন তিনটি স্লট, ৩ ঘণ্টা ৪৫ মিনিট।',
+       90, 'standard', 'draft')
+    returning id into v_plan_id;
+  end if;
+
+  update public.routines r
+     set plan_id = v_plan_id
+   where r.course_id = v_course_id
+     and r.status = 'published'
+     and r.plan_id is null;
+
+  select min(r.routine_date), max(r.routine_date), count(distinct r.routine_date)
+    into v_first, v_last, v_days
+    from public.routines r
+   where r.plan_id = v_plan_id;
+
+  if v_first is null then
+    return;
+  end if;
+
+  update public.routine_plans p
+     set start_date = v_first,
+         end_date = v_last,
+         duration_days = case when v_days between 1 and 400 then v_days else p.duration_days end,
+         status = 'published',
+         published_at = coalesce(p.published_at, now())
+   where p.id = v_plan_id;
+end $$;
+
 drop table if exists public.jh_r90_stage;
