@@ -4,9 +4,36 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  BookCopy, Calculator, CalendarClock, CalendarDays, ChartNoAxesColumn, ChevronDown, ChevronLeft, ClipboardCheck,
-  Columns3, FileCheck2, FileUp, GitMerge, GraduationCap, Home, Landmark, LayoutDashboard, Lock, Menu, Network, PenLine,
-  Rocket, ScrollText, Search, Settings, ShieldCheck, Sparkles, UserCog, Users, X,
+  BookCopy,
+  Calculator,
+  CalendarClock,
+  CalendarDays,
+  ChartNoAxesColumn,
+  ChevronDown,
+  ChevronLeft,
+  ClipboardCheck,
+  Columns3,
+  FileCheck2,
+  FileUp,
+  GitMerge,
+  GraduationCap,
+  Home,
+  Landmark,
+  LayoutDashboard,
+  Lock,
+  Menu,
+  Network,
+  PenLine,
+  Rocket,
+  ScrollText,
+  Search,
+  Settings,
+  ShieldCheck,
+  Sparkles,
+  UserCog,
+  Users,
+  Wand2,
+  X,
 } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { cn } from "@/lib/cn";
@@ -61,8 +88,9 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     items: [
       { href: "/admin/routines", label: "রুটিন ম্যানেজার", icon: CalendarDays, permission: "routine.manage", hint: "কোর্সভিত্তিক স্টাডি প্ল্যান" },
       { href: "/admin/live-exams", label: "লাইভ এক্সাম ম্যানেজার", icon: CalendarClock, permission: "exam.publish", hint: "পরীক্ষা তৈরি · সময়সূচি · প্রকাশ" },
-      // এক্সাম অটোমেশন ও পারফরম্যান্স মডিউল দুটি এখনো তৈরি হয়নি, তাই এখানে
-      // লিংক দেওয়া হচ্ছে না — মৃত লিংক তৈরি করা যাবে না।
+      { href: "/admin/exam-automation", label: "এক্সাম অটোমেশন", icon: Wand2, permission: "exam.publish", hint: "রুটিন → পরীক্ষা · অনুমোদন · ইতিহাস" },
+      // পারফরম্যান্স ও অ্যানালিটিক্স মডিউলটি এখনো তৈরি হয়নি, তাই সেখানে লিংক
+      // দেওয়া হচ্ছে না — মৃত লিংক তৈরি করা যাবে না।
       { href: "/admin/analytics", label: "পারফরম্যান্স ও অ্যানালিটিক্স", icon: ChartNoAxesColumn, permission: "analytics.view", hint: "শিক্ষার্থী · টপিক · ফলাফল" },
     ],
   },

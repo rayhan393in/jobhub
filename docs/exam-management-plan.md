@@ -212,12 +212,17 @@ data shown next to the recommendation.
 6. Student side: `/exams` gains routine-linked badges and hides archived.
 7. Tests: status machine, freeze trigger (DB), availability gate, course isolation.
 
-### Step 3 — Exam Automation
+### Step 3 — Exam Automation (shipped — see §6)
 
-1. Rules CRUD (`exam_generation_rules`) + enable/disable.
-2. `POST /api/admin/exam-sync` — `plan` (preview) and `apply`, idempotent,
-   transactional, writing `exam_sync_logs`; "Run sync now".
+1. Rules CRUD (`exam_generation_rules`) + enable/disable. **Done**: rules are
+   edited from the dashboard (`save_rule`), per course and per plan.
+2. Sync runner — idempotent, transactional, writing `exam_sync_logs`; "Run sync
+   now". **Done** as `POST /api/admin/exam-automation` → `jh_apply_exam_sync`.
+   Note the endpoint is `/api/admin/exam-automation`, not `/exam-sync` as
+   planned: one route owns the module's reads and writes.
 3. Triggers on `routines` → write a pending sync marker (never mutate an exam).
+   **Done**: `jh_log_routine_change` (insert/update/delete) and
+   `jh_log_plan_change` (plan archived/unpublished).
 4. `/admin/exam-automation` — KPIs, rules, coverage, sync history, issues.
 5. Tests: topic change → pending review; date change → reschedule per policy;
    started/completed → untouched; duplicate generation impossible.
@@ -277,3 +282,63 @@ Automation rules engine + sync runner + its dashboard; Performance & Analytics.
 - `/admin/exams` loads 40 schedules with no course filter — 19 published daily
   exams make the weekly/draft ones hard to find.
 - `exam_schedules` duplicate-index error is surfaced raw; translate it.
+
+## 6. Step 3 outcome (what actually shipped)
+
+Migration `20261223000000_exam_automation.sql` — **applied to production**:
+
+| object | what it does |
+| --- | --- |
+| `exam_sync_logs.status` | accepts `detected` (recorded, not yet decided) alongside the existing terminal states |
+| `jh_exam_is_frozen(uuid)` | the applier's readable pre-check; mirrors `jh_guard_exam_freeze()` |
+| `jh_log_routine_change()` + trigger on `routines` | records `day_created / date_changed / topic_changed / day_deleted` as `detected` rows. It never touches an exam. Note/status-only edits and courses with neither a rule nor a linked exam are ignored; a second edit of the same routine row does not stack a duplicate pending row |
+| `jh_log_plan_change()` + trigger on `routine_plans.status` | records `plan_archived` when a plan is archived or unpublished with a live, unfrozen exam |
+| `jh_apply_exam_sync(jsonb, uuid)` | one transaction, `for update` row locks, idempotent on terminal log status, idempotent `create_draft` on (plan, routine day), freezes instead of raising, returns `{applied, skipped, created, rescheduled, cancelled, frozen}` |
+
+Four defects were caught by the database tests **before** the module shipped:
+
+1. The `topic_changed` detector joined `topics.course_id`, which does not exist
+   (topics belong to subjects) — the trigger would have raised on every topic edit.
+2. `cancel_exam` wrote `sync_status = 'cancelled'`, which the
+   `exam_schedules_sync_status_check` constraint rejects.
+3. `mark_pending` sliced the status out of the action name (`substring … from 6`),
+   producing `pending` instead of `pending_review`.
+4. `jh_apply_exam_sync` is `security definer`; granting EXECUTE to
+   `authenticated` let any signed-in **student** run the applier. It now checks
+   `jh_has_permission('exam.publish')` itself and raises `42501` otherwise.
+
+Application layer:
+
+- `src/lib/exams/automation.ts` — the pure decision layer
+  (`resolveRule`, `wantsExamForDay`, `findLinkedExam`, `decideForChange`,
+  `planSync`, `computeCoverage`, `detectIssues`). Deciding in TypeScript keeps
+  the rules unit-testable; plpgsql only executes the decision.
+- `GET /api/admin/exam-automation?courseId=&planId=` — rules, the queue **with
+  the decision already computed** (so the admin sees the consequence before
+  approving), history, coverage measured against real plan day counts, and
+  issues. Frozen-ness comes from real `exam_attempts`, never from the clock alone.
+- `POST /api/admin/exam-automation` — `run | approve | dismiss | save_rule`, all
+  `exam.publish` + same-origin. `run` and `approve` share one write path; the
+  only difference is which log rows are in scope. A client-supplied `planId` is
+  verified against `routine_plans.course_id` before it is used.
+- `/admin/exam-automation` — three tabs (queue, rules, history), KPIs, coverage
+  rail, issues, per-plan status, and a rule editor where the question total is
+  derived from PYQ + practice so an impossible recipe cannot be typed in.
+- Sidebar: the automation row now exists in the "রুটিন ও পরীক্ষা ব্যবস্থাপনা"
+  group, because the page it points at exists.
+
+Tests: `tests/db/exam-automation.test.ts` (16 — detection, application,
+idempotency, freeze refusal, security), `tests/unit/exam-automation.test.ts`
+(38 — the decision layer), `tests/unit/exam-automation-route.test.ts` (8 — nav
+and route contract, including "no direct `exam_schedules` update from the API").
+
+Production verified after applying: 25 schedules (19 published), 13 papers,
+12 attempts, 12 results, 478 routines — **unchanged**. `exam_sync_logs` and
+`exam_generation_rules` are empty, which is correct: nothing has changed since
+the triggers went in, and no rule exists yet, so automation is inert until an
+admin creates a rule. That is the intended safe default.
+
+### Still open
+
+Step 4 — Performance & Analytics. The sidebar row stays out until that page
+exists.
