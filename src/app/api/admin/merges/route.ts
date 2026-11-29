@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { assertSameOrigin, requireApiPermission } from "@/lib/api";
 import { z } from "zod";
 import { getAdminClient } from "@/lib/supabase/admin";
+import { writeAudit } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -49,11 +50,10 @@ export async function POST(request: Request) {
   const now = new Date().toISOString();
 
   const audit = async (action: string, details: Record<string, unknown>) => {
-    await supabase.from("audit_logs").insert({
-      actor_id: user.id,
-      action,
-      entity_type: "taxonomy_merges",
-      entity_id: record.id,
+    await writeAudit(supabase, {
+      action: action,
+      entityType: "taxonomy_merges",
+      entityId: record.id,
       details: { kind: record.kind, member_ids: record.member_ids, ...details },
     });
   };

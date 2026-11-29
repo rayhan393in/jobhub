@@ -13,6 +13,7 @@ import {
   type ExamAction,
 } from "@/lib/exams/status";
 import { planDayNumber } from "@/lib/routines/plan";
+import { writeAudit } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -352,11 +353,10 @@ export async function POST(request: Request) {
       })
       .eq("id", schedule.id);
     if (error) return dbError(error);
-    await supabase.from("audit_logs").insert({
-      actor_id: user.id,
+    await writeAudit(supabase, {
       action: "exam.reschedule",
-      entity_type: "exam_schedule",
-      entity_id: schedule.id,
+      entityType: "exam_schedule",
+      entityId: schedule.id,
       details: { from: schedule.starts_at, to: startsAt, version: schedule.config_version + 1 },
     });
     return NextResponse.json({ ok: true, starts_at: startsAt, ends_at: endsAt });
@@ -392,11 +392,10 @@ export async function POST(request: Request) {
       .select("id")
       .single();
     if (error) return dbError(error);
-    await supabase.from("audit_logs").insert({
-      actor_id: user.id,
+    await writeAudit(supabase, {
       action: "exam.duplicate",
-      entity_type: "exam_schedule",
-      entity_id: data.id,
+      entityType: "exam_schedule",
+      entityId: data.id,
       details: { from: schedule.id },
     });
     return NextResponse.json({ ok: true, id: data.id }, { status: 201 });
@@ -432,11 +431,10 @@ export async function POST(request: Request) {
   const { error } = await supabase.from("exam_schedules").update(patch).eq("id", schedule.id);
   if (error) return dbError(error);
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: `exam.${body.action}`,
-    entity_type: "exam_schedule",
-    entity_id: schedule.id,
+    entityType: "exam_schedule",
+    entityId: schedule.id,
     details: { from: schedule.status, to: patch.status },
   });
 
@@ -584,20 +582,11 @@ async function createExam(
     .single();
   if (error) return dbError(error);
 
-  await supabase.from("audit_logs").insert({
-    actor_id: userId,
+  await writeAudit(supabase, {
     action: "exam.create",
-    entity_type: "exam_schedule",
-    entity_id: created.id,
-    details: {
-      source: body.source,
-      plan_id: body.planId ?? null,
-      routine_day: body.routineDay ?? null,
-      questions: body.questionCount,
-      pyq: body.pyqCount,
-      practice: body.practiceCount,
-      availability_ok: availability.ok,
-    },
+    entityType: "exam_schedule",
+    entityId: created.id,
+    details: { source: body.source, plan_id: body.planId ?? null, routine_day: body.routineDay ?? null, questions: body.questionCount, pyq: body.pyqCount, practice: body.practiceCount, availability_ok: availability.ok, },
   });
 
   return NextResponse.json({ ok: true, id: created.id, availability }, { status: 201 });
@@ -610,7 +599,7 @@ async function createExam(
 export async function DELETE(request: Request) {
   const guard = await requireApiPermissionSameOrigin(request, "exam.publish");
   if ("error" in guard) return guard.error;
-  const { user } = guard;
+  // The audit actor comes from the session inside jh_staff_write_audit().
 
   let body: { id: string };
   try {
@@ -635,11 +624,10 @@ export async function DELETE(request: Request) {
   const { error } = await supabase.from("exam_schedules").delete().eq("id", schedule.id);
   if (error) return dbError(error);
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: "exam.delete",
-    entity_type: "exam_schedule",
-    entity_id: schedule.id,
+    entityType: "exam_schedule",
+    entityId: schedule.id,
     details: { title: schedule.title_bn, status: schedule.status },
   });
 

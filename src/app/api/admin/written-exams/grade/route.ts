@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getServerClient } from "@/lib/supabase/server";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { fromDbError, assertSameOrigin, requireApiPermission } from "@/lib/api";
+import { writeAudit } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -142,11 +143,10 @@ export async function PATCH(request: Request) {
     if (error) return fromDbError(error);
   }
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: body.finalize ? "written_exam.finalize_grade" : "written_exam.grade",
-    entity_type: "written_attempts",
-    entity_id: body.attemptId,
+    entityType: "written_attempts",
+    entityId: body.attemptId,
     details: { graded_answers: body.grades.length, finalize: body.finalize },
   });
 

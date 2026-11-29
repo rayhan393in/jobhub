@@ -10,6 +10,7 @@ import {
   validateEvidenceCsv,
   type MatchedQuestion,
 } from "@/lib/evidence/validate";
+import { writeAudit } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -73,12 +74,11 @@ export async function POST(request: Request) {
   const supabase = getAdminClient();
 
   const audit = async (action: string, entityId: string | null, details: Record<string, unknown>) => {
-    await supabase.from("audit_logs").insert({
-      actor_id: user.id,
-      action,
-      entity_type: "evidence_records",
-      entity_id: entityId,
-      details,
+    await writeAudit(supabase, {
+      action: action,
+      entityType: "evidence_records",
+      entityId: entityId,
+      details: details,
     });
   };
 

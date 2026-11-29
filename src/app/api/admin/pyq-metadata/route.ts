@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getServerClient } from "@/lib/supabase/server";
 import { fromDbError, assertSameOrigin, requireApiPermission } from "@/lib/api";
+import { writeAudit } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -72,7 +73,7 @@ export async function PATCH(request: Request) {
   const ctx = await guard();
   if ("error" in ctx) return ctx.error;
   if (!assertSameOrigin(request)) return NextResponse.json({ error: "অবৈধ অনুরোধ।" }, { status: 403 });
-  const { user, supabase } = ctx;
+  const { supabase } = ctx;
 
   let body: z.infer<typeof patchSchema>;
   try {
@@ -116,11 +117,10 @@ export async function PATCH(request: Request) {
   const { error } = await supabase.from("questions").update(patch).eq("id", body.questionId);
   if (error) return fromDbError(error);
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: "pyq.metadata_backfill",
-    entity_type: "questions",
-    entity_id: body.questionId,
+    entityType: "questions",
+    entityId: body.questionId,
     details: { exam_name: body.examName, year: body.year, question_type: body.questionType, source_url: body.sourceUrl ?? null, source_ref: body.sourceRef ?? null },
   });
 

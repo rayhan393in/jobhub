@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getServerClient } from "@/lib/supabase/server";
 import { fromDbError, assertSameOrigin, requireApiPermission } from "@/lib/api";
+import { writeAudit } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -185,11 +186,10 @@ export async function POST(request: Request) {
   });
   if (error) return fromDbError(error);
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: "study_plan.generate",
-    entity_type: "study_plan_assignments",
-    entity_id: body.courseId,
+    entityType: "study_plan_assignments",
+    entityId: body.courseId,
     details: data,
   });
 
@@ -208,7 +208,7 @@ export async function PATCH(request: Request) {
   const ctx = await guard();
   if ("error" in ctx) return ctx.error;
   if (!assertSameOrigin(request)) return NextResponse.json({ error: "অবৈধ অনুরোধ।" }, { status: 403 });
-  const { user, supabase } = ctx;
+  const { supabase } = ctx;
 
   let body: z.infer<typeof patchSchema>;
   try {
@@ -291,11 +291,10 @@ export async function PATCH(request: Request) {
     });
   }
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: "study_plan.edit",
-    entity_type: "study_plan_assignments",
-    entity_id: body.assignmentId,
+    entityType: "study_plan_assignments",
+    entityId: body.assignmentId,
     details: patch,
   });
 
@@ -308,7 +307,7 @@ export async function DELETE(request: Request) {
   const ctx = await guard();
   if ("error" in ctx) return ctx.error;
   if (!assertSameOrigin(request)) return NextResponse.json({ error: "অবৈধ অনুরোধ।" }, { status: 403 });
-  const { user, supabase } = ctx;
+  const { supabase } = ctx;
 
   let body: z.infer<typeof deleteSchema>;
   try {
@@ -337,11 +336,10 @@ export async function DELETE(request: Request) {
     });
   }
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: "study_plan.delete",
-    entity_type: "study_plan_assignments",
-    entity_id: body.assignmentId,
+    entityType: "study_plan_assignments",
+    entityId: body.assignmentId,
     details: {},
   });
 

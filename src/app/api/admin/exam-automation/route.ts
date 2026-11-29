@@ -14,6 +14,7 @@ import {
   type GenerationRule,
   type LinkedExam,
 } from "@/lib/exams/automation";
+import { writeAudit } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -413,11 +414,10 @@ export async function POST(request: Request) {
       console.error("[exam-automation] rule save failed:", error.message);
       return NextResponse.json({ error: "নিয়ম সংরক্ষণ করা যায়নি।" }, { status: 500 });
     }
-    await supabase.from("audit_logs").insert({
-      actor_id: user.id,
+    await writeAudit(supabase, {
       action: "exam_automation.save_rule",
-      entity_type: "exam_generation_rule",
-      entity_id: (saved as { id?: string } | null)?.id ?? null,
+      entityType: "exam_generation_rule",
+      entityId: (saved as { id?: string } | null)?.id ?? null,
       details: { plan_id: rule.planId ?? null, policy: rule.generationPolicy, enabled: rule.isEnabled },
     });
     return NextResponse.json({ ok: true, rule: saved });
@@ -477,11 +477,10 @@ export async function POST(request: Request) {
       console.error("[exam-automation] dismiss failed:", error.message);
       return NextResponse.json({ error: "উপেক্ষা করা যায়নি।" }, { status: 500 });
     }
-    await supabase.from("audit_logs").insert({
-      actor_id: user.id,
+    await writeAudit(supabase, {
       action: "exam_automation.dismiss",
-      entity_type: "exam_sync_log",
-      entity_id: logRows[0].id,
+      entityType: "exam_sync_log",
+      entityId: logRows[0].id,
       details: { count: logRows.length, plan_id: body.planId ?? null, note: body.note ?? null },
     });
     return NextResponse.json({ ok: true, dismissed: logRows.length });
@@ -529,17 +528,11 @@ export async function POST(request: Request) {
 
   const result = (Array.isArray(data) ? data[0] : data) ?? {};
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: body.action === "approve" ? "exam_automation.approve" : "exam_automation.run",
-    entity_type: "exam_sync_log",
-    entity_id: logRows[0]?.id ?? null,
-    details: {
-      plan_id: body.planId ?? null,
-      changes: changes.length,
-      actions: outcome.actions.length,
-      result,
-    },
+    entityType: "exam_sync_log",
+    entityId: logRows[0]?.id ?? null,
+    details: { plan_id: body.planId ?? null, changes: changes.length, actions: outcome.actions.length, result, },
   });
 
   return NextResponse.json({ ok: true, ...result, summary: outcome.summary });

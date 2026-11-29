@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { fromDbError as dbErrorResponse, requireApiPermission } from "@/lib/api";
+import { writeAudit } from "@/lib/audit";
 
 /**
  * Routine sessions inside a plan — the day-wise builder's write path.
@@ -171,11 +172,10 @@ export async function POST(request: Request) {
       .single();
     if (error) return fromDbError(error, "সেশন যোগ করা যায়নি — একই দিনে একই স্লটে একই বিষয় ইতিমধ্যেই আছে কি?");
 
-    await supabase.from("audit_logs").insert({
-      actor_id: user.id,
+    await writeAudit(supabase, {
       action: "routine_session.create",
-      entity_type: "routines",
-      entity_id: data.id,
+      entityType: "routines",
+      entityId: data.id,
       details: { plan_id: plan.id, course_id: plan.course_id, date: body.session.routineDate },
     });
     return NextResponse.json({ id: data.id }, { status: 201 });
@@ -217,11 +217,10 @@ export async function POST(request: Request) {
     const { error } = await supabase.from("routines").insert(payload);
     if (error) return fromDbError(error, "দিন কপি করা যায়নি — লক্ষ্য তারিখের স্লট ইতিমধ্যেই পূর্ণ কি?");
 
-    await supabase.from("audit_logs").insert({
-      actor_id: user.id,
+    await writeAudit(supabase, {
       action: "routine_session.copy_day",
-      entity_type: "routine_plans",
-      entity_id: plan.id,
+      entityType: "routine_plans",
+      entityId: plan.id,
       details: { from: body.fromDate, to: body.toDate, sessions: payload.length },
     });
     return NextResponse.json({ copied: payload.length }, { status: 201 });
@@ -264,11 +263,10 @@ export async function POST(request: Request) {
       if (error) return fromDbError(error);
     }
 
-    await supabase.from("audit_logs").insert({
-      actor_id: user.id,
+    await writeAudit(supabase, {
       action: `routine_session.bulk_${body.op}`,
-      entity_type: "routine_plans",
-      entity_id: plan.id,
+      entityType: "routine_plans",
+      entityId: plan.id,
       details: { ids: ownedIds.length, day_offset: body.dayOffset ?? null },
     });
     return NextResponse.json({ affected: ownedIds.length });
@@ -285,11 +283,10 @@ export async function POST(request: Request) {
   if (body.action === "delete") {
     const { error } = await supabase.from("routines").delete().eq("id", session.id);
     if (error) return fromDbError(error);
-    await supabase.from("audit_logs").insert({
-      actor_id: user.id,
+    await writeAudit(supabase, {
       action: "routine_session.delete",
-      entity_type: "routines",
-      entity_id: session.id,
+      entityType: "routines",
+      entityId: session.id,
       details: { plan_id: session.plan_id, date: session.routine_date },
     });
     return NextResponse.json({ ok: true });
@@ -348,11 +345,10 @@ export async function POST(request: Request) {
   const { error } = await supabase.from("routines").update(update).eq("id", session.id);
   if (error) return fromDbError(error);
 
-  await supabase.from("audit_logs").insert({
-    actor_id: user.id,
+  await writeAudit(supabase, {
     action: "routine_session.update",
-    entity_type: "routines",
-    entity_id: session.id,
+    entityType: "routines",
+    entityId: session.id,
     details: update,
   });
   return NextResponse.json({ ok: true });

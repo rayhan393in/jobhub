@@ -400,8 +400,16 @@ describe("RLS isolation", () => {
 
   it("stops students from changing roles or reading audit logs", async () => {
     await actAs(db, STUDENT_A);
-    const auditVisible = await scalar<number>(db, `select count(*)::int from public.audit_logs`);
-    expect(auditVisible).toBe(0);
+    // The student may read only rows it is itself the actor of — which is none,
+    // because a student cannot write audit rows at all. Asserting "0" instead of
+    // "none of the admin's rows are visible" would have passed for the wrong
+    // reason (it also passes when the table is empty or unreadable).
+    const observable = await scalar<number>(
+      db,
+      `select count(*)::int from public.audit_logs where actor_id is distinct from $1`,
+      [STUDENT_A],
+    );
+    expect(observable).toBe(0);
     const message = await expectError(
       db.query(`update public.profiles set role_id = 'admin' where id = $1`, [STUDENT_A]),
       /own role/i,
