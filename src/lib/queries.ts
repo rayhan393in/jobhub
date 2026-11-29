@@ -1,7 +1,7 @@
 import "server-only";
 import { getServerClient } from "./supabase/server";
 import { getAdminClient } from "./supabase/admin";
-import { hasServiceRole } from "./supabase/env";
+import { hasPrivilegedKey } from "./supabase/env";
 import { flattenEmbeddedTitle } from "./postgrest";
 import { formatDate } from "./format";
 import type {
@@ -594,15 +594,15 @@ export async function isFirstAdminSeatOpen(): Promise<boolean> {
 }
 
 /**
- * Verified-question and subject counts per course. Uses the service-role client
+ * Verified-question and subject counts per course. Uses the privileged client
  * because `questions` is never readable by students directly; only aggregates
- * leave this function. Returns `{}` when the service role is not configured.
+ * leave this function. Returns `{}` when no privileged key is configured.
  */
 export async function getCourseCounts(): Promise<
   Record<string, { subjects: number; questions: number }>
 > {
   const counts: Record<string, { subjects: number; questions: number }> = {};
-  if (!hasServiceRole) return counts;
+  if (!hasPrivilegedKey) return counts;
   try {
     const admin = getAdminClient();
     const [{ data: subjects }, { data: questions }] = await Promise.all([

@@ -1,7 +1,7 @@
 import "server-only";
 import { getServerClient } from "./supabase/server";
 import { getAdminClient } from "./supabase/admin";
-import { hasServiceRole } from "./supabase/env";
+import { hasPrivilegedKey } from "./supabase/env";
 
 /** Bangladesh has been a fixed UTC+6 with no DST since 2010. */
 const DHAKA_OFFSET_MS = 6 * 60 * 60 * 1000;
@@ -446,7 +446,7 @@ export async function listAuditLogs(options: { limit?: number; action?: string }
 }
 
 export async function getSystemSettings(): Promise<Record<string, unknown>> {
-  if (!hasServiceRole) {
+  if (!hasPrivilegedKey) {
     const supabase = await getServerClient();
     if (!supabase) return {};
     const { data } = await supabase.from("system_settings").select("key, value");

@@ -270,13 +270,48 @@ Environment variables (Vercel → Project → Settings → Environment Variables
 | ------------------------------- | -------- | ---------------------------------------------------------- |
 | `NEXT_PUBLIC_SUPABASE_URL`      | yes      | `https://<ref>.supabase.co`                                |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | yes      | safe for the browser                                       |
-| `SUPABASE_SERVICE_ROLE_KEY`     | for uploads / maintenance | **secret**, bypasses RLS. Needed by written-exam uploads (`assertServerEnv`) and service-role admin reads |
+| `SUPABASE_SECRET_KEY`           | for admin modules | **secret** (`sb_secret_…`), bypasses RLS. Preferred privileged key. Not a JWT — hand it to supabase-js unchanged |
+| `SUPABASE_SERVICE_ROLE_KEY`     | legacy fallback | **secret** (`service_role` JWT), still honoured and overridden by `SUPABASE_SECRET_KEY`. Remove only after every environment is migrated |
 | `SUPABASE_DB_URL`               | no       | **secret**, used by the build-time migrator                |
 | `GEMINI_API_KEY`                | no       | enables `/admin/ai`; `/api/admin/ai-generate` returns 503 with a setup hint when missing |
 | `NEXT_PUBLIC_SITE_URL`          | no       | canonical URL for metadata and auth redirects              |
 
 The AI drafting tool is optional: without `GEMINI_API_KEY` the route fails
 cleanly with a Bangla setup message rather than a 500.
+
+### Privileged key migration (legacy JWT → `sb_secret_…`)
+
+Supabase is retiring the legacy `anon` / `service_role` JWT keys. The app reads
+`SUPABASE_SECRET_KEY` first and falls back to `SUPABASE_SERVICE_ROLE_KEY`, so
+either works and the switch is a value change, not a code change.
+
+The two kinds of key are **not** interchangeable at the header level:
+
+| Key          | Header(s) sent                                    |
+| ------------ | ------------------------------------------------- |
+| `service_role` JWT | `apikey` + `Authorization: Bearer <jwt>`  |
+| `sb_secret_…` | `apikey` only — it is not a JWT                  |
+
+`@supabase/supabase-js` still emits a Bearer for new-style keys and relies on a
+same-value compatibility exception; `src/lib/supabase/fetch.ts` drops that
+redundant header so the documented form is what leaves the server. Legacy keys
+are untouched, so both paths stay live during the switchover.
+
+Verify a deployment (read-only, never prints a key):
+
+```bash
+node scripts/verify-keys.mjs            # uses .env.local / the real environment
+node scripts/verify-keys.mjs --secret   # forces SUPABASE_SECRET_KEY
+```
+
+In production, `GET /api/admin/diagnostics` (admin session) reports whether a
+privileged key is configured, which variable supplied it, whether it is a new
+API key or a JWT, and whether a real query succeeds. It never returns the key.
+
+**Cutover order** (legacy keys keep working until then, so there is no downtime):
+set `SUPABASE_SECRET_KEY` → redeploy → check `/api/admin/diagnostics` → confirm
+no `service_role` traffic remains → only then delete `SUPABASE_SERVICE_ROLE_KEY`
+and deactivate the legacy keys in Supabase.
 
 Post-deploy check:
 
