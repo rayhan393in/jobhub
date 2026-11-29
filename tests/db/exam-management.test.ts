@@ -29,8 +29,6 @@ const STUDENT = uuid(961);
 
 let courseId: string;
 let otherCourseId: string;
-let subjectId: string;
-let topicId: string;
 
 async function makeSchedule(options: {
   status?: string;
@@ -88,8 +86,6 @@ beforeAll(async () => {
     db,
     `select id from public.courses where slug <> 'bcs' order by sort_order limit 1`,
   );
-  subjectId = await scalar<string>(db, `select id from public.subjects where course_id = $1 limit 1`, [courseId]);
-  topicId = await scalar<string>(db, `select id from public.topics where subject_id = $1 limit 1`, [subjectId]);
 });
 
 describe("schema", () => {
