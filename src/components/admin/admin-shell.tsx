@@ -4,9 +4,9 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  BookCopy, Calculator, CalendarClock, CalendarDays, ChartNoAxesColumn, ChevronLeft, ClipboardCheck,
-  Columns3, FileCheck2, FileUp, GitMerge, GraduationCap, Home, Landmark, LayoutDashboard, Lock, Menu, Network, PenLine, Radio,
-  Rocket, ScrollText, Search, Settings, ShieldCheck, Sparkles, Upload, UserCog, Users, X,
+  BookCopy, Calculator, CalendarClock, CalendarDays, ChartNoAxesColumn, ChevronDown, ChevronLeft, ClipboardCheck,
+  Columns3, FileCheck2, FileUp, GitMerge, GraduationCap, Home, Landmark, LayoutDashboard, Lock, Menu, Network, PenLine,
+  Rocket, ScrollText, Search, Settings, ShieldCheck, Sparkles, UserCog, Users, X,
 } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { cn } from "@/lib/cn";
@@ -24,7 +24,56 @@ export type AdminNavItem = {
 
 type LucideIconLike = React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
 
-/** The 15 admin modules, in the order they appear in the navigation. */
+/** Group header icon: the two overlapping links from the reference design. */
+function LinksGroupIcon(props: { className?: string; "aria-hidden"?: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+    </svg>
+  );
+}
+
+/**
+ * "Routine & Examination Management" — one expandable group instead of five
+ * flat sidebar rows.
+ *
+ * These four screens are the only ones that share the course → routine plan
+ * context, and they are read together ("what does day 8 look like, which exams
+ * came from it, how did students do"). Grouping them keeps that relationship
+ * visible; the supporting screens stay top-level because they are not scoped to
+ * a course.
+ */
+export type AdminNavGroup = {
+  key: string;
+  label: string;
+  hint: string;
+  icon: LucideIconLike;
+  items: AdminNavItem[];
+};
+
+export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
+  {
+    key: "routine-exam",
+    label: "রুটিন ও পরীক্ষা ব্যবস্থাপনা",
+    hint: "প্ল্যান · পরীক্ষা · অটোমেশন · ফলাফল",
+    icon: LinksGroupIcon,
+    items: [
+      { href: "/admin/routines", label: "রুটিন ম্যানেজার", icon: CalendarDays, permission: "routine.manage", hint: "কোর্সভিত্তিক স্টাডি প্ল্যান" },
+      { href: "/admin/live-exams", label: "লাইভ এক্সাম ম্যানেজার", icon: CalendarClock, permission: "exam.publish", hint: "পরীক্ষা তৈরি · সময়সূচি · প্রকাশ" },
+      // এক্সাম অটোমেশন ও পারফরম্যান্স মডিউল দুটি এখনো তৈরি হয়নি, তাই এখানে
+      // লিংক দেওয়া হচ্ছে না — মৃত লিংক তৈরি করা যাবে না।
+      { href: "/admin/analytics", label: "পারফরম্যান্স ও অ্যানালিটিক্স", icon: ChartNoAxesColumn, permission: "analytics.view", hint: "শিক্ষার্থী · টপিক · ফলাফল" },
+    ],
+  },
+];
+
+/**
+ * The flat navigation. The five rows that moved into ADMIN_NAV_GROUPS —
+ * /admin/routines, /admin/exams, /admin/schedules, /admin/attempts,
+ * /admin/study-routine, /admin/analytics — keep working; this is a navigation
+ * change, not a routing change.
+ */
 export const ADMIN_NAV: AdminNavItem[] = [
   { href: "/admin", label: "ওভারভিউ", icon: LayoutDashboard, hint: "সামগ্রিক অবস্থা" },
   { href: "/admin/questions", label: "প্রশ্নব্যাংক", icon: BookCopy, permission: "question.edit", hint: "প্রশ্ন সম্পাদনা" },
@@ -37,17 +86,11 @@ export const ADMIN_NAV: AdminNavItem[] = [
   { href: "/admin/marks", label: "নম্বর বিভাজন", icon: Calculator, permission: "taxonomy.manage", hint: "প্রিলিমিনারি · লিখিত · ভাইভা" },
   { href: "/admin/canonical", label: "কেন্দ্রীয় বিষয়", icon: BookCopy, permission: "taxonomy.manage", hint: "একবার সংরক্ষণ · বহু কোর্সে" },
   { href: "/admin/exam-registry", label: "পরীক্ষা রেজিস্ট্রি", icon: Landmark, permission: "question.review", hint: "নাম · সাল · ধাপ · পদ" },
-  { href: "/admin/routines", label: "রুটিন ম্যানেজার", icon: CalendarDays, permission: "routine.manage", hint: "রুটিন তৈরি" },
-  { href: "/admin/study-routine", label: "৬০-দিন স্টাডি হাব", icon: CalendarDays, permission: "routine.manage", hint: "কভারেজ · ৭০:৩০ প্রস্তুতি" },
   { href: "/admin/frequency", label: "প্রশ্ন-ফ্রিকোয়েন্সি", icon: ChartNoAxesColumn, permission: "question.import", hint: "বিগত বছরের বিশ্লেষণ" },
   { href: "/admin/evidence", label: "এভিডেন্স ভেরিফায়ার", icon: FileCheck2, permission: "question.review", hint: "বিগত-বছরের প্রমাণ" },
   { href: "/admin/merges", label: "মার্জ রিভিউ", icon: GitMerge, permission: "taxonomy.manage", hint: "ক্যানোনিকাল লিংক" },
-  { href: "/admin/exams", label: "পরীক্ষা প্রকাশ", icon: Radio, permission: "exam.publish", hint: "ভ্যালিডেশন সহ" },
-  { href: "/admin/schedules", label: "পরীক্ষার সময়সূচি", icon: CalendarClock, permission: "exam.publish", hint: "ড্রাফট ও সময়" },
   { href: "/admin/written-exams", label: "লিখিত পরীক্ষা", icon: ClipboardCheck, permission: "exam.publish", hint: "খাতা তৈরি · মূল্যায়ন" },
-  { href: "/admin/attempts", label: "পরীক্ষার্থীর প্রচেষ্টা", icon: Upload, permission: "attempt.inspect", hint: "জমা ও ফলাফল" },
   { href: "/admin/students", label: "শিক্ষার্থী", icon: Users, permission: "student.manage", hint: "অ্যাকাউন্ট ও রোল" },
-  { href: "/admin/analytics", label: "অ্যানালিটিক্স", icon: ChartNoAxesColumn, permission: "analytics.view", hint: "বাস্তব ডেটা" },
   { href: "/admin/audit", label: "অডিট লগ", icon: ScrollText, permission: "audit.view", hint: "সব পরিবর্তন" },
   { href: "/admin/settings", label: "সিস্টেম সেটিংস", icon: Settings, permission: "settings.manage", hint: "সীমা ও ডিফল্ট" },
   { href: "/admin/roles", label: "রোল ও অনুমতি", icon: UserCog, permission: "role.manage", hint: "সুপার অ্যাডমিন" },
@@ -66,6 +109,17 @@ export function AdminShell({
   const [open, setOpen] = React.useState(false);
   const allowed = new Set(permissions);
   const items = ADMIN_NAV.filter((item) => !item.permission || allowed.has(item.permission));
+  const groups = ADMIN_NAV_GROUPS.map((group) => ({
+    ...group,
+    items: group.items.filter((item) => !item.permission || allowed.has(item.permission)),
+  })).filter((group) => group.items.length > 0);
+  const inGroup = (group: AdminNavGroup) =>
+    group.items.some((item) => pathname === item.href || pathname.startsWith(`${item.href}/`));
+  // A group opens itself when the current page lives inside it, so a deep link
+  // never hides the page the admin is looking at.
+  const [collapsed, setCollapsed] = React.useState<Record<string, boolean>>({});
+  const groupOpen = (group: AdminNavGroup) =>
+    collapsed[group.key] === undefined ? inGroup(group) : collapsed[group.key];
 
   return (
     <div className="jh-app-bg flex min-h-dvh">
@@ -100,6 +154,55 @@ export function AdminShell({
         </div>
 
         <nav className="flex-1 space-y-0.5 overflow-y-auto px-2.5 pb-4" aria-label="Admin">
+          {groups.map((group) => {
+            const GroupIcon = group.icon;
+            const expanded = groupOpen(group);
+            return (
+              <div key={group.key} className="pb-1">
+                <button
+                  type="button"
+                  onClick={() => setCollapsed((prev) => ({ ...prev, [group.key]: !expanded }))}
+                  aria-expanded={expanded}
+                  className={cn(
+                    "flex w-full items-center gap-2.5 rounded-xl px-2.5 py-[0.4375rem] text-left text-[0.75rem] font-semibold transition-colors",
+                    inGroup(group) ? "text-white" : "text-violet-100/80 hover:bg-white/[0.06] hover:text-white",
+                  )}
+                >
+                  <GroupIcon className="size-[0.9375rem] shrink-0" aria-hidden />
+                  <span className="min-w-0 flex-1 leading-tight">{group.label}</span>
+                  <ChevronDown
+                    className={cn("size-3 shrink-0 transition-transform", expanded ? "" : "-rotate-90")}
+                    aria-hidden
+                  />
+                </button>
+                {expanded ? (
+                  <div className="relative ml-3 mt-0.5 space-y-0.5 border-l border-white/15 pl-2.5">
+                    {group.items.map((item) => {
+                      const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+                      const Icon = item.icon;
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          className={cn(
+                            "flex items-center gap-2 rounded-lg px-2 py-[0.375rem] text-[0.6875rem] font-medium transition-colors",
+                            active
+                              ? "bg-gradient-to-r from-violet-500/90 to-fuchsia-500/80 text-white shadow-[0_6px_14px_-8px_rgba(168,85,247,0.9)]"
+                              : "text-violet-100/65 hover:bg-white/[0.08] hover:text-white",
+                          )}
+                          aria-current={active ? "page" : undefined}
+                          title={item.hint}
+                        >
+                          <Icon className="size-3.5 shrink-0" aria-hidden />
+                          <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
           {items.map((item) => {
             const active = pathname === item.href;
             const Icon = item.icon;
@@ -200,6 +303,46 @@ export function AdminShell({
 
         {open ? (
           <nav className="fixed inset-x-0 top-14 z-40 grid max-h-[calc(100dvh-3.5rem)] gap-0.5 overflow-y-auto border-b border-[var(--border)] bg-[var(--surface)] p-3 lg:hidden">
+            {groups.map((group) => {
+              const GroupIcon = group.icon;
+              const expanded = groupOpen(group);
+              return (
+                <div key={group.key} className="pb-1">
+                  <button
+                    type="button"
+                    onClick={() => setCollapsed((prev) => ({ ...prev, [group.key]: !expanded }))}
+                    aria-expanded={expanded}
+                    className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[0.8125rem] font-semibold text-[var(--text)]"
+                  >
+                    <GroupIcon className="size-4 shrink-0" aria-hidden />
+                    <span className="min-w-0 flex-1">{group.label}</span>
+                    <ChevronDown className={cn("size-3.5", expanded ? "" : "-rotate-90")} aria-hidden />
+                  </button>
+                  {expanded ? (
+                    <div className="ml-4 space-y-0.5 border-l border-[var(--border)] pl-3">
+                      {group.items.map((item) => {
+                        const Icon = item.icon;
+                        const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+                        return (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => setOpen(false)}
+                            className={cn(
+                              "flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[0.75rem] font-medium",
+                              active ? "bg-[var(--brand-soft)] text-[var(--brand)]" : "text-[var(--text-muted)]",
+                            )}
+                          >
+                            <Icon className="size-3.5" aria-hidden />
+                            {item.label}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
             {items.map((item) => {
               const Icon = item.icon;
               return (

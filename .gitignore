@@ -3,6 +3,11 @@
 /.pnp
 .pnp.*
 
+# local secrets — never commit (the service-role key bypasses RLS)
+.env
+.env.local
+.env*.local
+
 # next.js
 /.next/
 /out/
