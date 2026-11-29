@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   daysBetween, hasCriticalFailure, planSubject, resolveRotation,
-  splitNinetyTen, validateDailyPlan, type RotationSlot,
+  splitAcrossBlocks, splitNinetyTen, splitPyqAcrossSections, strict7030Checks,
+  validateDailyPlan,
+  type RotationSlot,
 } from "@/lib/daily-exam";
 
 /** The seeded 14-day template, abstracted to ids S1..S10. */
@@ -171,5 +173,84 @@ describe("pre-publish validation (spec section 9)", () => {
     expect(rule?.ok).toBe(false);
     expect(rule?.critical).toBe(false); // warning — admin explicitly opted in
     expect(hasCriticalFailure(checks)).toBe(false);
+  });
+});
+
+describe("block-wise paper split (P1 / P2 / P3-P4)", () => {
+  it("splits 100 questions 70/20/10 to match the routine's three blocks", () => {
+    expect(splitAcrossBlocks(100)).toEqual([70, 20, 10]);
+    expect(splitAcrossBlocks(100).reduce((sum, n) => sum + n, 0)).toBe(100);
+  });
+
+  it("gives the strict 70 PYQ quota as 49/14/7 across those blocks", () => {
+    const blocks = splitAcrossBlocks(100);
+    const pyq = splitPyqAcrossSections(blocks, 70);
+    expect(pyq).toEqual([49, 14, 7]);
+    expect(pyq.reduce((sum, n) => sum + n, 0)).toBe(70);
+  });
+
+  it("still reproduces the legacy 90:10 paper on two blocks", () => {
+    expect(splitAcrossBlocks(100, [9, 1])).toEqual([90, 10]);
+    expect(splitPyqAcrossSections([90, 10], 70)).toEqual([63, 7]);
+  });
+
+  it("splits the third block's 10 questions between two P4 subjects on split days", () => {
+    expect(splitAcrossBlocks(10, [1, 1])).toEqual([5, 5]);
+    expect(splitAcrossBlocks(10, [1, 1]).reduce((sum, n) => sum + n, 0)).toBe(10);
+  });
+
+  it("never emits a sum that drifts from the requested total", () => {
+    for (let total = 1; total <= 200; total += 1) {
+      expect(splitAcrossBlocks(total).reduce((sum, n) => sum + n, 0)).toBe(total);
+      expect(splitAcrossBlocks(total, [1, 1, 1]).reduce((sum, n) => sum + n, 0)).toBe(total);
+    }
+  });
+});
+
+describe("PYQ quota as a target (fill mode)", () => {
+  const avail = (pyqReady: number, practice: number, missingMeta = 0) => ({
+    pyq_total: pyqReady, pyq_ready: pyqReady, pyq_missing_meta: missingMeta,
+    practice_pool: practice, missing_explanation: 0,
+  });
+
+  it("keeps a shortfall fatal in strict mode", () => {
+    const checks = strict7030Checks({
+      questionCount: 100, pyqCount: 60, practiceCount: 40, pyqMode: "strict",
+      sections: [
+        { label: "মূল", count: 80, pyqNeed: 42, availability: avail(10, 200) },
+        { label: "সহ", count: 20, pyqNeed: 18, availability: avail(30, 200) },
+      ],
+    });
+    const quota = checks.find((check) => check.rule.includes("PYQ কোটা"));
+    expect(quota?.ok).toBe(false);
+    expect(quota?.critical).toBe(true);
+    expect(hasCriticalFailure(checks)).toBe(true);
+  });
+
+  it("reports the shortfall without blocking in fill mode", () => {
+    const checks = strict7030Checks({
+      questionCount: 100, pyqCount: 60, practiceCount: 40, pyqMode: "fill",
+      sections: [
+        { label: "মূল", count: 80, pyqNeed: 42, availability: avail(10, 200) },
+        { label: "সহ", count: 20, pyqNeed: 18, availability: avail(30, 200) },
+      ],
+    });
+    const quota = checks.find((check) => check.rule.includes("PYQ কোটা"));
+    expect(quota?.ok).toBe(false);
+    expect(quota?.critical).toBe(false);
+    // Achieved PYQ = min(42, 10) + min(18, 30) = 28 of 100 questions.
+    expect(quota?.detail).toContain("PYQ 28/100");
+    expect(hasCriticalFailure(checks)).toBe(false);
+  });
+
+  it("still blocks when even practice cannot cover what PYQ could not", () => {
+    const checks = strict7030Checks({
+      questionCount: 100, pyqCount: 60, practiceCount: 40, pyqMode: "fill",
+      sections: [
+        { label: "মূল", count: 70, pyqNeed: 42, availability: avail(0, 10) },
+        { label: "সহ", count: 20, pyqNeed: 12, availability: avail(30, 200) },
+      ],
+    });
+    expect(hasCriticalFailure(checks)).toBe(true);
   });
 });
