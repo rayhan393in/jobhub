@@ -24,6 +24,7 @@ import {
   listMyStudentRoutines,
   listRoutines,
   listStudyPlanTopicPairs,
+  listCoursePlanStarts,
   listSubjects,
   listTopicsWithSubtopics,
 } from "@/lib/queries";
@@ -120,17 +121,29 @@ export default async function RoutinesPage({
     return ta.localeCompare(tb, "bn");
   });
 
+  // Declared plan start per course, read straight from `routine_plans`.
+  const planStarts: Record<string, string> = {};
+  for (const plan of await listCoursePlanStarts(routineCourseIds)) {
+    if (plan.start_date) planStarts[plan.course_id] = plan.start_date;
+  }
+
   // Same data pipeline as the PDF sheet: টপিক → সাবটপিক pairs come from
-  // study_plan_assignments, and day 1 is the earliest PUBLISHED date of the
-  // course — so the web view and the PDF always match exactly.
+  // study_plan_assignments, and Day 1 is the plan's own start date, falling back
+  // to the earliest PUBLISHED date for a course whose plan declares none — so
+  // the web view, the PDF and the admin manager all match exactly.
   const [topicPairs, ...planStartRows] = await Promise.all([
     listStudyPlanTopicPairs(routineCourseIds),
     ...routineCourseIds.map((id) => listRoutines({ courseId: id, limit: 1 })),
   ]);
+  // The plan's own `start_date` is the authoritative Day 1 — it is what the admin
+  // manager shows, and it is what the plan's sessions were generated against.
+  // Falling back to the earliest published session keeps a course whose plan has
+  // no start date working, and is why the two views can no longer disagree about
+  // which date is Day ১.
   const planStart: Record<string, string> = {};
   routineCourseIds.forEach((id, i) => {
-    planStart[id] =
-      planStartRows[i]?.[0]?.routine_date ?? routines.find((r) => r.course_id === id)!.routine_date;
+    const firstSession = planStartRows[i]?.[0]?.routine_date ?? null;
+    planStart[id] = planStarts[id] ?? firstSession ?? "";
   });
 
   const pairsByRoutine = new Map<string, Map<string, string[]>>();
@@ -146,15 +159,25 @@ export default async function RoutinesPage({
   // The 90-day sheet groups rows by their own slot label, so it needs the raw
   // rows rather than the merged day lines: one row per study slot keeps
   // P1 / P2 / P3 in their own columns.
+  // The three study slots a day, in the order the plan reads. Kept here rather
+  // than imported from the sheet so the server decides the order once.
+  const SLOT_ORDER = ["p1", "p2", "p3"] as const;
+  const slotRank = (slotLabel: string | null | undefined) => {
+    if (!slotLabel) return SLOT_ORDER.length;
+    if (slotLabel.startsWith("P1 Main")) return 0;
+    if (slotLabel.startsWith("P2 Second")) return 1;
+    if (slotLabel.startsWith("P3/P4 Third")) return 2;
+    return SLOT_ORDER.length;
+  };
+
   const sheetCourses: SheetCourse[] = routineCourseIds.map((courseId) => {
     const courseRoutines = routines.filter((r) => r.course_id === courseId);
     const dates = [...new Set(courseRoutines.map((r) => r.routine_date))].sort();
     const days = dates
-      .map((date) => ({
-        date,
-        day_number: dayNumber(date, planStart[courseId]),
-        rows: courseRoutines
+      .map((date) => {
+        const rows = courseRoutines
           .filter((r) => r.routine_date === date)
+          .sort((a, b) => slotRank(a.slot_label) - slotRank(b.slot_label))
           .map((routine) => ({
             id: routine.id,
             routine_date: routine.routine_date,
@@ -166,17 +189,27 @@ export default async function RoutinesPage({
             focus_note_bn: routine.focus_note_bn ?? null,
             topics: topicsForRoutine(
               pairsByRoutine.get(routine.id),
-              routine.topic_titles_bn,
-              routine.subtopic_titles_bn,
+              routine.topic_titles_bn ?? null,
+              routine.subtopic_titles_bn ?? null,
             ),
-          })),
-      }))
+          }));
+        // The day's own heading: the plan writes "দিন ১ · ফেজ ১ · P1 Main — …",
+        // so the part before the first "—" is the day title. Taken from the
+        // rows rather than re-typed, so it can never disagree with them.
+        const dayTitle = (rows[0]?.title_bn ?? "").split("—")[0]?.split("·")[0]?.trim() || null;
+        return {
+          date,
+          day_number: dayNumber(date, planStart[courseId]),
+          label: dayTitle,
+          rows,
+        };
+      })
       .filter((day) => day.rows.length > 0);
     return {
       id: courseId,
       title_bn: courseById.get(courseId)?.title_bn ?? "কোর্স",
       plan_start: planStart[courseId],
-      start_date: planStart[courseId] ?? dates[0] ?? null,
+      start_date: planStart[courseId] || dates[0] || null,
       end_date: dates[dates.length - 1] ?? null,
       status: courseRoutines.some((r) => r.status === "published") ? "active" : "draft",
       days,

@@ -49,6 +49,12 @@ const PLATE: Record<PriorityKey, { accent: string; tint: string; rule: string; b
 export type SheetDay = {
   date: string;
   day_number: number;
+  /**
+   * The day's own title from the plan ("দিন ১", "দিন ৬২"), when the rows carry
+   * one. Optional: a course whose titles are free text simply omits it and the
+   * header falls back to the day number.
+   */
+  label?: string | null;
   rows: RoutineLineInput[];
 };
 
@@ -85,7 +91,6 @@ type Plate = {
   /** Every subject the rows of this plate belong to, in row order. */
   subjects: string[];
   topics: { topic: string; subtopics: string[] }[];
-  note: string | null;
 };
 
 /**
@@ -105,7 +110,6 @@ function plateFor(rows: RoutineLineInput[], key: PriorityKey, priorities: Priori
   if (mine.length === 0) return null;
 
   const topics: Plate["topics"] = [];
-  const notes: string[] = [];
   const subjects: string[] = [];
 
   for (const row of mine) {
@@ -120,11 +124,21 @@ function plateFor(rows: RoutineLineInput[], key: PriorityKey, priorities: Priori
         topics.push({ topic: entry.topic, subtopics: [...entry.subtopics] });
       }
     }
-    if (row.topics.length === 0) notes.push(row.focus_note_bn || row.title_bn);
+    // A session the syllabus cannot claim yet still names its own reading
+    // ("পদার্থের অবস্থা ও ধর্ম", "Clauses & Phrases"), and that text IS the
+    // day's content. It is shown as the plate's টপিক with no উপ-টপিক line —
+    // never as a muted footnote under an empty "টপিক:" caption, and never
+    // linked to a syllabus row it does not match.
+    if (row.topics.length === 0) {
+      const own = (row.focus_note_bn || row.title_bn || "").trim();
+      if (own && !topics.some((candidate) => candidate.topic === own)) {
+        topics.push({ topic: own, subtopics: [] });
+      }
+    }
   }
 
-  if (topics.length === 0 && notes.length === 0) return null;
-  return { subjects, topics, note: notes.length > 0 ? notes.join(" · ") : null };
+  if (topics.length === 0) return null;
+  return { subjects, topics };
 }
 
 /**
@@ -173,9 +187,25 @@ export function UniversalRoutineSheet({
     return (next ?? course.days[0])?.date ?? "";
   });
 
+  // Rows arrive already ordered by slot from the server, but a course with
+  // unsorted rows would otherwise show P3 above P1 in the plates. Sorting here
+  // keeps the clock order a property of the view, not of the query.
+  const SLOT_RANK = ["P1 Main", "P2 Second", "P3/P4 Third"];
+  const orderedDays = React.useMemo(
+    () =>
+      course.days.map((day) => ({
+        ...day,
+        rows: [...day.rows].sort(
+          (a, b) =>
+            SLOT_RANK.findIndex((prefix) => (a.slot_label ?? "").startsWith(prefix)) -
+            SLOT_RANK.findIndex((prefix) => (b.slot_label ?? "").startsWith(prefix)),
+        ),
+      })),
+    [course.days],
+  );
   const activeIndex = course.days.findIndex((day) => day.date === activeDate);
-  const activeDay = course.days[activeIndex] ?? null;
-  const nextDay = course.days[activeIndex + 1] ?? null;
+  const activeDay = orderedDays[activeIndex] ?? null;
+  const nextDay = orderedDays[activeIndex + 1] ?? null;
   const totalDays = course.days.length;
   const completed = course.days.filter((day) => done.has(day.date)).length;
   const percent = totalDays === 0 ? 0 : Math.round((completed / totalDays) * 100);
@@ -362,7 +392,10 @@ export function UniversalRoutineSheet({
             style={{ backgroundColor: NAVY }}
           >
             <h3 className="jh-nums flex flex-wrap items-center gap-x-2 text-[0.875rem] font-bold text-white">
-              দিন {bn(activeDay.day_number)} — {fullDate(activeDay.date)}, {weekday(activeDay.date)}
+              {/* The plan's own day title first, then the calendar date — the
+                  same order the printed sheet uses. */}
+              {activeDay.label ?? `দিন ${bn(activeDay.day_number)}`} —{" "}
+              {fullDate(activeDay.date)}, {weekday(activeDay.date)}
               {activeDay.date === today ? (
                 <span className="rounded bg-white px-1.5 py-0.5 text-[0.5625rem] font-bold text-[#1e2a63]">
                   আজ
@@ -480,9 +513,6 @@ export function UniversalRoutineSheet({
                         ) : null}
                       </div>
                     ))}
-                    {plate.note ? (
-                      <p className="text-[0.8125rem] leading-relaxed text-[var(--text-muted)]">{plate.note}</p>
-                    ) : null}
                   </div>
                 </div>
               );
