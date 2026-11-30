@@ -368,6 +368,22 @@ the first is application code.
 `run`/`approve` also apply a bounded batch (`RUN_BATCH_LIMIT = 20`) and report
 `remaining`, because 90 drafts inside one HTTP request is how a request times out
 halfway and leaves the admin guessing.
+
+**Production result after the fix (PR #60, `main` `38f0bd6`):**
+
+```
+exam_generation_rules: 1 (BCS plan rule, one_per_day, 100 q = 60 PYQ : 40 practice)
+exam_sync_logs: 90 synced, 0 pending
+exam_schedules (bcs): 90 — 2026-12-01 … 2027-02-28, 1 published + 89 drafts
+                      every row shortfall = 0, 21:00–22:00 Asia/Dhaka, 100 questions
+paper for 2026-12-01: published, 100/100 distinct questions,
+                      subjects exactly that day's blocks — বাংলা ৭০ · সাধারণ বিজ্ঞান ২০ · English ১০
+petrobangla-ae-eee: 1 exam, untouched
+```
+
+The page itself is a login-gated route, so the check that matters here is that
+the exact `LOG_SELECT` the route sends now executes against production and
+returns the 90 rows instead of a 42703.
 - Sidebar: the automation row now exists in the "রুটিন ও পরীক্ষা ব্যবস্থাপনা"
   group, because the page it points at exists.
 
