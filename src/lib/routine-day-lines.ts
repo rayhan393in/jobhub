@@ -131,13 +131,16 @@ export function buildDayLines(items: RoutineLineInput[]): DayLine[] {
 }
 
 /**
- * Day 1 of the plan is 28 Nov 2026 (শনিবার); day 90 is 25 Feb 2027.
+ * Day 1 of the approved 90-day sheet is 01 Dec 2026 (মঙ্গলবার); day 90 is
+ * 28 Feb 2027.
  *
- * The 90-day sheet is a fixed, dated plan — the same three phases the PDF
- * prints. Phase boundaries live here rather than being re-typed per view, so
- * the heading under a day can never disagree with the day's number.
+ * This constant is the *documented* start of the plan the PDF prints. Views
+ * must not day-number from it: a plan's real Day 1 is its own `start_date`
+ * (`routine_plans.start_date`), which is what the admin manager and the student
+ * page both read — that is how the two can never disagree. Kept exported only
+ * so the document and the plan can be compared.
  */
-export const PLAN_START = "2026-11-28";
+export const PLAN_START = "2026-12-01";
 
 export const PHASES: { from: number; to: number; label: string }[] = [
   { from: 1, to: 30, label: "ফেজ ১ · বাংলা ও English" },
