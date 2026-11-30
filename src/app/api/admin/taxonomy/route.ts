@@ -424,8 +424,16 @@ export async function PATCH(request: Request) {
     if (topicError) return fromDbError(topicError);
     const topicIds = (topicRows ?? []).map((row) => row.id as string);
 
+    // `metadata.retired_by` marks rows the syllabus rebuild archived on
+    // purpose (the old "Noun", "Pronoun", "Verb" placeholders that were
+    // replaced by "Noun and Pronoun"). They stay `approved` so a broad approve
+    // would wake them and give a topic two overlapping branches. Skip them.
     const { data: subtopicRows, error: subtopicError } = topicIds.length
-      ? await supabase.from("subtopics").select("id").in("topic_id", topicIds)
+      ? await supabase
+          .from("subtopics")
+          .select("id")
+          .in("topic_id", topicIds)
+          .is("metadata->>retired_by", null)
       : { data: [], error: null };
     if (subtopicError) return fromDbError(subtopicError);
     const subtopicIds = (subtopicRows ?? []).map((row) => row.id as string);
