@@ -554,3 +554,25 @@ exam edited to 90 now yields schedule 90, `total_marks` 90, composition 63/18/9,
 a 90-question paper, and the 100-question predecessor preserved in
 `exam_paper_versions`. A repo-wide check now reports 91 exams, 0 paperless,
 0 paper-length mismatches.
+
+### 7.4 Production state after this work (verified 2026-11-30)
+
+```
+main 045f02b (PRs #61, #62, #63 merged) · prod dpl_3597xD2psfvDC15j64KCaE26Ftmv READY/PROMOTED
+functions applied to bozmbnelcokhbuumkdry:
+  jh_publish_failure_bn, jh_publish_one, jh_publish_schedules,
+  jh_exam_edit_state, jh_edit_exam, jh_rebuild_paper, jh_scale_composition
+freeze trigger replaced with the one re-checked editor branch
+BCS: 90 exams — 90 published, 0 drafts, every one with a 100-question paper
+  (the 4 paperless orphans from the old status flip were repaired)
+EEE: 1 exam, untouched
+0 paperless · 0 paper-length mismatches · 0 draft/published composition mismatches
+tsc clean · eslint 0 errors (27 warnings) · 738 tests passing
+```
+
+Note for the future: `.github/workflows/migrate.yml` fails on `main` because the
+repository has no `SUPABASE_DB_URL` secret. The migrations in this section were
+therefore applied through the Supabase connector (`create_migration`), one
+statement-set per file, and `schema_migrations` in the hosted project does not
+record them. Either add the secret so the workflow can run, or treat the
+connector as the migration channel — but do not let the two disagree silently.
