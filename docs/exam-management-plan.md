@@ -471,3 +471,60 @@ Production verified after applying: 25 schedules, 12 attempts, 12 results,
   honest empty state, not a bug.
 - CSV + print-to-PDF only. A server-rendered PDF binary was deliberately not
   added (Bengali shaping, and no PDF dependency in the project).
+
+## 7. Bulk publish and editing a published exam
+
+Two admin-UI gaps, closed in SQL rather than in the browser, because both are
+database guarantees.
+
+### 7.1 "প্রকাশ" now builds the paper
+
+The registry's publish action used to set `status = 'published'` directly. The
+student side opens an attempt against the **schedule's paper**, so those exams
+were published but unanswerable, and the availability gate never ran. Publishing
+now goes through `jh_publish_one()` → `jh_publish_schedule()`, which builds the
+immutable paper and refuses loudly when the bank is short:
+
+```
+jh_publish_one(uuid)                 -- one exam, failure translated, never raises
+jh_publish_schedules(uuid, uuid[])   -- up to 200 ids, ONE transaction, in date order
+jh_publish_failure_bn(text)          -- the English RPC errors, in Bengali
+```
+
+A batch keeps going after a per-exam refusal and returns
+`{ requested, published, failed, already, results[] }`; the UI names the failures
+instead of reporting only a count. The batch still fails atomically for a caller
+without `exam.publish`, or for ids that belong to another course.
+
+### 7.2 Editing a published exam — the honest answer
+
+| State | Editable? | What happens |
+| --- | --- | --- |
+| `draft` | yes | nothing exists yet; `total_marks` is re-derived |
+| `published`, `now() < starts_at`, no answers | yes | title, window, duration, question count, marks — the paper is rebuilt |
+| `published`, started | no | the freeze trigger refuses |
+| any exam with a submitted attempt | no | the freeze trigger refuses |
+| `completed` / `cancelled` / `archived` | no | the freeze trigger refuses |
+
+The two new functions:
+
+```
+jh_exam_edit_state(uuid)             -- { editable, reason, draft|published, rebuilds_paper }
+jh_edit_exam(uuid, actor, jsonb)     -- the edit + paper rebuild + audit, atomically
+jh_rebuild_paper(uuid, actor)        -- snapshot the old paper, build the new one
+```
+
+An edit that changes the configuration rebuilds the paper with the same builder
+the publisher uses, and the **previous paper is written to
+`exam_paper_versions` first**, so "what a student would have seen at 20:00" is
+still on record. The schedule keeps `status = 'published'` throughout, and every
+edit writes `exam.edit` to `audit_logs` with the before/after values.
+
+The freeze trigger gained exactly one exception, gated on the session flag
+`jh.exam_edit_rebuild` (set and cleared by `jh_edit_exam` itself). The trigger
+does not trust the flag: inside that branch it re-checks from the database that
+the exam is published, has not started, and has no non-`in_progress` attempt.
+`jh.exam_freeze_bypass` is unchanged and still refuses content changes.
+
+Rescheduling an exam that has not started therefore no longer needs a duplicate
+and a swap. Duplicating remains the correct move once a student has answered.

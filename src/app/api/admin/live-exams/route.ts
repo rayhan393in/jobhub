@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getAdminClient } from "@/lib/supabase/admin";
+import { getServerClient } from "@/lib/supabase/server";
 import { requireApiPermissionSameOrigin, requireApiPermission } from "@/lib/api";
 import {
   availabilityReport,
@@ -21,11 +22,13 @@ export const runtime = "nodejs";
 /**
  * Live Exam Manager registry.
  *
- * This route does NOT build papers — the two existing producers
- * (`jh_publish_schedule` and `POST /api/admin/daily-exam`) do that, with the
- * question bank, composition rules and loud shortfall errors already encoded in
- * SQL. This route owns the registry: listing, creating drafts, and the
- * lifecycle actions that the state machine permits.
+ * Publishing goes through `jh_publish_schedule` (one exam) or
+ * `jh_publish_schedules` (a whole routine at once), which build the immutable
+ * paper, check the question bank and raise loud shortfall errors. This route
+ * deliberately does NOT flip `status` by hand any more: doing that produced
+ * "published" exams with no paper, which a student cannot sit. Editing goes
+ * through `jh_edit_exam`, which enforces the freeze rules and keeps the
+ * replaced paper in `exam_paper_versions`.
  *
  * Every write is scoped to a course the caller explicitly chose, and every
  * action is checked against `canPerform()` before touching the database. The
@@ -280,7 +283,7 @@ const createSchema = z.object({
   publish: z.boolean().default(false),
 });
 
-const actionSchema = z.object({
+const lifecycleSchema = z.object({
   action: z.enum(["publish", "cancel", "complete", "archive", "restore", "reschedule", "duplicate"]),
   id: z.string().uuid(),
   /** Only for reschedule. */
@@ -288,17 +291,66 @@ const actionSchema = z.object({
   durationMinutes: z.coerce.number().int().min(1).max(240).optional(),
 });
 
+/**
+ * Publish a batch. The ids are checked against the course in SQL, and the
+ * response reports every exam — a batch must never half-succeed silently.
+ */
+const publishManySchema = z.object({
+  action: z.literal("publish_many"),
+  courseId: z.string().uuid(),
+  ids: z.array(z.string().uuid()).min(1, "কমপক্ষে একটি পরীক্ষা বাছাই করুন।").max(200, "একবারে সর্বোচ্চ ২০০টি পরীক্ষা।"),
+});
+
+/**
+ * Edit one exam. Only the fields the admin actually changed are sent, so an
+ * untouched value can never drift; `totalMarks` is derived server-side from
+ * questionCount × positiveMarks and is deliberately not accepted here.
+ */
+const editSchema = z.object({
+  action: z.literal("edit"),
+  id: z.string().uuid(),
+  titleBn: z.string().trim().min(3).max(160).optional(),
+  startsAt: z.string().datetime({ offset: true }).optional(),
+  durationMinutes: z.coerce.number().int().min(1).max(240).optional(),
+  questionCount: z.coerce.number().int().min(1).max(200).optional(),
+  positiveMarks: z.coerce.number().positive().max(10).optional(),
+  negativeMarks: z.coerce.number().min(0).max(10).optional(),
+  resultDelayMinutes: z.coerce.number().int().min(0).max(10080).optional(),
+  pyqCount: z.coerce.number().int().min(0).max(200).optional(),
+  practiceCount: z.coerce.number().int().min(0).max(200).optional(),
+});
+
 const deleteSchema = z.object({ action: z.literal("delete"), id: z.string().uuid() });
 
 const bodySchema = z.discriminatedUnion("action", [
   createSchema,
-  actionSchema.extend({ action: z.enum(["publish", "cancel", "complete", "archive", "restore", "reschedule", "duplicate"]) }),
+  lifecycleSchema,
+  publishManySchema,
+  editSchema,
   deleteSchema,
 ]);
 
 async function loadOne(supabase: Supabase, id: string) {
   const { data } = await supabase.from("exam_schedules").select(SELECT).eq("id", id).maybeSingle();
   return (data as unknown as ScheduleRow | null) ?? null;
+}
+
+/**
+ * A client that can run the publishing/editing functions.
+ *
+ * Those functions authorize with `jh_has_permission()`, which reads `auth.uid()`
+ * — and the privileged key has no `sub` claim. So the user's own cookie-bound
+ * client is used when there is a session (the normal case, and the one the
+ * functions' own permission check is written for), and the privileged client is
+ * only a fallback for a server-to-server call that has already passed
+ * `requireApiPermissionSameOrigin`.
+ */
+async function rpcClient(fallback: Supabase): Promise<Supabase> {
+  try {
+    return (await getServerClient()) ?? fallback;
+  } catch {
+    return fallback;
+  }
 }
 
 async function hasSubmittedAttempts(supabase: Supabase, id: string) {
@@ -326,6 +378,8 @@ export async function POST(request: Request) {
   if (!supabase) return NextResponse.json({ error: "সার্ভার কনফিগারেশন নেই।" }, { status: 500 });
 
   if (body.action === "create") return createExam(supabase, user.id, body);
+  if (body.action === "publish_many") return publishMany(supabase, body.courseId, body.ids);
+  if (body.action === "edit") return editOne(supabase, user.id, body);
 
   // ---- lifecycle actions --------------------------------------------------
   const schedule = await loadOne(supabase, body.id);
@@ -401,15 +455,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, id: data.id }, { status: 201 });
   }
 
-  // publish | cancel | complete | archive | restore
+  // Publishing is NOT a status flip: it builds the paper the student will sit,
+  // re-checks the question bank, and raises a readable reason when it cannot.
+  if (body.action === "publish") return publishOne(supabase, schedule.id, user.id);
+
+  // cancel | complete | archive | restore
   const patch: Record<string, unknown> = {};
   const now = new Date().toISOString();
   switch (body.action) {
-    case "publish":
-      patch.status = "published";
-      patch.published_by = user.id;
-      patch.published_at = now;
-      break;
     case "cancel":
       patch.status = "cancelled";
       patch.cancelled_at = now;
@@ -439,6 +492,176 @@ export async function POST(request: Request) {
   });
 
   return NextResponse.json({ ok: true, status: patch.status });
+}
+
+// ---------------------------------------------------------------------------
+// Publishing — the paper is built, or nothing happens
+// ---------------------------------------------------------------------------
+
+type PublishResult = {
+  id: string;
+  published: boolean;
+  already?: boolean;
+  error?: string;
+  paper_id?: string;
+};
+
+/**
+ * Publishes one exam through `jh_publish_schedule`.
+ *
+ * The old code set `status = 'published'` directly, which left the schedule
+ * without a paper — the student side opens the attempt against the schedule's
+ * paper, so those exams were unanswerable. `jh_publish_one` wraps the RPC and
+ * returns a translatable reason instead of throwing.
+ */
+async function publishOne(supabase: Supabase, id: string, actorId: string): Promise<NextResponse> {
+  const rpc = await rpcClient(supabase);
+  const { data, error } = await rpc.rpc("jh_publish_one", { p_schedule_id: id });
+  if (error) return publishError(error);
+
+  const result = data as PublishResult;
+  if (!result?.published) {
+    return NextResponse.json({ error: result?.error ?? "প্রকাশ করা যায়নি।" }, { status: 409 });
+  }
+
+  await writeAudit(supabase, {
+    action: "exam.publish",
+    entityType: "exam_schedule",
+    entityId: id,
+    details: { already: Boolean(result.already), paper_id: result.paper_id ?? null, actor: actorId },
+  });
+
+  return NextResponse.json({
+    ok: true,
+    status: "published",
+    already: Boolean(result.already),
+    paper_id: result.paper_id ?? null,
+  });
+}
+
+/**
+ * Publishes a batch in one transaction.
+ *
+ * The UI can select a whole routine, but the request must stay small and the
+ * outcome must stay legible: this returns `{ published, failed, already,
+ * results }` and the caller shows the failures by name. A failed exam is NOT an
+ * HTTP error — 89 of 90 succeeding is a success with one problem to fix, and
+ * turning that into a 500 makes the admin re-click everything.
+ */
+async function publishMany(supabase: Supabase, courseId: string, ids: string[]): Promise<NextResponse> {
+  const rpc = await rpcClient(supabase);
+  const { data, error } = await rpc.rpc("jh_publish_schedules", {
+    p_course_id: courseId,
+    p_ids: ids,
+  });
+  if (error) return publishError(error);
+
+  const summary = data as {
+    requested: number;
+    published: number;
+    failed: number;
+    already: number;
+    results: PublishResult[];
+  } | null;
+  if (!summary) return NextResponse.json({ error: "প্রকাশ করা যায়নি।" }, { status: 500 });
+
+  await writeAudit(supabase, {
+    action: "exam.publish_many",
+    entityType: "exam_schedule",
+    entityId: courseId,
+    details: { requested: summary.requested, published: summary.published, failed: summary.failed, already: summary.already },
+  });
+
+  return NextResponse.json({
+    ok: summary.failed === 0,
+    published: summary.published,
+    failed: summary.failed,
+    already: summary.already,
+    requested: summary.requested,
+    results: summary.results ?? [],
+  });
+}
+
+/** One readable sentence for a publishing failure, in the admin's language. */
+function publishError(error: { code?: string; message?: string }) {
+  const message = error.message ?? "";
+  if (error.code === "42501" || /অনুমতি/.test(message)) {
+    return NextResponse.json({ error: "আপনার এই পরীক্ষা প্রকাশের অনুমতি নেই।" }, { status: 403 });
+  }
+  if (/Insufficient verified questions|Only \d+ verified/.test(message)) {
+    return NextResponse.json(
+      { error: "পর্যাপ্ত যাচাইকৃত প্রশ্ন নেই — প্রকাশ সম্ভব নয়। প্রশ্ন অনুমোদন করে আবার চেষ্টা করুন।" },
+      { status: 409 },
+    );
+  }
+  if (/not published/.test(message)) {
+    return NextResponse.json({ error: "কোর্সটি প্রকাশিত নয় — আগে কোর্স প্রকাশ করুন।" }, { status: 409 });
+  }
+  if (/এই কোর্সের নয়|সর্বোচ্চ ২০০|কোনো পরীক্ষা/.test(message)) {
+    return NextResponse.json({ error: message }, { status: 422 });
+  }
+  console.error("[live-exams] publish failed:", message);
+  return NextResponse.json({ error: "প্রকাশ করা যায়নি — আবার চেষ্টা করুন।" }, { status: 500 });
+}
+
+// ---------------------------------------------------------------------------
+// Editing — allowed only while the exam is still safe to change
+// ---------------------------------------------------------------------------
+
+/**
+ * Edits one exam through `jh_edit_exam`.
+ *
+ * The database decides whether the edit is allowed (`jh_exam_edit_state`) and
+ * rebuilds the paper when the configuration changed, keeping the old paper in
+ * `exam_paper_versions`. This handler only shapes the request and turns the
+ * refusal into a sentence the admin can act on.
+ */
+async function editOne(
+  supabase: Supabase,
+  actorId: string,
+  body: z.infer<typeof editSchema>,
+): Promise<NextResponse> {
+  const patch: Record<string, unknown> = {};
+  if (body.titleBn !== undefined) patch.titleBn = body.titleBn;
+  if (body.startsAt !== undefined) patch.startsAt = body.startsAt;
+  if (body.durationMinutes !== undefined) patch.durationMinutes = body.durationMinutes;
+  if (body.questionCount !== undefined) patch.questionCount = body.questionCount;
+  if (body.positiveMarks !== undefined) patch.positiveMarks = body.positiveMarks;
+  if (body.negativeMarks !== undefined) patch.negativeMarks = body.negativeMarks;
+  if (body.resultDelayMinutes !== undefined) patch.resultDelayMinutes = body.resultDelayMinutes;
+  if (body.pyqCount !== undefined) patch.pyqCount = body.pyqCount;
+  if (body.practiceCount !== undefined) patch.practiceCount = body.practiceCount;
+
+  if (Object.keys(patch).length === 0) {
+    return NextResponse.json({ error: "কোনো পরিবর্তন পাওয়া যায়নি।" }, { status: 422 });
+  }
+
+  const rpc = await rpcClient(supabase);
+  const { data, error } = await rpc.rpc("jh_edit_exam", {
+    p_schedule_id: body.id,
+    p_actor: actorId,
+    p_patch: patch,
+  });
+
+  if (error) {
+    const message = error.message ?? "";
+    if (error.code === "42501") {
+      return NextResponse.json({ error: "আপনার পরীক্ষা সম্পাদনার অনুমতি নেই।" }, { status: 403 });
+    }
+    // The function's own refusals are already admin-facing Bengali sentences.
+    if (/শুরু হয়ে গেছে|জমা দেওয়া উত্তর|সম্পাদনা করা যায় না|ভবিষ্যতে হতে হবে|নম্বরের মান|মধ্যে হতে হবে/.test(message)) {
+      return NextResponse.json({ error: message }, { status: 409 });
+    }
+    if (/Insufficient verified questions/.test(message)) {
+      return NextResponse.json(
+        { error: "নতুন কনফিগের জন্য যথেষ্ট যাচাইকৃত প্রশ্ন নেই — প্রশ্নসংখ্যা কমান বা প্রশ্ন অনুমোদন করুন।" },
+        { status: 409 },
+      );
+    }
+    return dbError(error);
+  }
+
+  return NextResponse.json({ ok: true, exam: data });
 }
 
 // ---------------------------------------------------------------------------
