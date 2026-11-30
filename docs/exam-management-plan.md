@@ -528,3 +528,29 @@ the exam is published, has not started, and has no non-`in_progress` attempt.
 
 Rescheduling an exam that has not started therefore no longer needs a duplicate
 and a swap. Duplicating remains the correct move once a student has answered.
+
+### 7.3 An edit must change the paper, not just the row
+
+Exercising `jh_edit_exam()` against production data found a second defect: the
+routine exams store a fixed subject split in `settings.composition`
+(বাংলা 70 / সাধারণ বিজ্ঞান 20 / English 10). Editing `question_count` to 90
+rewrote the schedule to 90 while the rebuilt paper still held 100 questions — an
+exam that *claims* 90 and *serves* 100.
+
+Fixed in `20270104000000_live_exam_composition_scale.sql`:
+
+- `jh_scale_composition(composition, target)` re-proportions a composition with
+  the largest-remainder method, so the parts always sum to exactly the target
+  (70/20/10 at 30 → 21/6/3; at 150 → 105/30/15).
+- `jh_edit_exam()` applies it whenever `question_count` changes — drafts
+  included, so a draft edited today cannot publish tomorrow with a stale recipe.
+- `jh_rebuild_paper()` scales to the schedule's count and then **verifies** the
+  finished paper's length, raising rather than leaving the two disagreeing.
+- A one-off pass corrected any exam whose stored recipe no longer matched its
+  count.
+
+Verified on production inside a rolled-back transaction: a 100-question routine
+exam edited to 90 now yields schedule 90, `total_marks` 90, composition 63/18/9,
+a 90-question paper, and the 100-question predecessor preserved in
+`exam_paper_versions`. A repo-wide check now reports 91 exams, 0 paperless,
+0 paper-length mismatches.
