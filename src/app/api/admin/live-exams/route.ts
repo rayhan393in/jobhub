@@ -502,6 +502,8 @@ type PublishResult = {
   id: string;
   published: boolean;
   already?: boolean;
+  /** A published-but-paperless exam that this call built a paper for. */
+  repaired?: boolean;
   error?: string;
   paper_id?: string;
 };
@@ -561,6 +563,7 @@ async function publishMany(supabase: Supabase, courseId: string, ids: string[]):
     published: number;
     failed: number;
     already: number;
+    repaired: number;
     results: PublishResult[];
   } | null;
   if (!summary) return NextResponse.json({ error: "প্রকাশ করা যায়নি।" }, { status: 500 });
@@ -569,7 +572,10 @@ async function publishMany(supabase: Supabase, courseId: string, ids: string[]):
     action: "exam.publish_many",
     entityType: "exam_schedule",
     entityId: courseId,
-    details: { requested: summary.requested, published: summary.published, failed: summary.failed, already: summary.already },
+    details: {
+      requested: summary.requested, published: summary.published,
+      failed: summary.failed, already: summary.already, repaired: summary.repaired,
+    },
   });
 
   return NextResponse.json({
@@ -577,6 +583,7 @@ async function publishMany(supabase: Supabase, courseId: string, ids: string[]):
     published: summary.published,
     failed: summary.failed,
     already: summary.already,
+    repaired: summary.repaired ?? 0,
     requested: summary.requested,
     results: summary.results ?? [],
   });

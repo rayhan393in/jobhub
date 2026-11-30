@@ -69,7 +69,9 @@ export type BulkSummary = {
   published: number;
   failed: number;
   already: number;
-  results: { id: string; published: boolean; already?: boolean; error?: string }[];
+  /** Published earlier by a status flip that never built a paper — now fixed. */
+  repaired?: number;
+  results: { id: string; published: boolean; already?: boolean; repaired?: boolean; error?: string }[];
 };
 
 /**
@@ -86,6 +88,9 @@ export function summarizeBulk(
 ): { tone: "success" | "warning"; message: string } {
   const parts: string[] = [];
   if (summary.published > 0) parts.push(`${summary.published}টি পরীক্ষা প্রকাশিত হয়েছে`);
+  if (summary.repaired && summary.repaired > 0) {
+    parts.push(`${summary.repaired}টির প্রশ্নপত্র নতুন করে তৈরি হয়েছে`);
+  }
   if (summary.already > 0) parts.push(`${summary.already}টি আগেই প্রকাশিত ছিল`);
 
   const problems = summary.results.filter((row) => !row.published && !row.already);
