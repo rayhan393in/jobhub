@@ -162,20 +162,27 @@ describe("publishing a whole routine at once", () => {
       await makeExam({ questionCount: 5 }),
       await makeExam({ questionCount: 1 }),
     ];
-    // Already published, and deliberately WITHOUT a paper — the batch must
-    // report it as done and leave it alone, not quietly re-publish it.
-    const alreadyPublished = await makeExam({ questionCount: 5, status: "published" });
-    const ids = [...drafts, alreadyPublished];
+    // Already published AND with a paper (the healthy case): nothing to do.
+    const healthy = await makeExam({ questionCount: 5, status: "published" });
+    await actAs(db, ADMIN, "authenticated");
+    await db.query(`select public.jh_publish_one($1)`, [healthy]);
+    await actAsService(db);
+    const withPaper = await scalar<string>(db, `select id from public.exam_papers where schedule_id=$1`, [healthy]);
+    expect(withPaper).toBeTruthy();
+
+    const ids = [...drafts, healthy];
 
     await actAs(db, ADMIN, "authenticated");
     const result = await scalar<{
       requested: number; published: number; failed: number; already: number;
-      results: { id: string; published: boolean; already?: boolean; error?: string }[];
+      repaired: number;
+      results: { id: string; published: boolean; already?: boolean; repaired?: boolean; error?: string }[];
     }>(db, `select public.jh_publish_schedules($1,$2::uuid[]) as r`, [courseId, ids]);
 
     expect(result.requested).toBe(4);
     expect(result.published).toBe(3);
     expect(result.already).toBe(1);
+    expect(result.repaired).toBe(0);
     expect(result.results).toHaveLength(4);
 
     await actAsService(db);
@@ -186,10 +193,36 @@ describe("publishing a whole routine at once", () => {
     const papers = await scalar<number>(
       db, `select count(distinct schedule_id)::int from public.exam_papers where schedule_id = any($1::uuid[])`,
       [ids]);
-    // The three drafts each got a paper; the already-published one was reported
-    // as such and left exactly as it was found.
-    expect(papers).toBe(3);
+    // All four now have a paper: the three drafts were built, and the healthy
+    // one kept the paper it already had.
+    expect(papers).toBe(4);
     void result;
+  });
+
+  it("repairs a published exam that never got a paper", async () => {
+    await actAsService(db);
+    // Exactly the production defect: status flipped to published, no paper.
+    const orphan = await makeExam({ questionCount: 5, status: "published" });
+
+    await actAs(db, ADMIN, "authenticated");
+    const result = await scalar<Record<string, unknown>>(
+      db, `select public.jh_publish_schedules($1,$2::uuid[]) as r`, [courseId, [orphan]]);
+    expect(result.published).toBe(1);
+    expect(result.repaired).toBe(1);
+    expect(result.already).toBe(0);
+    expect(result.failed).toBe(0);
+
+    await actAsService(db);
+    const papers = await scalar<number>(
+      db, `select count(*)::int from public.exam_papers where schedule_id=$1`, [orphan]);
+    expect(papers).toBe(1);
+
+    // Second run is a no-op: now it really is already published.
+    await actAs(db, ADMIN, "authenticated");
+    const again = await scalar<Record<string, unknown>>(
+      db, `select public.jh_publish_schedules($1,$2::uuid[]) as r`, [courseId, [orphan]]);
+    expect(again.already).toBe(1);
+    expect(again.repaired).toBe(0);
   });
 
   it("refuses a payload mixing another course's exams", async () => {

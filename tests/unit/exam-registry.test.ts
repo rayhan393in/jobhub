@@ -121,6 +121,15 @@ describe("summarizeBulk", () => {
     expect(result.message).toContain("আরও 4টি");
   });
 
+  it("mentions repaired exams separately from freshly published ones", () => {
+    const result = summarizeBulk(
+      { published: 4, failed: 0, already: 0, repaired: 4, results: [] },
+      titleOf,
+    );
+    expect(result.tone).toBe("success");
+    expect(result.message).toContain("প্রশ্নপত্র নতুন করে তৈরি");
+  });
+
   it("says so plainly when there was nothing to publish", () => {
     const result = summarizeBulk({ published: 0, failed: 0, already: 2, results: [] }, titleOf);
     expect(result.tone).toBe("success");

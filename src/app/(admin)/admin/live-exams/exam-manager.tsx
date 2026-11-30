@@ -253,8 +253,8 @@ export function ExamManager({
         body: JSON.stringify({ action: "publish_many", courseId: course.courseId, ids }),
       });
       const data = (await response.json()) as {
-        error?: string; published?: number; failed?: number; already?: number;
-        results?: { id: string; published: boolean; already?: boolean; error?: string }[];
+        error?: string; published?: number; failed?: number; already?: number; repaired?: number;
+        results?: { id: string; published: boolean; already?: boolean; repaired?: boolean; error?: string }[];
       };
       if (!response.ok) throw new Error(data.error ?? "প্রকাশ করা যায়নি।");
 
@@ -264,6 +264,7 @@ export function ExamManager({
           published: data.published ?? 0,
           failed: data.failed ?? 0,
           already: data.already ?? 0,
+          repaired: data.repaired ?? 0,
           results: data.results ?? [],
         },
         (id) => titleById.get(id) ?? "অজানা পরীক্ষা",
