@@ -122,6 +122,62 @@ describe("UniversalRoutineSheet", () => {
     expect(body.match(/বাংলা Grammar/g)).toHaveLength(1);
   });
 
+  it("shows an unlinked session's own note as the plate's topic, with no empty উপ-টপিক", () => {
+    // The 90-day plan keeps its topic as text for the sessions the BCS
+    // taxonomy cannot claim yet. That text is the day's content, so it must be
+    // rendered as the টপিক — shown under a "টপিক:" caption with no "উপ-টপিক:"
+    // line at all, rather than as a muted footnote under an empty caption.
+    const unlinked: SheetCourse = {
+      ...course,
+      days: [
+        {
+          date: "2026-11-28",
+          day_number: 1,
+          rows: [
+            row({
+              id: "p2",
+              slot_label: "P2 Second · ১ ঘণ্টা",
+              subject_title_bn: "সাধারণ বিজ্ঞান",
+              minutes: 60,
+              focus_note_bn: "পদার্থের অবস্থা ও ধর্ম",
+              topics: [],
+            }),
+            row({
+              id: "p3",
+              slot_label: "P3/P4 Third · ৪৫ মিনিট",
+              subject_title_bn: "English",
+              minutes: 45,
+              focus_note_bn: "Clauses & Phrases",
+              topics: [],
+            }),
+          ],
+        },
+      ],
+    };
+    // React escapes `&` in text nodes, so compare the decoded text.
+    const body = text(
+      renderToStaticMarkup(
+        React.createElement(UniversalRoutineSheet, {
+          course: unlinked,
+          priorities: BCS_PRIORITIES,
+          marks: { items: BCS_PRIORITY_MARKS, source: "bcs" },
+          initialCompletedDates: [],
+          today: "2026-11-28",
+          printHref: "/routines/print",
+        }),
+      ),
+    );
+    const decoded = body.replaceAll("&amp;", "&");
+    expect(decoded).toContain("টপিক: পদার্থের অবস্থা ও ধর্ম");
+    expect(decoded).toContain("টপিক: Clauses & Phrases");
+    // No plate may print a উপ-টপিক caption without subtopics behind it.
+    expect(body).not.toContain("উপ-টপিক:");
+  });
+
+  it("keeps উপ-টপিক when the syllabus really does provide subtopics", () => {
+    expect(text(render())).toContain("উপ-টপিক:");
+  });
+
   it("renders the topic section heading the figure specifies", () => {
     expect(text(render())).toContain("আজকের পড়ার বিষয় ও টপিক");
   });

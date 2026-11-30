@@ -227,6 +227,44 @@ export type PlanTopicPair = {
 };
 
 /**
+ * Declared start/end date per course, from `routine_plans`.
+ *
+ * The plan row is the authoritative Day 1 for a course: the admin manager reads
+ * it, the planner derives every day number from it, and the sessions were
+ * generated against it. The student page must therefore read the same value
+ * rather than re-deriving a start date from whichever session happens to sort
+ * first — that difference is exactly what made the two views disagree.
+ *
+ * One row per course: the published plan wins over a draft, and the earliest
+ * plan wins a tie, so calling this twice can never flip the start date.
+ */
+export async function listCoursePlanStarts(
+  courseIds: string[],
+): Promise<{ course_id: string; start_date: string | null; end_date: string | null; status: string }[]> {
+  if (courseIds.length === 0) return [];
+  const supabase = await getServerClient();
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from("routine_plans")
+    .select("course_id, start_date, end_date, status, created_at")
+    .in("course_id", courseIds)
+    .order("created_at", { ascending: true });
+  logDbError("course-plan-starts", error);
+
+  const seen = new Set<string>();
+  const rows: { course_id: string; start_date: string | null; end_date: string | null; status: string }[] = [];
+  // Published-first, then earliest: the loop keeps the first match per course.
+  for (const row of [...((data ?? []) as { course_id: string; start_date: string | null; end_date: string | null; status: string }[])].sort(
+    (a, b) => Number(b.status === "published") - Number(a.status === "published"),
+  )) {
+    if (seen.has(row.course_id)) continue;
+    seen.add(row.course_id);
+    rows.push(row);
+  }
+  return rows;
+}
+
+/**
  * First-study assignments resolved to Bengali titles, keyed by routine row.
  * This is the authoritative Topic → Subtopic pairing for the printable
  * routine: the per-row id arrays on `routines` lose the association between
