@@ -232,6 +232,8 @@ export function AutomationDashboard({
           frozen?: number;
           skipped?: number;
           dismissed?: number;
+          remaining?: number;
+          message?: string;
         };
         if (!response.ok) throw new Error(data.error ?? "কাজটি সম্পন্ন হয়নি।");
         const parts: string[] = [];
@@ -241,6 +243,10 @@ export function AutomationDashboard({
         if (data.frozen) parts.push(`${data.frozen}টি ফ্রোজেন (অপরিবর্তিত)`);
         if (data.dismissed) parts.push(`${data.dismissed}টি উপেক্ষা করা`);
         if (data.skipped) parts.push(`${data.skipped}টি আগেই সম্পন্ন`);
+        // `remaining` is the server telling the truth about a bounded batch: a
+        // 90-day first sync does not all happen in one click, and the admin has
+        // to know that rather than assume the rest failed.
+        if (data.remaining) parts.push(`${data.remaining}টি দিন বাকি — আবার চালান`);
         setNotice(parts.length > 0 ? `${successMessage} — ${parts.join(", ")}।` : successMessage);
         setConfirmDismiss(false);
         await load(course.courseId);

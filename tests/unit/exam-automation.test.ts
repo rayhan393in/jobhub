@@ -281,6 +281,13 @@ describe("scenario 3: generating for a new routine day", () => {
     expect(outcome.actions[0].kind).toBe("create_draft");
     if (outcome.actions[0].kind === "create_draft") {
       expect(outcome.actions[0].payload).toMatchObject({ pyqCount: 60, practiceCount: 40, questionCount: 100 });
+      // The planner must NOT invent a clock time: the routine knows the day and
+      // the applier derives 21:00 Asia/Dhaka from it. Sending a guess here is
+      // what made a "create" action unfillable before — an empty startsAt
+      // aborted the whole sync transaction.
+      expect(outcome.actions[0].payload).not.toHaveProperty("startsAt");
+      expect(outcome.actions[0].payload).not.toHaveProperty("endsAt");
+      expect(outcome.actions[0].payload).not.toHaveProperty("resultReleaseAt");
     }
   });
 
