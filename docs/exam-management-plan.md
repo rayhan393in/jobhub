@@ -91,7 +91,7 @@ Module 3 fills.
 | No course/plan selector on exams | `/admin/exams` lists 40 schedules, unfilterable by plan |
 | Analytics = platform counts only | No per-student, per-topic, per-exam analysis |
 | `archived` status impossible | Cancelled exams clutter the registry forever |
-| Morning exam **time** defaults to 21:00 | Daily exam publishes at 9 PM, reference shows 5 PM |
+| Morning exam **time** defaults to 21:00 | Daily exam published at 9 PM, reference shows 5 PM — changed to a 17:00–21:30 window in `20270105` |
 
 ### 1.6 Data-integrity risks found
 
@@ -280,9 +280,9 @@ Automation rules engine + sync runner + its dashboard; Performance & Analytics.
 
 ### Small defects this audit already found (fixed as part of step 2)
 
-- `daily-exam` POST defaults `startTime` to `21:00`; the reference design shows a
-  5 PM exam. Make it configurable per course with 21:00 kept as the default for
-  existing behaviour, and surface it in the editor.
+- `daily-exam` POST defaulted `startTime` to `21:00`; the reference design shows
+  a 5 PM exam. It is configurable per request and now defaults to 17:00, the
+  opening of the live-exam window (see §7.5).
 - `/admin/exams` loads 40 schedules with no course filter — 19 published daily
   exams make the weekly/draft ones hard to find.
 - `exam_schedules` duplicate-index error is surfaced raw; translate it.
@@ -375,7 +375,8 @@ halfway and leaves the admin guessing.
 exam_generation_rules: 1 (BCS plan rule, one_per_day, 100 q = 60 PYQ : 40 practice)
 exam_sync_logs: 90 synced, 0 pending
 exam_schedules (bcs): 90 — 2026-12-01 … 2027-02-28, 1 published + 89 drafts
-                      every row shortfall = 0, 21:00–22:00 Asia/Dhaka, 100 questions
+                      every row shortfall = 0, 100 questions
+                      (window at the time: 21:00–22:00 Asia/Dhaka; since `20270105`: 17:00–21:30)
 paper for 2026-12-01: published, 100/100 distinct questions,
                       subjects exactly that day's blocks — বাংলা ৭০ · সাধারণ বিজ্ঞান ২০ · English ১০
 petrobangla-ae-eee: 1 exam, untouched
@@ -576,3 +577,65 @@ therefore applied through the Supabase connector (`create_migration`), one
 statement-set per file, and `schema_migrations` in the hosted project does not
 record them. Either add the secret so the workflow can run, or treat the
 connector as the migration channel — but do not let the two disagree silently.
+
+### 7.5 Live-exam window moved to 17:00–21:30 Asia/Dhaka (2027-01-05)
+
+The 9 PM start was a defect from the first audit (`| Morning exam time defaults
+to 21:00 |` in §1.5) that nobody had acted on. A live exam at 21:00–22:00 in
+Dhaka is late for students who sit it after a full day, and the one-hour
+`ends_at` left a late entrant with a truncated sitting.
+
+Decision (confirmed with the operator): the window applies to **every** routine
+day — all 90 exams of the 90-day routine, not just 01/12 — and each candidate
+still sits **60 minutes** inside it.
+
+```
+exam opens          17:00 Asia/Dhaka   11:00Z
+entry window ends   21:30 Asia/Dhaka   15:30Z   (4.5 hours to start)
+per-candidate       duration_minutes = 60 everywhere
+deadline            least(now + duration, ends_at)   [unchanged, jh_enter_exam]
+results release     22:00 Asia/Dhaka   16:00Z  (ends_at + 30 min)
+time_rule           "17:00–21:30 Asia/Dhaka"
+```
+
+Migration `20270105000000_live_exam_window_1700_2130.sql` (rollback in
+`supabase/rollbacks/`):
+
+1. `jh_routine_day_timing()` returns 17:00 / 21:30 / +30 min and now also
+   echoes `durationMinutes`, so the applier and the admin UI read one rule.
+2. `duration_minutes` checks on `exam_schedules`, `exam_templates` and
+   `exam_generation_rules` raised from 1–240 to 1–300. The cap was the real
+   blocker: the old 60-minute sitting is kept, but any future longer sitting
+   could not be stored at 240.
+3. `jh_apply_exam_sync()` rebuilt on the new timing — a `create_draft` action
+   now derives the window from the routine date instead of a caller-supplied
+   `startsAt`, and stamps `"17:00–21:30 Asia/Dhaka"`.
+4. `exam_templates.default_start_time` default → `'17:00'` (no rows existed).
+5. Bulk move of future published automation exams:
+   `starts_at = 17:00, ends_at = 21:30, result_release_at = 22:00` on that
+   exam's own Dhaka date, `duration_minutes` untouched.
+
+The bulk move is guarded by `starts_at > now()` and the freeze trigger, so a
+re-run is safe: started exams are skipped by design, never rescheduled.
+
+Frontend mirror: `src/lib/exams/window.ts` (`LIVE_EXAM_OPENS_AT`,
+`LIVE_EXAM_CLOSES_AT`, `LIVE_EXAM_RESULT_DELAY_MINUTES`, `LIVE_EXAM_RULE_LABEL`,
+`routineDayWindow()`), used by the daily-exam route, the templates route, the
+daily panel and the create-exam wizard. `tests/unit/live-exam-window.test.ts`
+pins the instants.
+
+Production state after the migration (verified):
+
+```
+exam_schedules (automation, published): 90
+  at 17:00 Dhaka: 90 · entry close 21:30: 90 · duration 60: 90
+  first 2026-12-01 11:00Z … last close 2027-02-28 15:30Z
+01/12 exam 076dd06b: published, 100 questions, 100-question paper (68 ধ্বনি ও বর্ণ),
+  releases 22:00 Dhaka
+jh_apply_exam_sync('[]') → applied 0, created 0, skipped 0  (parses and runs)
+```
+
+Note: `docs/live-exam-sql-editor-guide.md` still shows `21:00` in its copy-paste
+examples. Those are hand-written SQL snippets for one-off exams, not the
+automation, so they remain valid as arbitrary times — but do not copy them
+expecting the routine window.
