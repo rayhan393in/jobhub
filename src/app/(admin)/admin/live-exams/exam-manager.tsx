@@ -4,7 +4,7 @@ import * as React from "react";
 import {
   AlertTriangle, ArrowUpRight, CalendarClock, CheckCheck, CircleSlash, Copy, Eye, FileText, Filter,
   Layers, ListChecks, Pencil, Play, Plus, Radio, RefreshCcw, Search, Settings2, ShieldCheck,
-  Trash2, Trophy, Users,
+  Trash2, Trophy, Users, Square, CheckSquare, PencilLine, Send,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -15,6 +15,9 @@ import { CourseSelector, useCoursePlan, type CourseOption } from "@/components/a
 import {
   DISPLAY_STATUS_LABELS, configIssues, type DisplayExamStatus,
 } from "@/lib/exams/status";
+import {
+  deriveTotalMarks, editability, publishableIds, selectionState, summarizeBulk, toggleAll, toggleOne,
+} from "@/lib/exams/registry";
 
 export type ExamRow = {
   id: string;
@@ -25,6 +28,8 @@ export type ExamRow = {
   duration_minutes: number;
   question_count: number;
   total_marks: number;
+  positive_marks: number;
+  negative_marks: number;
   status: string;
   display_status: DisplayExamStatus;
   sync_status: string;
@@ -72,6 +77,18 @@ const STATUS_ORDER: DisplayExamStatus[] = [
 
 type Tab = "registry" | "templates" | "create";
 
+/** The editable fields of one exam, as the dialog holds them. */
+type EditorState = {
+  exam: ExamRow;
+  titleBn: string;
+  date: string;
+  time: string;
+  durationMinutes: number;
+  questionCount: number;
+  positiveMarks: number;
+  negativeMarks: number;
+};
+
 export function ExamManager({
   courses,
   initialCourseId,
@@ -99,6 +116,11 @@ export function ExamManager({
     { kind: "cancel" | "archive" | "delete" | "complete" | "restore"; exam: ExamRow } | null
   >(null);
   const [reschedule, setReschedule] = React.useState<{ exam: ExamRow; date: string; time: string } | null>(null);
+  /** Multi-select for "সব একসাথে প্রকাশ". Ids, not rows, so a reload cannot
+   *  leave a stale selection pointing at an exam that changed. */
+  const [selected, setSelected] = React.useState<Set<string>>(() => new Set());
+  const [bulkOpen, setBulkOpen] = React.useState(false);
+  const [editor, setEditor] = React.useState<EditorState | null>(null);
 
   const load = React.useCallback(
     async (courseId: string) => {
@@ -138,6 +160,7 @@ export function ExamManager({
     setDetail(null);
     setStatusFilter("all");
     setSourceFilter("all");
+    setSelected(new Set());
   }, [course.courseId]);
 
   const visible = React.useMemo(
@@ -209,6 +232,96 @@ export function ExamManager({
       await load(course.courseId);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "সময় বদলানো যায়নি।");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /** Publishes every selected draft in ONE request and names what failed. */
+  async function doBulkPublish() {
+    const ids = publishableIds(payload.exams.filter((exam) => selected.has(exam.id)));
+    if (ids.length === 0) {
+      setError("প্রকাশ করার মতো ড্রাফট বাছাই করা হয়নি।");
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      const response = await fetch("/api/admin/live-exams", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "publish_many", courseId: course.courseId, ids }),
+      });
+      const data = (await response.json()) as {
+        error?: string; published?: number; failed?: number; already?: number;
+        results?: { id: string; published: boolean; already?: boolean; error?: string }[];
+      };
+      if (!response.ok) throw new Error(data.error ?? "প্রকাশ করা যায়নি।");
+
+      const titleById = new Map(payload.exams.map((exam) => [exam.id, exam.title_bn]));
+      const summary = summarizeBulk(
+        {
+          published: data.published ?? 0,
+          failed: data.failed ?? 0,
+          already: data.already ?? 0,
+          results: data.results ?? [],
+        },
+        (id) => titleById.get(id) ?? "অজানা পরীক্ষা",
+      );
+      if (summary.tone === "warning") setError(summary.message);
+      else setNotice(summary.message);
+      setBulkOpen(false);
+      setSelected(new Set());
+      await load(course.courseId);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "প্রকাশ করা যায়নি।");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /** Saves an edit through `jh_edit_exam`; the database rebuilds the paper if needed. */
+  async function doEdit() {
+    if (!editor) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const payloadPatch: Record<string, unknown> = {};
+      if (editor.titleBn.trim() && editor.titleBn.trim() !== editor.exam.title_bn) {
+        payloadPatch.titleBn = editor.titleBn.trim();
+      }
+      const startsAt = `${editor.date}T${editor.time}:00+06:00`;
+      if (new Date(startsAt).getTime() !== new Date(editor.exam.starts_at).getTime()) {
+        payloadPatch.startsAt = startsAt;
+      }
+      if (editor.durationMinutes !== editor.exam.duration_minutes) payloadPatch.durationMinutes = editor.durationMinutes;
+      if (editor.questionCount !== editor.exam.question_count) payloadPatch.questionCount = editor.questionCount;
+      if (editor.positiveMarks !== editor.exam.positive_marks) payloadPatch.positiveMarks = editor.positiveMarks;
+      if (editor.negativeMarks !== editor.exam.negative_marks) payloadPatch.negativeMarks = editor.negativeMarks;
+
+      if (Object.keys(payloadPatch).length === 0) {
+        setEditor(null);
+        return;
+      }
+
+      const response = await fetch("/api/admin/live-exams", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "edit", id: editor.exam.id, ...payloadPatch }),
+      });
+      const data = (await response.json()) as { error?: string; exam?: { rebuilt_paper?: boolean } };
+      if (!response.ok) throw new Error(data.error ?? "সম্পাদনা সংরক্ষণ করা যায়নি।");
+
+      setNotice(
+        data.exam?.rebuilt_paper
+          ? `${editor.exam.title_bn} — সংরক্ষিত, নতুন প্রশ্নপত্র তৈরি হয়েছে (পুরনোটি সংরক্ষিত আছে)`
+          : `${editor.exam.title_bn} — সংরক্ষিত`,
+      );
+      setEditor(null);
+      setDetail(null);
+      await load(course.courseId);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "সম্পাদনা সংরক্ষণ করা যায়নি।");
     } finally {
       setBusy(false);
     }
@@ -336,6 +449,12 @@ export function ExamManager({
           onReschedule={(exam) => setReschedule(toForm(exam))}
           onConfirm={(kind, exam) => setConfirm({ kind, exam })}
           canEdit={canEdit}
+          selected={selected}
+          onToggleOne={(id) => setSelected((current) => toggleOne(current, id))}
+          onToggleAll={() => setSelected((current) => toggleAll(current, visible))}
+          onBulkPublish={() => setBulkOpen(true)}
+          onEdit={(exam) => setEditor(toEditor(exam))}
+          busy={busy}
           filtersActive={statusFilter !== "all" || sourceFilter !== "all" || planFilter !== "all"}
           onClearFilters={() => {
             setStatusFilter("all");
@@ -384,6 +503,11 @@ export function ExamManager({
               {detail.display_status === "draft" ? (
                 <Button size="sm" loading={busy} disabled={!canEdit} onClick={() => void act("publish", detail)}>
                   <Play className="size-3.5" aria-hidden /> প্রকাশ করুন
+                </Button>
+              ) : null}
+              {canEdit && editability(detail).editable ? (
+                <Button size="sm" variant="outline" onClick={() => setEditor(toEditor(detail))}>
+                  <PencilLine className="size-3.5" aria-hidden /> সম্পাদনা
                 </Button>
               ) : null}
               {detail.status === "draft" || detail.status === "published" ? (
@@ -451,6 +575,43 @@ export function ExamManager({
         ) : null}
       </Dialog>
 
+      {/* bulk publish */}
+      <Dialog
+        open={bulkOpen}
+        title="সব একসাথে প্রকাশ করবেন?"
+        description="বাছাই করা প্রতিটি ড্রাফটের প্রশ্নপত্র তৈরি হবে এবং শিক্ষার্থীদের জন্য নির্ধারিত হিসেবে দেখা যাবে।"
+        onClose={() => setBulkOpen(false)}
+        footer={
+          <div className="flex justify-end gap-2">
+            <Button size="sm" variant="ghost" onClick={() => setBulkOpen(false)}>
+              বাতিল
+            </Button>
+            <Button size="sm" loading={busy} onClick={() => void doBulkPublish()}>
+              <Send className="size-3.5" aria-hidden /> {formatNumber(publishableIds(payload.exams.filter((exam) => selected.has(exam.id))).length)}টি প্রকাশ করুন
+            </Button>
+          </div>
+        }
+      >
+        <div className="space-y-2">
+          <p className="text-[0.75rem] text-[var(--text-muted)]">
+            প্রতিটি পরীক্ষার জন্য প্রশ্নব্যাংক যাচাই হবে। যেটিতে যথেষ্ট যাচাইকৃত প্রশ্ন নেই সেটি ড্রাফটই থাকবে,
+            আর কারণটি প্রকাশের পরে বার্তায় দেখানো হবে। একটির ব্যর্থতায় বাকিগুলো আটকাবে না।
+          </p>
+          <p className="rounded-lg bg-[var(--surface-muted)] px-2.5 py-1.5 text-[0.6875rem] text-[var(--text-subtle)]">
+            শুরু হয়ে যাওয়া বা জমা দেওয়া উত্তর আছে এমন পরীক্ষা এই কাজে ঢুকবে না — সেগুলো ডেটাবেস নিজেই আটকে দেয়।
+          </p>
+        </div>
+      </Dialog>
+
+      {/* edit dialog */}
+      <EditDialog
+        state={editor}
+        busy={busy}
+        onChange={setEditor}
+        onClose={() => setEditor(null)}
+        onSave={() => void doEdit()}
+      />
+
       {/* confirmation */}
       <ConfirmDialog
         state={confirm}
@@ -497,8 +658,175 @@ function toForm(exam: ExamRow) {
   };
 }
 
+function toEditor(exam: ExamRow): EditorState {
+  const form = toForm(exam);
+  return {
+    exam,
+    titleBn: exam.title_bn,
+    date: form.date,
+    time: form.time,
+    durationMinutes: exam.duration_minutes,
+    questionCount: exam.question_count,
+    positiveMarks: Number(exam.positive_marks ?? 1),
+    negativeMarks: Number(exam.negative_marks ?? 0),
+  };
+}
+
+/**
+ * One dialog for every field the freeze rule still allows.
+ *
+ * It shows what will happen *before* saving — specifically whether the paper
+ * will be rebuilt, because that is the consequence an admin cares about: the
+ * questions change. Marks are not editable independently; the total is derived
+ * from questions × positive marks, and the database derives it too.
+ */
+function EditDialog({
+  state, busy, onChange, onClose, onSave,
+}: {
+  state: EditorState | null;
+  busy: boolean;
+  onChange: (next: EditorState) => void;
+  onClose: () => void;
+  onSave: () => void;
+}) {
+  if (!state) return null;
+  const permission = editability(state.exam);
+  const total = deriveTotalMarks(state.questionCount, state.positiveMarks);
+  const configChanged =
+    state.questionCount !== state.exam.question_count ||
+    state.durationMinutes !== state.exam.duration_minutes ||
+    state.positiveMarks !== Number(state.exam.positive_marks ?? 1) ||
+    state.negativeMarks !== Number(state.exam.negative_marks ?? 0);
+  const rebuilds = state.exam.status === "published" && configChanged;
+
+  return (
+    <Dialog
+      open
+      title="পরীক্ষা সম্পাদনা"
+      description={
+        state.exam.status === "published"
+          ? "প্রকাশিত হয়েছে, কিন্তু শুরু হয়নি — এখনো সম্পাদনা করা যায়। শুরু হলে বা কেউ উত্তর জমা দিলে ডেটাবেস নিজেই বন্ধ করে দেবে।"
+          : "ড্রাফট — যা খুশি বদলাতে পারেন, এখনো কোনো শিক্ষার্থী এটি দেখেনি।"
+      }
+      onClose={onClose}
+      width="md"
+      footer={
+        <div className="flex justify-end gap-2">
+          <Button size="sm" variant="ghost" onClick={onClose}>
+            বাতিল
+          </Button>
+          <Button size="sm" loading={busy} disabled={!permission.editable} onClick={onSave}>
+            সংরক্ষণ
+          </Button>
+        </div>
+      }
+    >
+      <div className="space-y-2.5">
+        {!permission.editable ? (
+          <p className="rounded-lg bg-amber-50 px-2.5 py-1.5 text-[0.6875rem] font-medium text-amber-800">
+            {permission.reason}
+          </p>
+        ) : null}
+
+        <label className="block">
+          <span className="text-[0.6875rem] font-semibold text-[var(--text-muted)]">পরীক্ষার নাম</span>
+          <input
+            value={state.titleBn}
+            onChange={(event) => onChange({ ...state, titleBn: event.target.value })}
+            className="mt-1 h-10 w-full rounded-xl border border-[var(--border)] px-3 text-[0.8125rem]"
+          />
+        </label>
+
+        <div className="grid gap-2 sm:grid-cols-2">
+          <label className="block">
+            <span className="text-[0.6875rem] font-semibold text-[var(--text-muted)]">তারিখ (ঢাকা)</span>
+            <input
+              type="date"
+              value={state.date}
+              onChange={(event) => onChange({ ...state, date: event.target.value })}
+              className="mt-1 h-10 w-full rounded-xl border border-[var(--border)] px-3 text-[0.8125rem]"
+            />
+          </label>
+          <label className="block">
+            <span className="text-[0.6875rem] font-semibold text-[var(--text-muted)]">শুরুর সময়</span>
+            <input
+              type="time"
+              value={state.time}
+              onChange={(event) => onChange({ ...state, time: event.target.value })}
+              className="mt-1 h-10 w-full rounded-xl border border-[var(--border)] px-3 text-[0.8125rem]"
+            />
+          </label>
+        </div>
+
+        <div className="grid gap-2 sm:grid-cols-3">
+          <label className="block">
+            <span className="text-[0.6875rem] font-semibold text-[var(--text-muted)]">সময়কাল (মিনিট)</span>
+            <input
+              type="number"
+              min={1}
+              max={240}
+              value={state.durationMinutes}
+              onChange={(event) => onChange({ ...state, durationMinutes: Number(event.target.value) })}
+              className="mt-1 h-10 w-full rounded-xl border border-[var(--border)] px-3 text-[0.8125rem]"
+            />
+          </label>
+          <label className="block">
+            <span className="text-[0.6875rem] font-semibold text-[var(--text-muted)]">প্রশ্নসংখ্যা</span>
+            <input
+              type="number"
+              min={1}
+              max={200}
+              value={state.questionCount}
+              onChange={(event) => onChange({ ...state, questionCount: Number(event.target.value) })}
+              className="mt-1 h-10 w-full rounded-xl border border-[var(--border)] px-3 text-[0.8125rem]"
+            />
+          </label>
+          <label className="block">
+            <span className="text-[0.6875rem] font-semibold text-[var(--text-muted)]">সঠিক উত্তরের নম্বর</span>
+            <input
+              type="number"
+              min={0.25}
+              max={10}
+              step={0.25}
+              value={state.positiveMarks}
+              onChange={(event) => onChange({ ...state, positiveMarks: Number(event.target.value) })}
+              className="mt-1 h-10 w-full rounded-xl border border-[var(--border)] px-3 text-[0.8125rem]"
+            />
+          </label>
+        </div>
+
+        <label className="block">
+          <span className="text-[0.6875rem] font-semibold text-[var(--text-muted)]">ভুল উত্তরের কাটা</span>
+          <input
+            type="number"
+            min={0}
+            max={10}
+            step={0.25}
+            value={state.negativeMarks}
+            onChange={(event) => onChange({ ...state, negativeMarks: Number(event.target.value) })}
+            className="mt-1 h-10 w-full rounded-xl border border-[var(--border)] px-3 text-[0.8125rem]"
+          />
+        </label>
+
+        <div className="rounded-lg bg-[var(--surface-muted)] px-2.5 py-2 text-[0.6875rem] leading-relaxed text-[var(--text-subtle)]">
+          <p>
+            মোট নম্বর স্বয়ংক্রিয়: {formatNumber(state.questionCount)} × {formatNumber(state.positiveMarks)} ={" "}
+            <strong className="text-[var(--text)]">{formatNumber(total)}</strong>
+          </p>
+          <p className="mt-1">
+            {rebuilds
+              ? "কনফিগ বদলেছে — সংরক্ষণে নতুন প্রশ্নপত্র তৈরি হবে, আর পুরনোটি সংস্করণ-ইতিহাসে থেকে যাবে।"
+              : "প্রশ্নপত্র অপরিবর্তিত থাকবে — শুধু সময়/নাম সংরক্ষিত হবে।"}
+          </p>
+        </div>
+      </div>
+    </Dialog>
+  );
+}
+
 function Registry({
-  exams, total, loading, query, onQuery, onOpen, onReschedule, onConfirm, canEdit, filtersActive, onClearFilters,
+  exams, total, loading, query, onQuery, onOpen, onReschedule, onConfirm, canEdit,
+  selected, onToggleOne, onToggleAll, onBulkPublish, onEdit, busy, filtersActive, onClearFilters,
 }: {
   exams: ExamRow[];
   total: number;
@@ -509,9 +837,21 @@ function Registry({
   onReschedule: (exam: ExamRow) => void;
   onConfirm: (kind: "cancel" | "archive" | "delete" | "complete" | "restore", exam: ExamRow) => void;
   canEdit: boolean;
+  selected: ReadonlySet<string>;
+  onToggleOne: (id: string) => void;
+  onToggleAll: () => void;
+  onBulkPublish: () => void;
+  onEdit: (exam: ExamRow) => void;
+  busy: boolean;
   filtersActive: boolean;
   onClearFilters: () => void;
 }) {
+  // A displayed exam is selectable only if it is still a draft — selecting a
+  // published one would promise an action there is nothing to do for.
+  const draftsShown = publishableIds(exams);
+  const selection = selectionState(selected, exams);
+  const chosenCount = draftsShown.filter((id) => selected.has(id)).length;
+
   return (
     <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
@@ -533,6 +873,17 @@ function Registry({
             <Button size="sm" variant="ghost" onClick={onClearFilters}>
               <Filter className="size-3" aria-hidden /> ফিল্টার মুছুন
             </Button>
+          ) : null}
+          {canEdit && draftsShown.length > 0 ? (
+            <>
+              <Button size="sm" variant="ghost" onClick={onToggleAll}>
+                {selection === "all" ? <Square className="size-3" aria-hidden /> : <CheckSquare className="size-3" aria-hidden />}
+                {selection === "all" ? "সব বাদ" : `সব ড্রাফট বাছাই (${formatNumber(draftsShown.length)})`}
+              </Button>
+              <Button size="sm" loading={busy} disabled={chosenCount === 0} onClick={onBulkPublish}>
+                <Send className="size-3" aria-hidden /> সব একসাথে প্রকাশ{chosenCount > 0 ? ` (${formatNumber(chosenCount)})` : ""}
+              </Button>
+            </>
           ) : null}
         </div>
 
@@ -557,7 +908,24 @@ function Registry({
         ) : (
           <ul className="divide-y divide-[var(--border)]">
             {exams.map((exam) => (
-              <li key={exam.id} className="flex flex-wrap items-center gap-2 px-3 py-2 hover:bg-[var(--surface-muted)]/60">
+              <li
+                key={exam.id}
+                className={cn(
+                  "flex flex-wrap items-center gap-2 px-3 py-2 hover:bg-[var(--surface-muted)]/60",
+                  selected.has(exam.id) && "bg-[var(--brand-soft)]/40",
+                )}
+              >
+                {canEdit && exam.status === "draft" ? (
+                  <input
+                    type="checkbox"
+                    checked={selected.has(exam.id)}
+                    onChange={() => onToggleOne(exam.id)}
+                    className="size-3.5 shrink-0 accent-[var(--brand)]"
+                    aria-label={`${exam.title_bn} বাছাই করুন`}
+                  />
+                ) : (
+                  <span className="w-3.5 shrink-0" aria-hidden />
+                )}
                 <button
                   type="button"
                   onClick={() => onOpen(exam)}
@@ -590,6 +958,9 @@ function Registry({
                 </button>
                 <div className="flex shrink-0 items-center gap-1">
                   <IconAction label="বিস্তারিত" onClick={() => onOpen(exam)}><Eye className="size-3.5" /></IconAction>
+                  {canEdit && editability(exam).editable ? (
+                    <IconAction label="সম্পাদনা" onClick={() => onEdit(exam)}><PencilLine className="size-3.5" /></IconAction>
+                  ) : null}
                   {canEdit && (exam.status === "draft" || exam.status === "published") ? (
                     <IconAction label="সময় বদলান" onClick={() => onReschedule(exam)}><CalendarClock className="size-3.5" /></IconAction>
                   ) : null}
