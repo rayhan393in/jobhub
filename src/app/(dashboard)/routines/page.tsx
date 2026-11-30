@@ -28,7 +28,7 @@ import {
   listSubjects,
   listTopicsWithSubtopics,
 } from "@/lib/queries";
-import { dhakaDateKey, formatDate, formatNumber } from "@/lib/format";
+import { dhakaDateKey, formatDate, formatNumber, toBengaliDigits } from "@/lib/format";
 import { dayNumber, topicsForRoutine } from "@/lib/routine-day-lines";
 import type { PlanTopic } from "@/lib/study-plan";
 
@@ -181,7 +181,10 @@ export default async function RoutinesPage({
           .map((routine) => ({
             id: routine.id,
             routine_date: routine.routine_date,
-            title_bn: routine.title_bn,
+            // The plan writes English numerals ("দিন 1 · ফেজ ১ · P1 Main — …").
+            // Every other number on the page is Bengali, so the title is
+            // normalised once here rather than in each view.
+            title_bn: toBengaliDigits(routine.title_bn),
             subject_title_bn: routine.subject_title_bn ?? null,
             minutes: routine.minutes,
             slot_label: routine.slot_label ?? null,
