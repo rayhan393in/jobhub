@@ -334,21 +334,8 @@ describe("editing an exam", () => {
       [courseId],
     );
     expect(subjects.length).toBe(3);
-    // Every subject must be able to supply its share, or publishing fails for a
-    // reason that has nothing to do with what is being tested.
-    const shortage = await scalar<number>(
-      db,
-      `select coalesce(sum(greatest(0, (i->>'count')::int - public.jh_question_availability($1,
-                nullif(i->>'subject_id','')::uuid, null, null))), 0)::int
-         from jsonb_array_elements($2::jsonb->'items') i`,
-      [courseId, JSON.stringify({
-        items: subjects.map((subject) => ({
-          subject_id: subject.id,
-          count: Math.max(2, Math.floor(subject.available / 3)),
-        })),
-      })]);
     const composition = {
-      items: subjects.map((subject, index) => ({
+      items: subjects.map((subject) => ({
         subject_id: subject.id,
         topic_id: null,
         subtopic_id: null,
