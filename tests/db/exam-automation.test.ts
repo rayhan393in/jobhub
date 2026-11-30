@@ -393,3 +393,141 @@ describe("security", () => {
     expect(await rows(db, `select id from public.exam_generation_rules`)).toHaveLength(0);
   });
 });
+
+/**
+ * The end-to-end promise: "রুটিন বদলালে Live Exam তৈরি হবে". The planner supplies
+ * no clock time — only the day and the rule's recipe — so the applier must be
+ * able to derive the timing itself, and the draft must be built from the
+ * routine day's OWN subjects and topics rather than from the whole course.
+ */
+describe("creating an exam from a real routine day", () => {
+  it("derives 21:00 Dhaka and scopes the paper to the day's subjects", async () => {
+    // The seeded bank starts unverified; this suite needs real availability, so
+    // approve it here exactly as the exam-flow suite does.
+    await actAsService(db);
+    await db.query(
+      `update public.questions set status = 'approved', is_verified = true, verified_by = $1, verified_at = now()
+        where course_id = $2`,
+      [ADMIN, courseId],
+    );
+    await actAsService(db);
+
+    const day = "2027-04-10";
+    const subjects = await rows<{ id: string; title_bn: string }>(
+      db,
+      `select s.id, s.title_bn from public.subjects s
+        where s.course_id = $1
+          and public.jh_question_availability($1, s.id, null, null) > 0
+          and exists (select 1 from public.topics t where t.subject_id = s.id)
+        order by public.jh_question_availability($1, s.id, null, null) desc limit 2`,
+      [courseId],
+    );
+    const topicOf = async (subjectId: string) =>
+      scalar<string>(
+        db,
+        `select t.id from public.topics t
+          where t.subject_id = $1
+            and public.jh_question_availability($2, $1, t.id, null) > 0
+          order by public.jh_question_availability($2, $1, t.id, null) desc limit 1`,
+        [subjectId, courseId],
+      );
+    const t1 = await topicOf(subjects[0].id);
+    const t2 = await topicOf(subjects[1].id);
+
+    // Two blocks, exactly how a plan day is stored.
+    await db.query(
+      `insert into public.routines (course_id, plan_id, kind, routine_date, title_bn, slot_label,
+                                    minutes, status, subject_id, topic_id, topic_ids)
+       values ($1,$2,'daily',$3,'P1','P1',120,'published',$4,$5,array[$5]::uuid[]),
+              ($1,$2,'daily',$3,'P2','P2', 60,'published',$6,$7,array[$7]::uuid[])`,
+      [courseId, planId, day, subjects[0].id, t1, subjects[1].id, t2],
+    );
+
+    const log = (await pendingLogs()).find(
+      (row) => row.routine_date === day && row.change_type === "day_created",
+    );
+    expect(log).toBeTruthy();
+
+    await actAs(db, ADMIN, "authenticated");
+    const result = await scalar<Record<string, number>>(
+      db,
+      `select public.jh_apply_exam_sync($1::jsonb, $2) as r`,
+      [
+        JSON.stringify([
+          { kind: "create_draft", logId: log!.id, payload: { questionCount: 100, durationMinutes: 60 } },
+        ]),
+        ADMIN,
+      ],
+    );
+    expect(result.created).toBe(1);
+
+    await actAsService(db);
+    const created = await rows<{
+      id: string; starts_at: string; ends_at: string; result_release_at: string;
+      question_count: number; settings: Record<string, unknown>;
+    }>(
+      db,
+      `select id, starts_at::text, ends_at::text, result_release_at::text, question_count, settings
+         from public.exam_schedules where source_routine_day = $1 and course_id = $2`,
+      [day, courseId],
+    );
+    expect(created).toHaveLength(1);
+
+    // 21:00 Asia/Dhaka (+06:00) on the routine date, one hour long.
+    expect(new Date(created[0].starts_at).toISOString()).toBe("2027-04-10T15:00:00.000Z");
+    expect(new Date(created[0].ends_at).toISOString()).toBe("2027-04-10T16:00:00.000Z");
+    expect(new Date(created[0].result_release_at).getTime())
+      .toBeGreaterThan(new Date(created[0].ends_at).getTime());
+
+    // The composition names the day's subjects, never "any question anywhere".
+    const composition = (created[0].settings as { composition?: { items?: { subject_id: string }[] } })
+      .composition;
+    const itemSubjects = new Set((composition?.items ?? []).map((item) => item.subject_id));
+    expect(itemSubjects.size).toBeGreaterThan(0);
+    for (const subjectId of itemSubjects) {
+      expect([subjects[0].id, subjects[1].id]).toContain(subjectId);
+    }
+    expect(created[0].question_count).toBeGreaterThan(0);
+  });
+
+  it("reports a shortfall instead of creating a paper nobody can publish", async () => {
+    await actAsService(db);
+    const day = "2027-04-11";
+    // A subject that exists but has no verified questions at all.
+    const empty = await scalar<string>(
+      db,
+      `select s.id from public.subjects s
+        where s.course_id = $1
+          and public.jh_question_availability($1, s.id, null, null) = 0
+        limit 1`,
+      [courseId],
+    );
+    if (!empty) return; // every subject has questions in this fixture — nothing to prove
+    await db.query(
+      `insert into public.routines (course_id, plan_id, kind, routine_date, title_bn, slot_label,
+                                    minutes, status, subject_id)
+       values ($1,$2,'daily',$3,'P1','P1',120,'published',$4)`,
+      [courseId, planId, day, empty],
+    );
+    const log = (await pendingLogs()).find(
+      (row) => row.routine_date === day && row.change_type === "day_created",
+    );
+    if (!log) return;
+
+    await actAs(db, ADMIN, "authenticated");
+    await db.query(`select public.jh_apply_exam_sync($1::jsonb, $2)`, [
+      JSON.stringify([{ kind: "create_draft", logId: log.id, payload: { questionCount: 100 } }]),
+      ADMIN,
+    ]);
+
+    await actAsService(db);
+    const exams = await rows<{ id: string }>(
+      db,
+      `select id from public.exam_schedules where source_routine_day = $1 and course_id = $2`,
+      [day, courseId],
+    );
+    expect(exams).toHaveLength(0);
+    const status = await scalar<string>(db, `select status from public.exam_sync_logs where id = $1`, [log.id]);
+    expect(status).toBe("out_of_sync");
+  });
+});

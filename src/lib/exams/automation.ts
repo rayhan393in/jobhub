@@ -215,6 +215,11 @@ export function decideForChange(
         return { actions, summary };
       }
     }
+    // No clock time here on purpose: the routine knows the DAY, and the rule
+    // knows the length. `jh_apply_exam_sync` derives 21:00 Asia/Dhaka from the
+    // routine date (`jh_routine_day_timing`) and builds the paper's composition
+    // from that day's own routine rows (`jh_routine_day_composition`). Sending a
+    // guessed `startsAt` from the planner would be a second source of truth.
     actions.push({
       kind: "create_draft",
       logId: change.id,

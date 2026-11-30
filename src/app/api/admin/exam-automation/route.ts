@@ -47,6 +47,13 @@ function adminDb(): Supabase | null {
   }
 }
 
+/**
+ * One detection row. The column list is the migration's real one — a select of
+ * a column that does not exist makes PostgREST reject the WHOLE request, which
+ * is how this dashboard used to fail with "স্বয়ংক্রিয়করণের তথ্য পড়া যায়নি।"
+ * while every other admin page worked. When adding a field here, check it
+ * against `information_schema.columns` for `exam_sync_logs` first.
+ */
 type LogRow = {
   id: string;
   course_id: string;
@@ -58,14 +65,16 @@ type LogRow = {
   status: string;
   detail_bn: string | null;
   details: Record<string, unknown> | null;
-  config_version: number | null;
-  resolved_at: string | null;
+  /** Version bookkeeping the applier writes on a reschedule. */
+  previous_version: number | null;
+  new_version: number | null;
+  approved_at: string | null;
   created_at: string;
 };
 
 const LOG_SELECT =
   "id, course_id, plan_id, routine_id, schedule_id, routine_date, change_type, status, detail_bn, " +
-  "details, config_version, resolved_at, created_at";
+  "details, previous_version, new_version, approved_at, created_at";
 
 const RULE_SELECT =
   "id, course_id, plan_id, name_bn, generation_policy, selected_days, weekdays, question_count, " +
@@ -466,11 +475,17 @@ export async function POST(request: Request) {
     // exam: "ignore this routine change" must not silently move a paper.
     const { error } = await supabase
       .from("exam_sync_logs")
+      // Only real columns. `resolved_at`/`resolved_by`/`resolution_note` do not
+      // exist on this table: the closure is stamped by `approved_at`/`approved_by`
+      // (the same pair the applier writes) and the reason goes into `detail_bn`,
+      // so the history still says who closed it and why.
       .update({
         status: "cancelled",
-        resolved_at: new Date().toISOString(),
-        resolved_by: user.id,
-        resolution_note: body.note ?? "অ্যাডমিন এই পরিবর্তনটি উপেক্ষা করেছেন",
+        approved_at: new Date().toISOString(),
+        approved_by: user.id,
+        detail_bn: body.note?.trim()
+          ? `অ্যাডমিন এই পরিবর্তনটি উপেক্ষা করেছেন — ${body.note.trim()}`
+          : "অ্যাডমিন এই পরিবর্তনটি উপেক্ষা করেছেন",
       })
       .in("id", logRows.map((row) => row.id));
     if (error) {
