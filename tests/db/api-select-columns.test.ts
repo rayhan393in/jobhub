@@ -153,8 +153,7 @@ function collectSelects(): Select[] {
       const nextFrom = source.slice(after).search(fromRe);
       if (nextFrom !== -1 && after + nextFrom < selectAt) continue;
 
-      const rawArgument = firstArgument(source, selectAt + ".select".length).trim();
-      let expression = rawArgument;
+      const expression = firstArgument(source, selectAt + ".select".length).trim();
       let resolvedConstant: string | null = null;
       if (/^[A-Za-z_$][\w$]*$/.test(expression)) {
         const resolved = constants.get(expression);
