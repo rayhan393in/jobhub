@@ -76,6 +76,12 @@ const LOG_SELECT =
   "id, course_id, plan_id, routine_id, schedule_id, routine_date, change_type, status, detail_bn, " +
   "details, previous_version, new_version, approved_at, created_at";
 
+/**
+ * How many queued days one "run"/"approve" applies. A first sync of a 90-day
+ * routine would otherwise build 90 papers inside a single request.
+ */
+const RUN_BATCH_LIMIT = 20;
+
 const RULE_SELECT =
   "id, course_id, plan_id, name_bn, generation_policy, selected_days, weekdays, question_count, " +
   "pyq_count, practice_count, duration_minutes, published_sync, follow_date_changes, is_enabled";
@@ -467,7 +473,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "সিঙ্ক লগ পড়া যায়নি।" }, { status: 500 });
   }
 
-  const logRows = (logsData ?? []) as unknown as LogRow[];
+  let logRows = (logsData ?? []) as unknown as LogRow[];
 
   if (body.action === "dismiss") {
     if (logRows.length === 0) return NextResponse.json({ ok: true, dismissed: 0 });
@@ -501,10 +507,53 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, dismissed: logRows.length });
   }
 
+  // A routine imported before any rule existed has no log rows at all — the
+  // trigger only records when an exam or a rule already covers the day. Left
+  // alone that is a dead end: "run sync" would decide nothing forever. `run`
+  // therefore first asks the database which routine days are neither covered by
+  // an exam nor already decided, and enqueues those. `approve` never does this:
+  // it acts only on the rows the admin actually ticked.
+  if (body.action === "run") {
+    const { data: enqueued, error: enqueueError } = await supabase.rpc("jh_enqueue_routine_sync", {
+      p_course_id: body.courseId,
+      p_plan_id: body.planId ?? null,
+    });
+    if (enqueueError) {
+      console.error("[exam-automation] enqueue failed:", enqueueError.message);
+      return NextResponse.json({ error: "সিঙ্কের সারি তৈরি করা যায়নি।" }, { status: 500 });
+    }
+    if (typeof enqueued === "number" && enqueued > 0) {
+      // Re-read the queue so the newly enqueued days are decided in THIS run.
+      let refreshed = supabase
+        .from("exam_sync_logs")
+        .select(LOG_SELECT)
+        .eq("course_id", body.courseId)
+        .in("status", ["detected", "pending_review", "out_of_sync"])
+        .order("routine_date", { ascending: true })
+        .limit(200);
+      if (body.planId) refreshed = refreshed.eq("plan_id", body.planId);
+      const { data: fresh, error: refreshError } = await refreshed;
+      if (refreshError) {
+        console.error("[exam-automation] refresh failed:", refreshError.message);
+        return NextResponse.json({ error: "সিঙ্ক লগ পড়া যায়নি।" }, { status: 500 });
+      }
+      logRows = (fresh ?? []) as unknown as LogRow[];
+    }
+  }
+
+  // A first sync of a 90-day routine can enqueue 90 days at once. Creating 90
+  // papers in one HTTP request is how a request times out halfway and leaves the
+  // admin unsure what happened, so a run applies a bounded batch and says how
+  // many days are still waiting. The queue is stable (oldest date first), so
+  // pressing the button again picks up exactly where this run stopped.
+  const pendingTotal = logRows.length;
+  const batch = logRows.slice(0, RUN_BATCH_LIMIT);
+  const remaining = pendingTotal - batch.length;
+
   // run and approve share one path: decide, then hand the decision to the
   // transactional applier.
   const exams = await loadLinkedExams(supabase, body.courseId);
-  const changes = logRows.map(asChange);
+  const changes = batch.map(asChange);
 
   // Decide one change at a time: a reschedule needs THAT change's previous
   // date, which a single shared context cannot express.
@@ -524,8 +573,12 @@ export async function POST(request: Request) {
       ok: true,
       applied: 0,
       skipped: 0,
+      remaining,
       summary: outcome.summary,
-      message: "পরিবর্তনের জন্য কোনো কার্যকর পদক্ষেপ নেই।",
+      message:
+        remaining > 0
+          ? `${remaining}টি দিন এখনো বাকি — আবার চালান।`
+          : "পরিবর্তনের জন্য কোনো কার্যকর পদক্ষেপ নেই।",
     });
   }
 
@@ -550,7 +603,13 @@ export async function POST(request: Request) {
     details: { plan_id: body.planId ?? null, changes: changes.length, actions: outcome.actions.length, result, },
   });
 
-  return NextResponse.json({ ok: true, ...result, summary: outcome.summary });
+  return NextResponse.json({
+    ok: true,
+    ...result,
+    remaining,
+    summary: outcome.summary,
+    ...(remaining > 0 ? { message: `${remaining}টি দিন এখনো বাকি — আবার চালান।` } : {}),
+  });
 }
 
 async function loadLinkedExams(supabase: Supabase, courseId: string): Promise<LinkedExam[]> {

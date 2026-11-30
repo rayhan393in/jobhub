@@ -328,6 +328,46 @@ Application layer:
 - `/admin/exam-automation` — three tabs (queue, rules, history), KPIs, coverage
   rail, issues, per-plan status, and a rule editor where the question total is
   derived from PYQ + practice so an impossible recipe cannot be typed in.
+
+### 6.1 The page was broken in production — three real defects
+
+Reported as "aita kaj korse na, routine live exam a jasse na" with the dashboard
+showing its red banner and every KPI at zero. Migrations
+`20261230000000_automation_draft_timing.sql` and
+`20261231000000_automation_backfill.sql` (each with a rollback) fix the last two;
+the first is application code.
+
+1. **Schema drift in the read (the banner).** `LOG_SELECT` asked for
+   `config_version` and `resolved_at` on `exam_sync_logs`. Those columns were
+   never created — the real pair is `previous_version` / `new_version`, and the
+   closure stamp is `approved_by` / `approved_at`. PostgREST rejects the *whole*
+   request on one unknown column, so every `GET` returned 500 and the five
+   parallel reads were ANDed into one banner. `dismiss` wrote the same phantom
+   columns. `tests/db/api-select-columns.test.ts` now scans every route's
+   `.select()` against the migrated schema, so this class of bug cannot ship
+   silently again.
+2. **`create_draft` could never run.** The planner sends `questionCount` and the
+   recipe, never `startsAt` — a routine row knows the day, not a clock time. The
+   applier cast `payload->>'startsAt'` without a default, so the cast raised and
+   **aborted the whole sync transaction**. Even with times supplied, the draft
+   carried no composition, so publishing fell back to "any 100 questions of the
+   course". Now `jh_routine_day_timing()` derives 21:00 Asia/Dhaka from the
+   routine date, and `jh_routine_day_composition()` builds the paper from that
+   day's own P1/P2/P3 blocks and what their topics can actually supply — with a
+   global ledger so a topic item and a subject-wide item never promise the same
+   question (that bug made one paper 99 questions against a 100 count, which
+   only fails at publish time).
+3. **A routine imported before any rule was invisible forever.** The trigger
+   deliberately records nothing until a rule or a linked exam exists, so a
+   90-day import followed by "create a rule" left an empty queue and a run that
+   legitimately decided nothing. `jh_enqueue_routine_sync(course, plan)` now
+   enqueues exactly the days that have neither an exam nor any decision, and
+   `run` calls it first. It never resurrects a day an admin dismissed.
+   `approve` does not call it — it acts only on rows the admin ticked.
+
+`run`/`approve` also apply a bounded batch (`RUN_BATCH_LIMIT = 20`) and report
+`remaining`, because 90 drafts inside one HTTP request is how a request times out
+halfway and leaves the admin guessing.
 - Sidebar: the automation row now exists in the "রুটিন ও পরীক্ষা ব্যবস্থাপনা"
   group, because the page it points at exists.
 

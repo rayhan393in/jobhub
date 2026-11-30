@@ -531,3 +531,142 @@ describe("creating an exam from a real routine day", () => {
     expect(status).toBe("out_of_sync");
   });
 });
+
+/**
+ * `jh_enqueue_routine_sync` is what makes "এখন সিঙ্ক চালান" work on a routine
+ * that was imported BEFORE any rule existed — the case where the trigger wrote
+ * nothing, so the run had nothing to decide.
+ */
+describe("backfilling a routine that predates the rule", () => {
+  it("enqueues exactly the days with no exam and no decision, and is idempotent", async () => {
+    await actAsService(db);
+    const course = await scalar<string>(
+      db,
+      `insert into public.courses (slug, title_bn, title_en, status)
+       values ('backfill-test', 'ব্যাকফিল', 'Backfill', 'published') returning id`,
+    );
+    const plan = await scalar<string>(
+      db,
+      `insert into public.routine_plans (course_id, title_bn, duration_days, start_date, status)
+       values ($1,'ব্যাকফিল প্ল্যান',5,'2026-12-01','published') returning id`,
+      [course],
+    );
+    // Written with NO rule in place — so the trigger records nothing.
+    for (const day of ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"]) {
+      await db.query(
+        `insert into public.routines (course_id, plan_id, kind, routine_date, title_bn, slot_label, minutes, status)
+         values ($1,$2,'daily',$3,'P1','P1',120,'published')`,
+        [course, plan, day],
+      );
+    }
+    // A 5th day already covered by an exam must not be enqueued.
+    await db.query(
+      `insert into public.routines (course_id, plan_id, kind, routine_date, title_bn, slot_label, minutes, status)
+       values ($1,$2,'daily','2026-12-05','P1','P1',120,'published')`,
+      [course, plan],
+    );
+    await db.query(
+      `insert into public.exam_schedules
+         (course_id, kind, exam_kind, title_en, title_bn, starts_at, ends_at, result_release_at,
+          duration_minutes, question_count, total_marks, status, source_plan_id, source_routine_day)
+       values ($1,'daily_live','daily','E','পরীক্ষা','2026-12-05T21:00:00+06:00','2026-12-05T22:00:00+06:00',
+               '2026-12-05T22:30:00+06:00',60,100,100,'draft',$2,'2026-12-05')`,
+      [course, plan],
+    );
+
+    const before = await scalar<number>(
+      db, `select count(*)::int from public.exam_sync_logs where course_id = $1`, [course]);
+    expect(before).toBe(0);
+
+    await actAs(db, ADMIN, "authenticated");
+    const enqueued = await scalar<number>(
+      db, `select public.jh_enqueue_routine_sync($1,$2)`, [course, plan]);
+    expect(enqueued).toBe(4);
+
+    // Second press changes nothing — including a day the admin has closed.
+    await actAsService(db);
+    await db.query(
+      `update public.exam_sync_logs set status = 'cancelled'
+        where course_id = $1 and routine_date = '2026-12-02'`, [course]);
+    await actAs(db, ADMIN, "authenticated");
+    const again = await scalar<number>(
+      db, `select public.jh_enqueue_routine_sync($1,$2)`, [course, plan]);
+    expect(again).toBe(0);
+
+    await actAsService(db);
+    const closed = await scalar<string>(
+      db,
+      `select status from public.exam_sync_logs where course_id = $1 and routine_date = '2026-12-02'`,
+      [course]);
+    expect(closed).toBe("cancelled");
+  });
+
+  it("refuses to enqueue without exam.publish", async () => {
+    await actAs(db, STUDENT, "authenticated");
+    await expect(
+      db.query(`select public.jh_enqueue_routine_sync($1,$2)`, [courseId, planId]),
+    ).rejects.toThrow(/exam\.publish/);
+  });
+});
+
+/**
+ * A P3 topic block and a P4 block of the SAME subject appear in one paper. Each
+ * pool must be capped by what the whole composition already promised, or the
+ * paper comes up short of its own question_count and cannot be published.
+ */
+describe("composition never promises the same question twice", () => {
+  it("fills the requested count when two blocks share a subject", async () => {
+    await actAsService(db);
+    // A bank big enough for the point of the test: real pools, not a shortage.
+    const subject = await scalar<string>(db, `select id from public.subjects where course_id = $1 limit 1`, [courseId]);
+    const topic = await scalar<string>(db, `select id from public.topics where subject_id = $1 limit 1`, [subject]);
+    for (let index = 0; index < 24; index += 1) {
+      await db.query(
+        `insert into public.questions
+           (course_id, subject_id, topic_id, statement, option_a, option_b, option_c, option_d,
+            correct_option, explanation, difficulty, source, source_type, status, is_verified,
+            verified_by, verified_at, fingerprint)
+         values ($1,$2,$3,$4,'ক','খ','গ','ঘ',$5,'ব্যাখ্যা','medium','fixture','manual','approved',true,$6, now(), $7)`,
+        [courseId, subject, topic, `কম্পোজিশন যাচাই প্রশ্ন ${index} — বিষয় ও টপিক একই।`,
+         index % 4, ADMIN, `composition-fixture-${index}`],
+      );
+    }
+
+    // Two blocks, same subject: P1 with a topic, P2 subject-wide.
+    await db.query(
+      `insert into public.routines (course_id, plan_id, kind, routine_date, title_bn, slot_label, minutes, status, subject_id, topic_id)
+       values ($1,$2,'daily','2027-06-01','P1','P1',60,'published',$3,$4),
+              ($1,$2,'daily','2027-06-01','P2','P2',60,'published',$3,null)`,
+      [courseId, planId, subject, topic],
+    );
+
+    const result = await scalar<{
+      items: { topic_id: string | null; count: number }[];
+      question_count: number;
+      shortfall: number;
+      blocks: number;
+    }>(
+      db,
+      `select public.jh_routine_day_composition($1,$2,'2027-06-01',20) as c`,
+      [courseId, planId],
+    );
+
+    expect(result.blocks).toBe(2);
+    expect(result.items.length).toBeGreaterThan(1);
+    // The whole paper adds up to what was asked for — the defect was a paper
+    // one question short of its own count, which only failed at publish time.
+    const total = result.items.reduce((sum, item) => sum + item.count, 0);
+    expect(total).toBe(result.question_count);
+    expect(result.question_count).toBe(20);
+    expect(result.shortfall).toBe(0);
+
+    // And the real selector can actually fill it.
+    const picked = await scalar<number>(
+      db,
+      `select coalesce(array_length(
+         public.jh_select_questions($1, null, null, null, 20, '{}'::uuid[]), 1), 0)`,
+      [courseId],
+    );
+    expect(picked).toBe(20);
+  });
+});

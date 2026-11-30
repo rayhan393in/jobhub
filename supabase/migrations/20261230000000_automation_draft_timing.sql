@@ -96,15 +96,17 @@ declare
   v_take     int;
   v_short    int := 0;
   v_used_total int := 0;
-  v_subject_used int;
   v_topic    uuid;
   v_fallback boolean := true;
-  -- Questions already promised to an earlier item, per topic and per subject.
-  -- Without this ledger a topic item and its subject fallback would both count
-  -- the same questions as available, and the paper would fail at publish time
-  -- with "not enough verified questions" — the exact failure this function
-  -- exists to avoid.
+  -- What this COMPOSITION has already promised, per topic and per subject.
+  -- The ledger must be global, not per block: a topic item (P3, topic T of
+  -- subject S) and a subject-wide item (P4, whole of S) sit in the same paper,
+  -- and counting S's pool twice made the paper one question short of its own
+  -- question_count — jh_build_paper_from_composition then refused it at
+  -- publish time. Every question promised under a topic is also inside its
+  -- subject, so both pools subtract the same ledger.
   v_topic_used jsonb := '{}'::jsonb;
+  v_subject_used jsonb := '{}'::jsonb;
 begin
   -- The day's blocks, in the routine's own priority order.
   select coalesce(jsonb_agg(b order by b->>'slot'), '[]'::jsonb)
@@ -173,35 +175,38 @@ begin
     v_topics := array(
       select (jsonb_array_elements_text(v_blocks -> (v_i - 1) -> 'topics'))::uuid
     );
-    v_subject_used := 0;
-
     if coalesce(array_length(v_topics, 1), 0) > 0 then
       v_topic_q := greatest(1, v_block_q / array_length(v_topics, 1));
       foreach v_topic in array v_topics loop
         exit when v_block_q <= 0;
+        -- Topic pool starts inside its subject, so it is capped by both
+        -- ledgers. Taking less than the ledger allows is never wrong.
         v_avail := public.jh_question_availability(p_course_id, v_subject, v_topic, null)
-                   - coalesce((v_topic_used->>v_topic::text)::int, 0);
+                   - coalesce((v_topic_used->>v_topic::text)::int, 0)
+                   - coalesce((v_subject_used->>v_subject::text)::int, 0);
         v_take := least(v_topic_q, v_block_q, greatest(v_avail, 0));
         if v_take > 0 then
           v_items := v_items || jsonb_build_object(
             'subject_id', v_subject, 'topic_id', v_topic, 'subtopic_id', null, 'count', v_take);
-          v_topic_used := jsonb_set(v_topic_used, array[v_topic::text], to_jsonb(v_take), true);
+          v_topic_used := jsonb_set(v_topic_used, array[v_topic::text],
+            to_jsonb(coalesce((v_topic_used->>v_topic::text)::int, 0) + v_take), true);
+          v_subject_used := jsonb_set(v_subject_used, array[v_subject::text],
+            to_jsonb(coalesce((v_subject_used->>v_subject::text)::int, 0) + v_take), true);
           v_block_q := v_block_q - v_take;
-          v_subject_used := v_subject_used + v_take;
           v_used_total := v_used_total + v_take;
         end if;
       end loop;
     end if;
 
     if v_block_q > 0 and v_fallback then
-      -- Subject-wide pool minus what this block's own topics already claimed,
-      -- so no question is promised twice.
       v_avail := public.jh_question_availability(p_course_id, v_subject, null, null)
-                 - v_subject_used;
+                 - coalesce((v_subject_used->>v_subject::text)::int, 0);
       v_take := least(v_block_q, greatest(v_avail, 0));
       if v_take > 0 then
         v_items := v_items || jsonb_build_object(
           'subject_id', v_subject, 'topic_id', null, 'subtopic_id', null, 'count', v_take);
+        v_subject_used := jsonb_set(v_subject_used, array[v_subject::text],
+          to_jsonb(coalesce((v_subject_used->>v_subject::text)::int, 0) + v_take), true);
         v_block_q := v_block_q - v_take;
         v_used_total := v_used_total + v_take;
       end if;
