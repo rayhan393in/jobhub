@@ -322,6 +322,101 @@ describe("editing an exam", () => {
     expect(snapshot).toBe(10);
   });
 
+  it("re-proportions a routine composition when the question count changes", async () => {
+    await actAsService(db);
+    // Build the recipe from what the seeded bank can actually supply, in the
+    // shape the routine generator produces: a subject split with fixed counts.
+    const subjects = await rows<{ id: string; available: number }>(
+      db,
+      `select s.id, public.jh_question_availability($1, s.id, null, null) as available
+         from public.subjects s where s.course_id = $1
+        order by available desc, s.id limit 3`,
+      [courseId],
+    );
+    expect(subjects.length).toBe(3);
+    // Every subject must be able to supply its share, or publishing fails for a
+    // reason that has nothing to do with what is being tested.
+    const shortage = await scalar<number>(
+      db,
+      `select coalesce(sum(greatest(0, (i->>'count')::int - public.jh_question_availability($1,
+                nullif(i->>'subject_id','')::uuid, null, null))), 0)::int
+         from jsonb_array_elements($2::jsonb->'items') i`,
+      [courseId, JSON.stringify({
+        items: subjects.map((subject) => ({
+          subject_id: subject.id,
+          count: Math.max(2, Math.floor(subject.available / 3)),
+        })),
+      })]);
+    const composition = {
+      items: subjects.map((subject, index) => ({
+        subject_id: subject.id,
+        topic_id: null,
+        subtopic_id: null,
+        // A third of what the subject holds, at least 2 — a bank-tight recipe
+        // in the same shape the routine generator writes.
+        count: Math.max(2, Math.floor(subject.available / 3)),
+      })),
+    };
+    const total = composition.items.reduce((sum, item) => sum + item.count, 0);
+    expect(total).toBeGreaterThan(5);
+
+    const examId = await makeExam({ questionCount: total, composition });
+    await actAs(db, ADMIN, "authenticated");
+    const published = await scalar<Record<string, unknown>>(
+      db, `select public.jh_publish_one($1) as r`, [examId]);
+    expect(published).toBeTruthy();
+
+    // Scale the recipe to a third — the parts must still add up exactly.
+    const target = Math.max(3, Math.floor(total / 3));
+    const scaled = await scalar<{ items: { count: number }[] }>(
+      db, `select public.jh_scale_composition($1::jsonb, $2) as c`,
+      [JSON.stringify(composition), target]);
+    expect(scaled.items.reduce((sum, item) => sum + item.count, 0)).toBe(target);
+    // The ratio survives: every part shrank, none vanished.
+    scaled.items.forEach((item, index) => {
+      expect(item.count).toBeLessThan(composition.items[index].count);
+      expect(item.count).toBeGreaterThan(0);
+    });
+
+    // And an edit that changes the count rebuilds a paper of exactly that length.
+    await actAs(db, ADMIN, "authenticated");
+    const w = window();
+    const result = await scalar<Record<string, unknown>>(
+      db, `select public.jh_edit_exam($1,$2,$3::jsonb) as r`,
+      [examId, ADMIN, JSON.stringify({ questionCount: target, startsAt: w.startsAt })]);
+    expect(result.question_count).toBe(target);
+    expect(result.rebuilt_paper).toBe(true);
+
+    await actAsService(db);
+    // Count the paper the edit produced, not every paper the schedule ever had.
+    const built = await scalar<number>(
+      db, `select count(*)::int from public.exam_questions where paper_id = $1`,
+      [String(result.paper_id)]);
+    expect(built).toBe(target);
+    const stored = await scalar<{ items: { count: number }[] }>(
+      db, `select settings->'composition' as c from public.exam_schedules where id = $1`, [examId]);
+    expect(stored.items.reduce((sum, item) => sum + item.count, 0)).toBe(target);
+    const oldPaper = await scalar<number>(
+      db, `select jsonb_array_length(questions)::int from public.exam_paper_versions where schedule_id = $1`,
+      [examId]);
+    expect(oldPaper).toBe(total);
+  });
+
+  it("scales up without losing the ratio", async () => {
+    await actAsService(db);
+    const composition = {
+      items: [
+        { subject_id: null, topic_id: null, subtopic_id: null, count: 70 },
+        { subject_id: null, topic_id: null, subtopic_id: null, count: 20 },
+        { subject_id: null, topic_id: null, subtopic_id: null, count: 10 },
+      ],
+    };
+    const up = await scalar<{ items: { count: number }[] }>(
+      db, `select public.jh_scale_composition($1::jsonb, 150) as c`, [JSON.stringify(composition)]);
+    expect(up.items.reduce((sum, item) => sum + item.count, 0)).toBe(150);
+    expect(up.items.map((item) => item.count)).toEqual([105, 30, 15]);
+  });
+
   it("refuses once the exam has started", async () => {
     await actAsService(db);
     // Published, and its window is already open.
