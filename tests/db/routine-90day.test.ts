@@ -67,13 +67,13 @@ describe("90-day BCS routine", () => {
     // No MCQ column in this routine.
     expect(bySlot.has("MCQ ও ভুল বিশ্লেষণ")).toBe(false);
 
-    // Day 1 = 2026-11-28 and the last day = 2027-02-25.
+    // Day 1 = 2026-12-01 and the last day = 2027-02-28 (the Dec-01 edition).
     const { rows: span } = await db.query<{ first: string; last: string }>(`
       select min(routine_date)::text as first, max(routine_date)::text as last
       from public.routines r join public.courses c on c.id = r.course_id
       where c.slug = 'bcs'
     `);
-    expect(span[0]).toEqual({ first: "2026-11-28", last: "2027-02-25" });
+    expect(span[0]).toEqual({ first: "2026-12-01", last: "2027-02-28" });
 
     // Day 1's P2 slot is সাধারণ বিজ্ঞান (পদার্থের অবস্থা ও ধর্ম) — a real
     // science subject_id, and the P3 slot is English, as the spec's table says.
@@ -82,7 +82,7 @@ describe("90-day BCS routine", () => {
       from public.routines r
       join public.courses c on c.id = r.course_id
       left join public.subjects su on su.id = r.subject_id
-      where c.slug = 'bcs' and r.routine_date = '2026-11-28'
+      where c.slug = 'bcs' and r.routine_date = '2026-12-01'
       order by r.slot_label
     `);
     const day1BySlot = new Map(day1.map((row) => [row.slot, row]));
@@ -110,8 +110,8 @@ describe("90-day BCS routine", () => {
     for (const row of shared) {
       expect(row.n).toBe(2);
       expect(row.minutes).toBe(45);
-      // P4 starts on day 62 = 2027-01-28 and runs to day 87 = 2027-02-22.
-      expect(row.day >= "2027-01-28" && row.day <= "2027-02-22").toBe(true);
+      // P4 starts on day 62 = 2027-01-31 and runs to day 87 = 2027-02-25.
+      expect(row.day >= "2027-01-31" && row.day <= "2027-02-25").toBe(true);
     }
 
     // Every other day has exactly one P3/P4 row, and no day loses the slot.
@@ -132,7 +132,7 @@ describe("90-day BCS routine", () => {
     const { rows: p4 } = await db.query<{ topics: number }>(`
       select count(*)::int as topics
       from public.routines r join public.courses c on c.id = r.course_id
-      where c.slug = 'bcs' and r.slot_label like 'P3/P4 Third%' and r.routine_date >= '2027-01-28'
+      where c.slug = 'bcs' and r.slot_label like 'P3/P4 Third%' and r.routine_date >= '2027-01-31'
     `);
     expect(p4[0].topics).toBe(55);
 
@@ -214,8 +214,8 @@ describe("90-day BCS routine · plan binding", () => {
     // invisible to the student planner, which is the whole bug this guards.
     expect(plans[0]).toMatchObject({
       status: "published",
-      start_date: "2026-11-28",
-      end_date: "2027-02-25",
+      start_date: "2026-12-01",
+      end_date: "2027-02-28",
       duration_days: 90,
       bound: 296,
       days: 90,
@@ -241,7 +241,7 @@ describe("90-day BCS routine · plan binding", () => {
        where c.slug = 'bcs'
     `);
     expect(first).toHaveLength(1);
-    expect(first[0].start_date).toBe("2026-11-28");
+    expect(first[0].start_date).toBe("2026-12-01");
     expect(first[0].days).toBe(90);
 
     // A second import must reuse the same plan, not mint a duplicate.

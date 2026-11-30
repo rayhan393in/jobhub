@@ -2,7 +2,7 @@
 -- JobHub — BCS Preliminary ৯০ দিনের পূর্ণাঙ্গ রুটিন (V4)
 --        P3 অথবা P4 · প্রতিদিন কোনো একটি, কখনো দুটো একসঙ্গে নয়
 -- ============================================================================
--- দিন ১ = 2026-11-28 (শনিবার) · দিন 90 = 2027-02-25
+-- দিন ১ = 2026-12-01 (মঙ্গলবার) · দিন 90 = 2027-02-28
 --
 -- দৈনিক সময়: P1 ২ ঘণ্টা + P2 ১ ঘণ্টা + P3 অথবা P4 ৪৫ মিনিট = ৩ ঘণ্টা ৪৫ মিনিট।
 -- MCQ/Revision কলাম নেই — তাই প্রতিদিন তিনটি স্লট, MCQ সারি আর তৈরি হয় না।
@@ -85,7 +85,7 @@ built as (
   select b.course_id,
          s.day_no,
          s.ordinal,
-         date '2026-11-28' + (s.day_no - 1) as routine_date,
+         date '2026-12-01' + (s.day_no - 1) as routine_date,
          ((s.day_no - 1) / 7) + 1 as week_index,
          s.band, s.topic_bn, s.subtopic_bns, s.minutes, s.slot_label,
          case
@@ -130,7 +130,7 @@ built as (
   select b.course_id,
          s.day_no,
          s.ordinal,
-         date '2026-11-28' + (s.day_no - 1) as routine_date,
+         date '2026-12-01' + (s.day_no - 1) as routine_date,
          ((s.day_no - 1) / 7) + 1 as week_index,
          s.band, s.topic_bn, s.subtopic_bns, s.minutes, s.slot_label,
          case
@@ -175,7 +175,7 @@ built as (
   select b.course_id,
          s.day_no,
          s.ordinal,
-         date '2026-11-28' + (s.day_no - 1) as routine_date,
+         date '2026-12-01' + (s.day_no - 1) as routine_date,
          ((s.day_no - 1) / 7) + 1 as week_index,
          s.band, s.topic_bn, s.subtopic_bns, s.minutes, s.slot_label,
          case
@@ -220,7 +220,7 @@ built as (
   select b.course_id,
          s.day_no,
          s.ordinal,
-         date '2026-11-28' + (s.day_no - 1) as routine_date,
+         date '2026-12-01' + (s.day_no - 1) as routine_date,
          ((s.day_no - 1) / 7) + 1 as week_index,
          s.band, s.topic_bn, s.subtopic_bns, s.minutes, s.slot_label,
          case
@@ -265,7 +265,7 @@ built as (
   select b.course_id,
          s.day_no,
          s.ordinal,
-         date '2026-11-28' + (s.day_no - 1) as routine_date,
+         date '2026-12-01' + (s.day_no - 1) as routine_date,
          ((s.day_no - 1) / 7) + 1 as week_index,
          s.band, s.topic_bn, s.subtopic_bns, s.minutes, s.slot_label,
          case
@@ -310,7 +310,7 @@ built as (
   select b.course_id,
          s.day_no,
          s.ordinal,
-         date '2026-11-28' + (s.day_no - 1) as routine_date,
+         date '2026-12-01' + (s.day_no - 1) as routine_date,
          ((s.day_no - 1) / 7) + 1 as week_index,
          s.band, s.topic_bn, s.subtopic_bns, s.minutes, s.slot_label,
          case
@@ -355,7 +355,7 @@ built as (
   select b.course_id,
          s.day_no,
          s.ordinal,
-         date '2026-11-28' + (s.day_no - 1) as routine_date,
+         date '2026-12-01' + (s.day_no - 1) as routine_date,
          ((s.day_no - 1) / 7) + 1 as week_index,
          s.band, s.topic_bn, s.subtopic_bns, s.minutes, s.slot_label,
          case
@@ -400,7 +400,7 @@ built as (
   select b.course_id,
          s.day_no,
          s.ordinal,
-         date '2026-11-28' + (s.day_no - 1) as routine_date,
+         date '2026-12-01' + (s.day_no - 1) as routine_date,
          ((s.day_no - 1) / 7) + 1 as week_index,
          s.band, s.topic_bn, s.subtopic_bns, s.minutes, s.slot_label,
          case
@@ -445,7 +445,7 @@ built as (
   select b.course_id,
          s.day_no,
          s.ordinal,
-         date '2026-11-28' + (s.day_no - 1) as routine_date,
+         date '2026-12-01' + (s.day_no - 1) as routine_date,
          ((s.day_no - 1) / 7) + 1 as week_index,
          s.band, s.topic_bn, s.subtopic_bns, s.minutes, s.slot_label,
          case
@@ -490,7 +490,7 @@ built as (
   select b.course_id,
          s.day_no,
          s.ordinal,
-         date '2026-11-28' + (s.day_no - 1) as routine_date,
+         date '2026-12-01' + (s.day_no - 1) as routine_date,
          ((s.day_no - 1) / 7) + 1 as week_index,
          s.band, s.topic_bn, s.subtopic_bns, s.minutes, s.slot_label,
          case
@@ -535,7 +535,7 @@ built as (
   select b.course_id,
          s.day_no,
          s.ordinal,
-         date '2026-11-28' + (s.day_no - 1) as routine_date,
+         date '2026-12-01' + (s.day_no - 1) as routine_date,
          ((s.day_no - 1) / 7) + 1 as week_index,
          s.band, s.topic_bn, s.subtopic_bns, s.minutes, s.slot_label,
          case
@@ -580,7 +580,7 @@ built as (
   select b.course_id,
          s.day_no,
          s.ordinal,
-         date '2026-11-28' + (s.day_no - 1) as routine_date,
+         date '2026-12-01' + (s.day_no - 1) as routine_date,
          ((s.day_no - 1) / 7) + 1 as week_index,
          s.band, s.topic_bn, s.subtopic_bns, s.minutes, s.slot_label,
          case
@@ -629,7 +629,7 @@ built as (
   select b.course_id,
          s.day_no,
          s.ordinal,
-         date '2026-11-28' + (s.day_no - 1) as routine_date,
+         date '2026-12-01' + (s.day_no - 1) as routine_date,
          ((s.day_no - 1) / 7) + 1 as week_index,
          s.band, s.topic_bn, s.subtopic_bns, s.minutes, s.slot_label,
          case
@@ -679,7 +679,7 @@ built as (
   select b.course_id,
          s.day_no,
          s.ordinal,
-         date '2026-11-28' + (s.day_no - 1) as routine_date,
+         date '2026-12-01' + (s.day_no - 1) as routine_date,
          ((s.day_no - 1) / 7) + 1 as week_index,
          s.band, s.topic_bn, s.subtopic_bns, s.minutes, s.slot_label,
          case
@@ -729,7 +729,7 @@ built as (
   select b.course_id,
          s.day_no,
          s.ordinal,
-         date '2026-11-28' + (s.day_no - 1) as routine_date,
+         date '2026-12-01' + (s.day_no - 1) as routine_date,
          ((s.day_no - 1) / 7) + 1 as week_index,
          s.band, s.topic_bn, s.subtopic_bns, s.minutes, s.slot_label,
          case
@@ -779,7 +779,7 @@ built as (
   select b.course_id,
          s.day_no,
          s.ordinal,
-         date '2026-11-28' + (s.day_no - 1) as routine_date,
+         date '2026-12-01' + (s.day_no - 1) as routine_date,
          ((s.day_no - 1) / 7) + 1 as week_index,
          s.band, s.topic_bn, s.subtopic_bns, s.minutes, s.slot_label,
          case
@@ -829,7 +829,7 @@ built as (
   select b.course_id,
          s.day_no,
          s.ordinal,
-         date '2026-11-28' + (s.day_no - 1) as routine_date,
+         date '2026-12-01' + (s.day_no - 1) as routine_date,
          ((s.day_no - 1) / 7) + 1 as week_index,
          s.band, s.topic_bn, s.subtopic_bns, s.minutes, s.slot_label,
          case
@@ -876,7 +876,7 @@ built as (
   select b.course_id,
          s.day_no,
          s.ordinal,
-         date '2026-11-28' + (s.day_no - 1) as routine_date,
+         date '2026-12-01' + (s.day_no - 1) as routine_date,
          ((s.day_no - 1) / 7) + 1 as week_index,
          s.band, s.topic_bn, s.subtopic_bns, s.minutes, s.slot_label,
          case
