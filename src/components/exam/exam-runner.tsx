@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  AlertTriangle, ArrowLeft, ArrowRight, Bookmark, Check, CheckCheck, ChevronLeft, Clock3,
+  AlertTriangle, ArrowLeft, ArrowRight, Bookmark, Check, CheckCheck, ChevronLeft, ClipboardList, Clock3,
   Flag, Loader2, Maximize2, Minimize2, RotateCcw, Send, X, ShieldAlert,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -13,7 +13,8 @@ import { Progress } from "@/components/ui/progress";
 import { formatClock, formatNumber, toBengaliDigits } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { useExamSession, type SaveState } from "./use-exam-session";
-import type { ExamQuestion } from "@/lib/types";
+import { AnswerSheet } from "./answer-sheet";
+import type { ExamQuestion, ReviewItem } from "@/lib/types";
 
 const OPTION_KEYS = ["ক", "খ", "গ", "ঘ"];
 
@@ -37,6 +38,7 @@ export function ExamRunner({
   const [paletteOpen, setPaletteOpen] = React.useState(false);
   const [confirmOpen, setConfirmOpen] = React.useState(false);
   const [showShortcuts, setShowShortcuts] = React.useState(false);
+  const [sheetOpen, setSheetOpen] = React.useState(false);
   const [fullscreen, setFullscreen] = React.useState(false);
   const questionRefs = React.useRef(new Map<string, HTMLElement>());
 
@@ -78,6 +80,28 @@ export function ExamRunner({
   }, [filter, questions, session.answers, session.marks]);
 
   const active = visible[Math.min(current, Math.max(visible.length - 1, 0))];
+
+  /**
+   * The same rows the result sheet uses, built from what is on screen right now.
+   * `correct_option: -1` means "unknown" — the browser is never told the key
+   * during a live paper, so nothing here can leak it.
+   */
+  const sheetItems: ReviewItem[] = React.useMemo(
+    () =>
+      questions.map((question) => ({
+        ...question,
+        correct_option: -1,
+        selected_option: session.answers[question.question_id] ?? null,
+        is_correct: false,
+        explanation: "",
+      })),
+    [questions, session.answers],
+  );
+
+  const flaggedIds = React.useMemo(
+    () => questions.filter((q) => session.marks[q.question_id]).map((q) => q.question_id),
+    [questions, session.marks],
+  );
 
   const goTo = React.useCallback(
     (index: number) => {
@@ -227,6 +251,21 @@ export function ExamRunner({
           </button>
           <button
             type="button"
+            onClick={() => setSheetOpen((v) => !v)}
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-lg border px-2 py-1.5 text-[0.6875rem] font-semibold transition-colors",
+              sheetOpen
+                ? "border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--brand)]"
+                : "border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]",
+            )}
+            aria-expanded={sheetOpen}
+            aria-controls="exam-answer-sheet"
+          >
+            <ClipboardList className="size-3.5" aria-hidden />
+            উত্তরপত্র
+          </button>
+          <button
+            type="button"
             onClick={() => setPaletteOpen((v) => !v)}
             className="inline-flex size-9 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-muted)] lg:hidden"
             aria-label="Question palette"
@@ -237,6 +276,28 @@ export function ExamRunner({
         </div>
         <Progress value={session.progress} className="h-[3px] rounded-none" label="Answered progress" />
       </div>
+
+      {sheetOpen ? (
+        <div id="exam-answer-sheet" className="mx-auto w-full max-w-6xl px-4 pt-4 sm:px-6">
+          <AnswerSheet
+            items={sheetItems}
+            mode="preview"
+            showKey={false}
+            flaggedIds={flaggedIds}
+            markLabel="পরে দেখব"
+            onToggleFlag={(questionId) => session.toggleMark(questionId)}
+            selfMarks={session.selfMarks}
+            onSelfMark={(questionId, mark) => session.setSelfMark(questionId, mark)}
+          />
+          <button
+            type="button"
+            onClick={() => setSheetOpen(false)}
+            className="mt-2 text-[0.75rem] font-semibold text-[var(--brand)] hover:underline"
+          >
+            উত্তরপত্র বন্ধ করে প্রশ্নে ফিরুন ↑
+          </button>
+        </div>
+      ) : null}
 
       <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_17rem]">
         <div>
@@ -261,7 +322,7 @@ export function ExamRunner({
                   "rounded-lg px-2.5 py-1.5 text-[0.75rem] font-semibold transition-colors",
                   filter === item.key
                     ? "bg-[var(--brand)] text-white"
-                    : "bg-[var(--surface)] text-[var(--text-muted)] ring-1 ring-[var(--border)] hover:text-[var(--text)]",
+                    : "bg-[var(--surface)] text-[var(--text-muted)] ring-1 ring-[var(--border-strong)] hover:text-[var(--text)]",
                 )}
               >
                 {item.label}
@@ -306,6 +367,8 @@ export function ExamRunner({
                     total={questions.length}
                     selected={session.answers[question.question_id] ?? null}
                     marked={Boolean(session.marks[question.question_id])}
+                    selfMark={session.selfMarks[question.question_id]}
+                    onSelfMark={(mark) => session.setSelfMark(question.question_id, mark)}
                     locked={locked}
                     onSelect={(option) => session.select(question.question_id, option)}
                     onClear={() => session.clear(question.question_id)}
@@ -379,7 +442,7 @@ export function ExamRunner({
                 চিহ্নিত
               </div>
               <div className="flex items-center gap-1.5 text-[var(--text-muted)]">
-                <span className="size-3 rounded ring-2 ring-[var(--brand)]" aria-hidden />
+                <span className="size-3 rounded bg-[var(--surface-sunken)] ring-2 ring-[var(--text)]" aria-hidden />
                 বর্তমান
               </div>
             </dl>
@@ -401,13 +464,15 @@ export function ExamRunner({
                     aria-label={`Question ${index + 1}${answered ? ", answered" : ", unanswered"}${marked ? ", marked" : ""}`}
                     aria-current={isActive ? "true" : undefined}
                     className={cn(
-                      "flex h-8 items-center justify-center rounded-md text-[0.6875rem] font-bold tabular-nums transition-colors",
+                      "flex h-9 items-center justify-center rounded-md text-[0.75rem] font-bold tabular-nums transition-colors",
                       answered
                         ? "bg-[var(--brand)] text-white"
                         : "bg-[var(--surface-sunken)] text-[var(--text-muted)]",
                       marked && !answered && "bg-amber-100 text-amber-800 dark:bg-amber-500/25 dark:text-amber-200",
                       marked && answered && "ring-2 ring-amber-400",
-                      isActive && "ring-2 ring-[var(--brand)] ring-offset-1 ring-offset-[var(--surface)]",
+                      // Current question: a dark outline reads on both the
+                      // answered (brand-filled) and unanswered (pale) cells.
+                      isActive && "ring-2 ring-[var(--text)] ring-offset-2 ring-offset-[var(--surface)]",
                     )}
                   >
                     {toBengaliDigits(index + 1)}
@@ -483,6 +548,11 @@ export function ExamRunner({
           submitting={session.submitting}
           onCancel={() => setConfirmOpen(false)}
           onConfirm={submitNow}
+          onReviewUnanswered={() => {
+            setConfirmOpen(false);
+            setSheetOpen(true);
+            setFilter("unanswered");
+          }}
         />
       ) : null}
     </div>
@@ -499,13 +569,15 @@ const QuestionCard = React.forwardRef<
     marked: boolean;
     locked: boolean;
     active: boolean;
+    selfMark?: "correct" | "wrong" | "not_answered";
+    onSelfMark: (mark: "correct" | "wrong" | "not_answered") => void;
     onSelect: (option: number) => void;
     onClear: () => void;
     onToggleMark: () => void;
     onFocus: () => void;
   }
 >(function QuestionCard(
-  { question, index, total, selected, marked, locked, active, onSelect, onClear, onToggleMark, onFocus },
+  { question, index, total, selected, marked, locked, active, selfMark, onSelect, onClear, onToggleMark, onSelfMark, onFocus },
   ref,
 ) {
   return (
@@ -539,7 +611,7 @@ const QuestionCard = React.forwardRef<
           className={cn(
             "inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[0.6875rem] font-semibold transition-colors",
             marked
-              ? "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200"
+              ? "bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-100"
               : "text-[var(--text-subtle)] hover:bg-[var(--surface-muted)] hover:text-[var(--text-muted)]",
           )}
         >
@@ -548,7 +620,7 @@ const QuestionCard = React.forwardRef<
         </button>
       </div>
 
-      <p className="mt-3 font-bangla text-[0.9375rem] font-medium leading-[1.85] text-[var(--text)] sm:text-base">
+      <p className="mt-3 max-w-[68ch] font-bangla text-[1rem] font-medium leading-[1.9] text-[var(--text)] sm:text-[1.0625rem]">
         {question.statement}
       </p>
 
@@ -563,10 +635,13 @@ const QuestionCard = React.forwardRef<
               disabled={locked}
               aria-pressed={isSelected}
               className={cn(
-                "flex min-h-[3rem] items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left text-[0.875rem] leading-snug transition-colors",
+                // 3.25rem tall so a thumb hits it first time; the resting text is
+                // --text (17:1) rather than --text-muted, because an option is the
+                // thing being read, not a caption.
+                "flex min-h-[3.25rem] items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left text-[0.9375rem] leading-snug transition-colors",
                 isSelected
-                  ? "border-[var(--brand)] bg-[var(--brand-soft)] font-semibold text-[var(--brand)]"
-                  : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-muted)]",
+                  ? "border-[var(--brand)] bg-[var(--brand-soft)] font-semibold text-[var(--brand)] shadow-[inset_0_0_0_1px_var(--brand)]"
+                  : "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--brand)] hover:bg-[var(--surface-muted)]",
                 locked && "cursor-not-allowed opacity-80",
               )}
             >
@@ -575,7 +650,7 @@ const QuestionCard = React.forwardRef<
                   "flex size-6 shrink-0 items-center justify-center rounded-md text-[0.6875rem] font-bold",
                   isSelected
                     ? "bg-[var(--brand)] text-white"
-                    : "bg-[var(--surface-sunken)] text-[var(--text-subtle)]",
+                    : "bg-[var(--surface-sunken)] text-[var(--text-muted)]",
                 )}
                 aria-hidden
               >
@@ -587,6 +662,57 @@ const QuestionCard = React.forwardRef<
           );
         })}
       </div>
+
+      {/* Own assessment: ticked by the student, never scored. Three states, one
+          at a time, tap again to undo — the same grammar as the answer sheet. */}
+      {!locked ? (
+        <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-dashed border-[var(--border)] pt-2.5">
+          <span className="text-[0.625rem] font-semibold uppercase tracking-[0.08em] text-[var(--text-subtle)]">
+            নিজের বিচার
+          </span>
+          {([
+            ["correct", "সঠিক", "mint"],
+            ["wrong", "ভুল", "red"],
+            ["not_answered", "অনুত্তরিত", "neutral"],
+          ] as const).map(([key, label, tone]) => {
+            const on = selfMark === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => onSelfMark(key)}
+                aria-pressed={on}
+                className={cn(
+                  "inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[0.6875rem] font-semibold transition-colors",
+                  on
+                    ? tone === "mint"
+                      ? "border-mint-300 bg-mint-50 text-mint-800 dark:border-mint-600/40 dark:bg-mint-600/15 dark:text-mint-300"
+                      : tone === "red"
+                        ? "border-red-300 bg-red-50 text-red-700 dark:border-red-500/40 dark:bg-red-500/15 dark:text-red-300"
+                        : "border-[var(--border-strong)] bg-[var(--surface-muted)] text-[var(--text)]"
+                    : "border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--brand)] hover:text-[var(--text)]",
+                )}
+              >
+                <span
+                  aria-hidden
+                  className={cn(
+                    "flex size-3 items-center justify-center rounded-[3px] border",
+                    on ? "border-current bg-current text-white" : "border-[var(--border-strong)]",
+                  )}
+                >
+                  {on ? (
+                    <svg viewBox="0 0 12 12" className="size-2" fill="none" stroke="currentColor" strokeWidth="2.4">
+                      <path d="M2 6.2 4.6 8.8 10 3.4" />
+                    </svg>
+                  ) : null}
+                </span>
+                {label}
+              </button>
+            );
+          })}
+          <span className="text-[0.625rem] text-[var(--text-subtle)]">— স্কোরে প্রভাব নেই</span>
+        </div>
+      ) : null}
 
       {selected !== null && !locked ? (
         <button
@@ -657,6 +783,7 @@ function SubmitDialog({
   submitting,
   onCancel,
   onConfirm,
+  onReviewUnanswered,
 }: {
   answered: number;
   total: number;
@@ -666,6 +793,7 @@ function SubmitDialog({
   submitting: boolean;
   onCancel: () => void;
   onConfirm: () => void;
+  onReviewUnanswered: () => void;
 }) {
   const unanswered = total - answered;
   const blocked = saving || Boolean(error);
@@ -708,11 +836,27 @@ function SubmitDialog({
         </dl>
 
         {unanswered > 0 ? (
-          <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-[0.75rem] leading-relaxed text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">
-            {formatNumber(unanswered)}টি প্রশ্নের উত্তর দেওয়া হয়নি। অনুত্তরিত প্রশ্নে কোনো নম্বর
-            কাটা যাবে না।
-          </p>
+          <div className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-[0.75rem] leading-relaxed text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">
+            <p>
+              {formatNumber(unanswered)}টি প্রশ্নের উত্তর দেওয়া হয়নি। অনুত্তরিত প্রশ্নে কোনো নম্বর কাটা
+              যাবে না — তবে শেষ মুহূর্তে অনুমান করলে ভুলের কাটা লাগতে পারে।
+            </p>
+            <button
+              type="button"
+              onClick={onReviewUnanswered}
+              className="mt-1.5 inline-flex items-center gap-1 font-semibold underline underline-offset-2"
+            >
+              <ClipboardList className="size-3.5" aria-hidden />
+              উত্তরপত্র দেখে বাকিগুলো মিলিয়ে নিন
+            </button>
+          </div>
         ) : null}
+
+        <p className="mt-3 flex items-start gap-1.5 rounded-lg bg-[var(--surface-muted)] px-3 py-2 text-[0.6875rem] leading-relaxed text-[var(--text-muted)]">
+          <CheckCheck className="mt-0.5 size-3.5 shrink-0 text-[var(--brand)]" aria-hidden />
+          জমা দেওয়ার সাথে সাথেই আপনার উত্তরপত্র তৈরি হবে — Correct / Wrong / Not answered / Review
+          চিহ্নসহ পুরো শিট দেখতে পাবেন। সঠিক উত্তর ও লিডারবোর্ড প্রকাশ পাবে নির্ধারিত সময়ে।
+        </p>
 
         {saving ? (
           <p className="mt-3 flex items-center gap-1.5 rounded-lg bg-[var(--surface-muted)] px-3 py-2 text-[0.75rem] text-[var(--text-muted)]">

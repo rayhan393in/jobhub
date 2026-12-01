@@ -97,13 +97,14 @@ export async function getAttemptPaper(attemptId: string): Promise<AttemptPaper> 
   // Older databases return the paper only; read the student's own rows (RLS-scoped).
   const { data: answers } = await supabase
     .from("student_answers")
-    .select("question_id, selected_option, marked_for_review")
+    .select("question_id, selected_option, marked_for_review, student_marks")
     .eq("attempt_id", attemptId);
 
   const saved: SavedAnswer[] = (answers ?? []).map((a) => ({
     question_id: a.question_id as string,
     selected_option: (a.selected_option as number | null) ?? null,
     marked_for_review: Boolean(a.marked_for_review),
+    student_marks: (a.student_marks as Record<string, boolean> | null) ?? {},
   }));
 
   return { ...payload, saved_answers: saved } as AttemptPaper & { saved_answers: SavedAnswer[] };
@@ -129,6 +130,22 @@ export async function saveAnswer(input: {
     deadline_at: string;
     remaining_seconds: number;
   };
+}
+
+/** Save the student's own right/wrong/not-answered tick (never scored). */
+export async function setAnswerMark(input: {
+  attemptId: string;
+  questionId: string;
+  mark: "correct" | "wrong" | "not_answered" | null;
+}) {
+  const supabase = await client();
+  const { data, error } = await supabase.rpc("jh_set_answer_mark", {
+    p_attempt_id: input.attemptId,
+    p_question_id: input.questionId,
+    p_mark: input.mark,
+  });
+  if (error) throw new Error(error.message);
+  return data as { saved: boolean; student_marks: Record<string, boolean>; server_now: string };
 }
 
 export async function submitAttempt(attemptId: string, reason: "manual" | "timeout" = "manual") {
