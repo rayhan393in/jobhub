@@ -7,7 +7,7 @@
   "option_c": "ধাতু",
   "option_d": "প্রকৃতি",
   "correct": "B",
-  "explanation": "এক বা একাধিক বর্ণ মিলে কোনো অর্থ প্রকাশ করলে তাকে শব্দ বলে।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -23,8 +23,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দ ও পদ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 1 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 1 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "অর্থবোধক ধ্বনিকে বলা হয়-",
@@ -34,7 +34,7 @@
   "option_c": "শব্দ",
   "option_d": "প্রত্যয়",
   "correct": "C",
-  "explanation": "অর্থবোধক ধ্বনিকে শব্দ বলে।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -50,8 +50,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দ ও পদ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 2 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 2 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "শব্দের ক্ষুদ্রতম অংশকে বলা হয়-",
@@ -61,7 +61,7 @@
   "option_c": "কারক",
   "option_d": "বর্ণ",
   "correct": "B",
-  "explanation": "শব্দের ক্ষুদ্রতম একক ধ্বনি।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -77,8 +77,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দ ও পদ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 3 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 3 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "শব্দের অর্থব্যঞ্জক ক্ষুদ্রতম অংশকে বলা হয়?",
@@ -88,7 +88,7 @@
   "option_c": "শব্দাংশ",
   "option_d": "অর্থ",
   "correct": "A",
-  "explanation": "শব্দের অর্থব্যঞ্জক ক্ষুদ্রতম একককে রূপ বলে।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -104,8 +104,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দ ও পদ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 4 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 4 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "বাংলা ভাষায় শব্দ সাধন হয় না নিম্নোক্ত কোন উপায়ে?",
@@ -115,7 +115,7 @@
   "option_c": "উপসর্গ যোগে",
   "option_d": "ক, খ, গ তিন উপায়েই হয়",
   "correct": "D",
-  "explanation": "সমাস, উপসর্গ ও লিঙ্গ পরিবর্তন — তিন উপায়েই নতুন শব্দ গঠিত হয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -131,8 +131,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দ ও পদ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 5 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 5 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "নতুন শব্দ গঠন করে-",
@@ -142,7 +142,7 @@
   "option_c": "সমাস ও পদ",
   "option_d": "প্রত্যয় ও প্রকৃতি",
   "correct": "A",
-  "explanation": "সন্ধি ও সমাস — শব্দ গঠনের প্রধান প্রক্রিয়া।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -158,8 +158,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দ ও পদ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 6 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 6 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "বিভিন্ন দৃষ্টিকোণ থেকে বাংলা ভাষার শব্দসমূহকে কয়টি শ্রেণিতে ভাগ করা যায়?",
@@ -169,7 +169,7 @@
   "option_c": "৩ প্রকার",
   "option_d": "২ প্রকার",
   "correct": "C",
-  "explanation": "বিভিন্ন দৃষ্টিকোণ থেকে শব্দকে ৩ শ্রেণিতে ভাগ করা হয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -185,8 +185,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দ ও পদ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 7 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 7 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "গঠন অনুসারে শব্দ কয় প্রকার?",
@@ -196,7 +196,7 @@
   "option_c": "পাঁচ",
   "option_d": "চার",
   "correct": "B",
-  "explanation": "গঠন অনুসারে শব্দ দুই প্রকার — মৌলিক ও সাধিত।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -212,8 +212,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দ ও পদ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 8 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 8 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "কোন শব্দকে বিশ্লেষণ করা যায় না-",
@@ -223,7 +223,7 @@
   "option_c": "রূঢ়ি শব্দ",
   "option_d": "মৌলিক শব্দ",
   "correct": "D",
-  "explanation": "মৌলিক শব্দকে বিশ্লেষণ করা যায় না।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -239,8 +239,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দ ও পদ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 9 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 9 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "মৌলিক শব্দ কোনটি?",
@@ -250,7 +250,7 @@
   "option_c": "নেয়ে",
   "option_d": "গৌরব",
   "correct": "A",
-  "explanation": "গোলাপ মৌলিক শব্দ; বাকিগুলো সাধিত।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -266,8 +266,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দ ও পদ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 10 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 10 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "কোনটি মৌলিক শব্দ?",
@@ -277,7 +277,7 @@
   "option_c": "ফুল",
   "option_d": "চাকা",
   "correct": "C",
-  "explanation": "ফুল মৌলিক শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -293,8 +293,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দ ও পদ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 11 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 11 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "শব্দার্থ অনুসারে বাংলা ভাষার শব্দসমষ্টিকে ভাগ করা যায়-",
@@ -304,7 +304,7 @@
   "option_c": "চার ভাগে",
   "option_d": "পাঁচ ভাগে",
   "correct": "B",
-  "explanation": "শব্দার্থ অনুসারে শব্দ তিন ভাগে বিভক্ত।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -320,8 +320,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দ ও পদ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 12 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 12 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "যেসব শব্দের ব্যুৎপত্তিগত অর্থ ও ব্যবহারিক অর্থ অভিন্ন, তাদেরকে বলে-",
@@ -331,7 +331,7 @@
   "option_c": "রূঢ়ি শব্দ",
   "option_d": "মৌলিক শব্দ",
   "correct": "A",
-  "explanation": "যোগিক শব্দের ব্যুৎপত্তিগত ও ব্যবহারিক অর্থ একই।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -347,8 +347,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দ ও পদ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 13 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 13 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "কোন দুটি শব্দ যোগে গঠিত শব্দ যোগিক শব্দ?",
@@ -358,7 +358,7 @@
   "option_c": "রাজপুত, সহযোগা",
   "option_d": "ঢাকা, গোলাপ",
   "correct": "B",
-  "explanation": "গায়ক, বাবুয়ানা — প্রত্যয়যোগে গঠিত যোগিক শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -374,8 +374,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দ ও পদ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 14 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 828, প্রশ্ন 14 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "সংস্কৃত ভাষা থেকে যেসব শব্দ সোজাসুজি বাংলায় এসেছে ও যাদের রূপ অপরিবর্তিত রয়েছে, সেসব শব্দকে কি বলে?",
@@ -385,7 +385,7 @@
   "option_c": "তৎসম শব্দ",
   "option_d": "তদ্ভব শব্দ",
   "correct": "C",
-  "explanation": "রূপ অপরিবর্তিত থাকলে তাকে তৎসম শব্দ বলে।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -401,8 +401,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 5 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 5 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "যেসব সংস্কৃত শব্দ কোনোরূপ পরিবর্তন ছাড়াই বাংলা ভাষায় এসেছে তাদেরকে কি বলে?",
@@ -412,7 +412,7 @@
   "option_c": "অর্ধ-তৎসম শব্দ",
   "option_d": "মিশ্র শব্দ",
   "correct": "A",
-  "explanation": "অপরিবর্তিত সংস্কৃত শব্দ = তৎসম শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -428,8 +428,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 6 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 6 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "নিচের কোন শব্দটি তৎসম শব্দ?",
@@ -439,7 +439,7 @@
   "option_c": "পেট",
   "option_d": "ডিঙি",
   "correct": "A",
-  "explanation": "জীবন তৎসম; গোয়ালা/পেট/ডিঙি তদ্ভব বা দেশি।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -455,8 +455,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 7 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 7 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'গৃহিণী' কি জাতীয় শব্দ?",
@@ -466,7 +466,7 @@
   "option_c": "সংস্কৃত",
   "option_d": "দেশি",
   "correct": "C",
-  "explanation": "গৃহিণী তৎসম (সংস্কৃত) শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -482,8 +482,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 9 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 9 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "নিচের কোনটি তৎসম শব্দ?",
@@ -493,7 +493,7 @@
   "option_c": "বালতি",
   "option_d": "হরতাল",
   "correct": "B",
-  "explanation": "ভবন তৎসম; চাঁদ তদ্ভব, বালতি/হরতাল বিদেশি।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -509,8 +509,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 10 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 10 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "কোনটি তৎসম শব্দ?",
@@ -520,7 +520,7 @@
   "option_c": "কান",
   "option_d": "ধর্ম",
   "correct": "D",
-  "explanation": "ধর্ম তৎসম শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -536,8 +536,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 11 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 11 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "কোনটি তৎসম শব্দের উদাহরণ?",
@@ -547,7 +547,7 @@
   "option_c": "ক্ষেত্র",
   "option_d": "জ্যোৎস্না",
   "correct": "D",
-  "explanation": "জ্যোৎস্না তৎসম শব্দের উদাহরণ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -563,8 +563,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 12 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 12 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "'চন্দ্র' কোন শব্দের উদাহরণ?",
@@ -574,7 +574,7 @@
   "option_c": "বিদেশি",
   "option_d": "দেশি",
   "correct": "A",
-  "explanation": "চন্দ্র তৎসম শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -590,8 +590,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 13 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 13 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'ব্যাকরণ' শব্দটি কোন ভাষা থেকে বাংলা ভাষায় এসেছে?",
@@ -601,7 +601,7 @@
   "option_c": "বিদেশি",
   "option_d": "তদ্ভব",
   "correct": "B",
-  "explanation": "ব্যাকরণ সংস্কৃত শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -617,8 +617,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 15 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 15 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'ভাত' কোন ধরনের শব্দ?",
@@ -628,7 +628,7 @@
   "option_c": "খাঁটি বাংলা",
   "option_d": "বিদেশি",
   "correct": "B",
-  "explanation": "ভাত (<সং. ভক্ত) তদ্ভব শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -644,8 +644,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 16 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 16 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'পাঠক' শব্দটি কোন শ্রেণির ধাতু হতে গঠিত?",
@@ -655,7 +655,7 @@
   "option_c": "দেশি",
   "option_d": "বিদেশি",
   "correct": "A",
-  "explanation": "পাঠক সংস্কৃত ধাতু থেকে গঠিত।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -671,8 +671,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 17 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 17 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'খেমটা' শব্দটি উৎস-",
@@ -682,7 +682,7 @@
   "option_c": "সংস্কৃত",
   "option_d": "তুর্কি",
   "correct": "C",
-  "explanation": "খেমটা সংস্কৃত উৎসের শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -698,8 +698,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 18 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 832, প্রশ্ন 18 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "গিন্নি, কেষ্ট শব্দ দুটি কোন ধরনের শব্দ?",
@@ -709,7 +709,7 @@
   "option_c": "দেশি",
   "option_d": "বিদেশি",
   "correct": "B",
-  "explanation": "গিন্নি ও কেষ্ট — দুটিই অর্ধ-তৎসম শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -725,8 +725,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 34 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 34 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "নিচের কোনটি অর্ধ-তৎসম শব্দ?",
@@ -736,7 +736,7 @@
   "option_c": "গঞ্জ",
   "option_d": "তসবি",
   "correct": "A",
-  "explanation": "গিন্নি (<গৃহিণী) অর্ধ-তৎসম শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -752,8 +752,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 35 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 35 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'গিন্নি' কোন শ্রেণির শব্দ?",
@@ -763,7 +763,7 @@
   "option_c": "বিদেশি",
   "option_d": "তদ্ভব",
   "correct": "B",
-  "explanation": "গিন্নি অর্ধ-তৎসম শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -779,8 +779,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 36 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 36 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "কোনটি অর্ধ-তৎসম শব্দের উদাহরণ?",
@@ -790,7 +790,7 @@
   "option_c": "ভবন",
   "option_d": "কুচ্ছিত",
   "correct": "D",
-  "explanation": "কুচ্ছিত (<কুৎসিত) অর্ধ-তৎসম শব্দের উদাহরণ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -806,8 +806,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 37 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 37 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "অনার্য জাতির ব্যবহৃত শব্দকে কি শব্দ বলে?",
@@ -817,7 +817,7 @@
   "option_c": "তৎসম",
   "option_d": "বাংলা",
   "correct": "A",
-  "explanation": "অনার্য জাতির ব্যবহৃত শব্দকে দেশি শব্দ বলে।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -833,8 +833,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 38 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 38 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "কোনটি দেশি শব্দ?",
@@ -844,7 +844,7 @@
   "option_c": "আদালত",
   "option_d": "কুলা",
   "correct": "D",
-  "explanation": "কুলা দেশি শব্দ; বাকিগুলো বিদেশি।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -860,8 +860,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 39 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 39 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "নিচের কোনটি দেশী শব্দ?",
@@ -871,7 +871,7 @@
   "option_c": "তোষক",
   "option_d": "হাত",
   "correct": "A",
-  "explanation": "ডাব দেশি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -887,8 +887,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 40 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 40 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'কুইনাইন' কোন ভাষার শব্দ?",
@@ -898,7 +898,7 @@
   "option_c": "তুর্কি",
   "option_d": "পেরু",
   "correct": "D",
-  "explanation": "কুইনাইন পেরু ভাষার শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -914,8 +914,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 41 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 41 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "দেশি শব্দ কোনটি?",
@@ -925,7 +925,7 @@
   "option_c": "ইদ",
   "option_d": "চশমা",
   "correct": "B",
-  "explanation": "ডাব দেশি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -941,8 +941,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 43 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 43 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'কুটি' কোন শ্রেণির শব্দ?",
@@ -952,7 +952,7 @@
   "option_c": "দেশি",
   "option_d": "বিদেশি",
   "correct": "C",
-  "explanation": "কুটি দেশি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -968,8 +968,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 45 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 45 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "'কুটি' শব্দটি এসেছে-",
@@ -979,7 +979,7 @@
   "option_c": "'কেরাক' থেকে",
   "option_d": "'পুপ্প' থেকে",
   "correct": "B",
-  "explanation": "'কুড়ুল' থেকে 'কুটি' শব্দটি এসেছে।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -995,8 +995,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 46 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 46 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "দেশি শব্দ নয়-",
@@ -1006,7 +1006,7 @@
   "option_c": "চিঙড়া",
   "option_d": "মই",
   "correct": "A",
-  "explanation": "ঘুতি দেশি শব্দ নয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1022,8 +1022,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 47 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 47 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "কোনগুলো দেশি শব্দ?",
@@ -1033,7 +1033,7 @@
   "option_c": "টেবিল, চেয়ার",
   "option_d": "চন্দ্র, পৃথিবী",
   "correct": "B",
-  "explanation": "চাল ও চুলা দেশি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1049,8 +1049,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 48 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 48 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "কোনটি খাঁটি বাংলা শব্দ?",
@@ -1060,7 +1060,7 @@
   "option_c": "হালুয়া",
   "option_d": "আনারস",
   "correct": "A",
-  "explanation": "টোল খাঁটি বাংলা (দেশি) শব্দ; বাকিগুলো বিদেশি।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1076,8 +1076,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 49 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 49 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "এক ভাষার শব্দ অন্য ভাষায় স্থান পেলে তাকে কি বলে?",
@@ -1087,7 +1087,7 @@
   "option_c": "সংস্কৃত ভাষা",
   "option_d": "বিদেশি ভাষা",
   "correct": "D",
-  "explanation": "এক ভাষার শব্দ অন্য ভাষায় স্থান পেলে তাকে বিদেশি ভাষার শব্দ বলে।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1103,8 +1103,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 50 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 50 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "কারাটে, জুডো, রিকসা কোন দেশি শব্দ?",
@@ -1114,7 +1114,7 @@
   "option_c": "চীনা",
   "option_d": "অস্ট্রেলিয়ান",
   "correct": "B",
-  "explanation": "কারাটে, জুডো, রিকসা জাপানি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1130,8 +1130,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 51 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 51 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'রিকসা' কোন ভাষার শব্দ?",
@@ -1141,7 +1141,7 @@
   "option_c": "গুজরাটি",
   "option_d": "ফারসি",
   "correct": "B",
-  "explanation": "রিকসা জাপানি ভাষার শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1157,8 +1157,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 52 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 52 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "নিচের কোন শব্দটি জাপানি ভাষার?",
@@ -1168,7 +1168,7 @@
   "option_c": "আয়না",
   "option_d": "ডাক্তার",
   "correct": "B",
-  "explanation": "রিকসা জাপানি ভাষার শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1184,8 +1184,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 53 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 53 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'সুনামি' শব্দটি-",
@@ -1195,7 +1195,7 @@
   "option_c": "ফারসি",
   "option_d": "চীনা",
   "correct": "A",
-  "explanation": "সুনামি জাপানি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1211,8 +1211,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 54 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 54 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'লুঙ্গি' কোন ভাষার শব্দ?",
@@ -1222,7 +1222,7 @@
   "option_c": "নেপালি",
   "option_d": "ভুটানি",
   "correct": "B",
-  "explanation": "লুঙ্গি বর্মি ভাষার শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1238,8 +1238,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 55 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 55 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'খদ্দর' শব্দ বাংলা ভাষায় এসেছে-",
@@ -1249,7 +1249,7 @@
   "option_c": "উর্দু থেকে",
   "option_d": "বর্মি থেকে",
   "correct": "B",
-  "explanation": "খদ্দর হিন্দি থেকে এসেছে।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1265,8 +1265,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 56 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 56 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'হরতাল' কোন ভাষার শব্দ?",
@@ -1276,7 +1276,7 @@
   "option_c": "গুজরাটি",
   "option_d": "ফারসি",
   "correct": "C",
-  "explanation": "হরতাল গুজরাটি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1292,8 +1292,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 57 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 57 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "কোনটি বিদেশি শব্দ?",
@@ -1303,7 +1303,7 @@
   "option_c": "হায়াত",
   "option_d": "নাগর",
   "correct": "C",
-  "explanation": "হায়াত আরবি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1319,8 +1319,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 58 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 58 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "'উকিল' কোন দেশি শব্দ?",
@@ -1330,7 +1330,7 @@
   "option_c": "আরবি শব্দ",
   "option_d": "উর্দু শব্দ",
   "correct": "C",
-  "explanation": "উকিল আরবি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1346,8 +1346,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 59 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 59 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "'আদালত' শব্দটি কোন ভাষার শব্দ?",
@@ -1357,7 +1357,7 @@
   "option_c": "হিন্দি",
   "option_d": "ইংরেজি",
   "correct": "B",
-  "explanation": "আদালত আরবি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1373,8 +1373,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 60 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 60 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "কোনটি আরবি শব্দ?",
@@ -1384,7 +1384,7 @@
   "option_c": "কেরানি",
   "option_d": "মিটিং",
   "correct": "C",
-  "explanation": "কেরানি আরবি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1400,8 +1400,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 61 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 61 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "'মশগুল' কোন ভাষার শব্দ?",
@@ -1411,7 +1411,7 @@
   "option_c": "ফারসি",
   "option_d": "আরবি",
   "correct": "D",
-  "explanation": "মশগুল আরবি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1427,8 +1427,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 62 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 833, প্রশ্ন 62 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "'কলম' শব্দটি কোন ভাষা থেকে গৃহীত?",
@@ -1438,7 +1438,7 @@
   "option_c": "ফারসি",
   "option_d": "তুর্কি",
   "correct": "B",
-  "explanation": "কলম আরবি ভাষা থেকে গৃহীত।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1454,8 +1454,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 63 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 63 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "ককুল, কলম, তুফান কোন দেশি শব্দ?",
@@ -1465,7 +1465,7 @@
   "option_c": "তুর্কি",
   "option_d": "পর্তুগিজ",
   "correct": "B",
-  "explanation": "ককুল, কলম, তুফান — আরবি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1481,8 +1481,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 64 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 64 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'দাওয়াত' শব্দটি কোন ভাষা থেকে এসেছে?",
@@ -1492,7 +1492,7 @@
   "option_c": "উর্দু",
   "option_d": "হিন্দি",
   "correct": "B",
-  "explanation": "দাওয়াত আরবি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1508,8 +1508,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 65 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 65 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "বাংলায় ব্যবহৃত 'লেবু' শব্দটি কোন ভাষা হতে আগত?",
@@ -1519,7 +1519,7 @@
   "option_c": "ফারসি",
   "option_d": "হিন্দি",
   "correct": "B",
-  "explanation": "লেবু আরবি ভাষা হতে আগত।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1535,8 +1535,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 67 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 67 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "নিম্নের কোনটি আরবি শব্দ নয়?",
@@ -1546,7 +1546,7 @@
   "option_c": "বেহেশত",
   "option_d": "হালাল",
   "correct": "C",
-  "explanation": "বেহেশত ফারসি শব্দ — আরবি নয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1562,8 +1562,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 68 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 68 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "'খোদা' শব্দটি কোন ভাষার শব্দ?",
@@ -1573,7 +1573,7 @@
   "option_c": "ফারসি",
   "option_d": "বাংলা",
   "correct": "C",
-  "explanation": "খোদা ফারসি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1589,8 +1589,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 69 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 69 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "'বাবেল ম্যানেব' কি শব্দ?",
@@ -1600,7 +1600,7 @@
   "option_c": "আরবি",
   "option_d": "ইংরেজি",
   "correct": "A",
-  "explanation": "'বাবেল ম্যানেব' ফারসি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1616,8 +1616,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 70 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 70 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "কোন শব্দটি ফারসি?",
@@ -1627,7 +1627,7 @@
   "option_c": "পেপারশন",
   "option_d": "মজলুম",
   "correct": "C",
-  "explanation": "পেপারশন ফারসি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1643,8 +1643,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 71 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 71 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "'জিন্দাবাদ' কোন ভাষার শব্দ?",
@@ -1654,7 +1654,7 @@
   "option_c": "সংস্কৃত",
   "option_d": "হিন্দি",
   "correct": "A",
-  "explanation": "জিন্দাবাদ ফারসি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1670,8 +1670,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 72 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 72 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "কোনটি ফারসি ভাষার শব্দ?",
@@ -1681,7 +1681,7 @@
   "option_c": "আলমিরা",
   "option_d": "হরতাল",
   "correct": "B",
-  "explanation": "বাদশাহ ফারসি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1697,8 +1697,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 75 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 75 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'সবুজ' কোন ভাষার শব্দ?",
@@ -1708,7 +1708,7 @@
   "option_c": "পর্তুগিজ",
   "option_d": "ফারসি",
   "correct": "D",
-  "explanation": "সবুজ ফারসি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1724,8 +1724,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 76 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 76 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "কোনটি ফারসি থেকে আগত?",
@@ -1735,7 +1735,7 @@
   "option_c": "সোয়াব",
   "option_d": "সাবান",
   "correct": "C",
-  "explanation": "সোয়াব ফারসি থেকে আগত।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1751,8 +1751,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 77 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 834, প্রশ্ন 77 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "'চাবি' শব্দটি কোন ভাষা থেকে এসেছে?",
@@ -1762,7 +1762,7 @@
   "option_c": "পর্তুগিজ",
   "option_d": "ওলন্দাজ",
   "correct": "C",
-  "explanation": "চাবি পর্তুগিজ শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1778,8 +1778,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 88 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 88 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "বোতাম, বালতি, আনারস, চাবি কোন ভাষা থেকে এসেছে?",
@@ -1789,7 +1789,7 @@
   "option_c": "পর্তুগিজ",
   "option_d": "চৈনিক",
   "correct": "C",
-  "explanation": "বোতাম, বালতি, আনারস, চাবি — সবই পর্তুগিজ শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1805,8 +1805,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 89 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 89 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "'আলকাতরা' শব্দটি কোন ভাষা থেকে আগত?",
@@ -1816,7 +1816,7 @@
   "option_c": "পর্তুগিজ",
   "option_d": "ফারসি",
   "correct": "C",
-  "explanation": "আলকাতরা পর্তুগিজ শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1832,8 +1832,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 90 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 90 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "'জানালা' শব্দটি-",
@@ -1843,7 +1843,7 @@
   "option_c": "হিন্দি",
   "option_d": "তুর্কি",
   "correct": "B",
-  "explanation": "জানালা পর্তুগিজ শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1859,8 +1859,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 91 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 91 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'আলাপিন' কোন ভাষার শব্দ?",
@@ -1870,7 +1870,7 @@
   "option_c": "গুজরাটি",
   "option_d": "তুর্কি",
   "correct": "A",
-  "explanation": "আলাপিন পর্তুগিজ শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1886,8 +1886,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 92 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 92 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'বারান্দা' শব্দটি কোন ভাষা থেকে আগত?",
@@ -1897,7 +1897,7 @@
   "option_c": "ইংরেজি",
   "option_d": "তুর্কি",
   "correct": "A",
-  "explanation": "বারান্দা পর্তুগিজ শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1913,8 +1913,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 93 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 93 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'কোমা' শব্দটি কোন ভাষা থেকে আগত?",
@@ -1924,7 +1924,7 @@
   "option_c": "তুর্কি",
   "option_d": "হিন্দি",
   "correct": "C",
-  "explanation": "কোমা তুর্কি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1940,8 +1940,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 94 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 94 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "'বাবুর্চি' কোন ভাষার শব্দ?",
@@ -1951,7 +1951,7 @@
   "option_c": "তুর্কি",
   "option_d": "উর্দু",
   "correct": "C",
-  "explanation": "বাবুর্চি তুর্কি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1967,8 +1967,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 95 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 95 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "'বাবা' শব্দটি কোন ভাষা থেকে এসেছে?",
@@ -1978,7 +1978,7 @@
   "option_c": "উর্দু",
   "option_d": "ফারসি",
   "correct": "A",
-  "explanation": "বাবা তুর্কি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -1994,8 +1994,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 96 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 96 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'দারোগা' শব্দটি কোন ভাষা থেকে আগত?",
@@ -2005,7 +2005,7 @@
   "option_c": "আরবি",
   "option_d": "হিন্দি",
   "correct": "A",
-  "explanation": "দারোগা তুর্কি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2021,8 +2021,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 97 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 97 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "নিচের কোনটি তুর্কি ভাষা থেকে আগত?",
@@ -2032,7 +2032,7 @@
   "option_c": "সাবান",
   "option_d": "পেয়ারা",
   "correct": "B",
-  "explanation": "পেরেক তুর্কি ভাষা থেকে আগত।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2048,8 +2048,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 98 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 98 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'উজবুক' শব্দটি কোন ভাষা হতে বাংলা ভাষায় এসেছে?",
@@ -2059,7 +2059,7 @@
   "option_c": "পর্তুগিজ",
   "option_d": "আরবি",
   "correct": "B",
-  "explanation": "উজবুক তুর্কি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2075,8 +2075,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 99 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 99 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'কাঁচি' কোন ধরনের শব্দ?",
@@ -2086,7 +2086,7 @@
   "option_c": "হিন্দি",
   "option_d": "তুর্কি",
   "correct": "D",
-  "explanation": "কাঁচি তুর্কি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2102,8 +2102,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 100 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 100 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "'চকমক' শব্দটি কোন ভাষা থেকে এসেছে?",
@@ -2113,7 +2113,7 @@
   "option_c": "উর্দু",
   "option_d": "তুর্কি",
   "correct": "D",
-  "explanation": "চকমক তুর্কি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2129,8 +2129,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 102 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 102 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "'বন্দুক-বারুদ' শব্দ দুটি-",
@@ -2140,7 +2140,7 @@
   "option_c": "তুর্কি",
   "option_d": "হিন্দি",
   "correct": "C",
-  "explanation": "বন্দুক ও বারুদ তুর্কি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2156,8 +2156,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 103 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 103 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "কোন শব্দটি ফরাসি?",
@@ -2167,7 +2167,7 @@
   "option_c": "রিকসা",
   "option_d": "হরতন",
   "correct": "B",
-  "explanation": "রেস্তোরাঁ ফরাসি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2183,8 +2183,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 104 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 104 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'ওঁতাত' শব্দটি কোন ভাষা থেকে আগত?",
@@ -2194,7 +2194,7 @@
   "option_c": "ফরাসি",
   "option_d": "স্প্যানিশ",
   "correct": "C",
-  "explanation": "ওঁতাত ফরাসি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2210,8 +2210,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 106 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 106 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "'ইংরেজ' কোন ভাষার শব্দ?",
@@ -2221,7 +2221,7 @@
   "option_c": "ইতালীয়",
   "option_d": "জার্মান",
   "correct": "A",
-  "explanation": "ইংরেজ পর্তুগিজ শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2237,8 +2237,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 107 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 107 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "সামরিক কোন শব্দটি ইংরেজি ভাষা থেকে আগত?",
@@ -2248,7 +2248,7 @@
   "option_c": "এজেন্ট",
   "option_d": "মুচলেকা",
   "correct": "C",
-  "explanation": "এজেন্ট ইংরেজি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2264,8 +2264,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 108 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 108 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "কোনটি ইংরেজি শব্দ?",
@@ -2275,7 +2275,7 @@
   "option_c": "আলমারি",
   "option_d": "কমা",
   "correct": "D",
-  "explanation": "কমা ইংরেজি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2291,8 +2291,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 109 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 835, প্রশ্ন 109 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "'গাঁ' শব্দটি-",
@@ -2302,7 +2302,7 @@
   "option_c": "তুর্কি",
   "option_d": "জাপানি",
   "correct": "B",
-  "explanation": "গাঁ কোরিয়ান শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2318,8 +2318,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 115 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 115 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'চানাচুর' শব্দটি কোন ভাষা হতে এসেছে?",
@@ -2329,7 +2329,7 @@
   "option_c": "আরবি",
   "option_d": "চীনা",
   "correct": "A",
-  "explanation": "চানাচুর হিন্দি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2345,8 +2345,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 116 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 116 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'চকলেট' কোন দেশের ভাষার শব্দ?",
@@ -2356,7 +2356,7 @@
   "option_c": "জার্মানি",
   "option_d": "মেক্সিকো",
   "correct": "D",
-  "explanation": "চকলেট মেক্সিকোর ভাষার শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2372,8 +2372,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 117 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 117 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "'কুইচন' শব্দটি কোন ভাষা থেকে আগত?",
@@ -2383,7 +2383,7 @@
   "option_c": "চৈনিক",
   "option_d": "ওলন্দাজ",
   "correct": "C",
-  "explanation": "কুইচন চৈনিক শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2399,8 +2399,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 118 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 118 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "'হরতন' কোন ভাষার শব্দ?",
@@ -2410,7 +2410,7 @@
   "option_c": "জাপানি",
   "option_d": "হিন্দি",
   "correct": "A",
-  "explanation": "হরতন ওলন্দাজ শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2426,8 +2426,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 119 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 119 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'কিভারগার্ডেন' শব্দটি কোন ভাষা থেকে ইংরেজি ভাষায় এসেছে?",
@@ -2437,7 +2437,7 @@
   "option_c": "পর্তুগিজ",
   "option_d": "সংস্কৃত",
   "correct": "A",
-  "explanation": "কিভারগার্ডেন জার্মান শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2453,8 +2453,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 120 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 120 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "গ্রিক শব্দ কোনটি?",
@@ -2464,7 +2464,7 @@
   "option_c": "কুপন",
   "option_d": "দাম",
   "correct": "D",
-  "explanation": "দাম গ্রিক শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2480,8 +2480,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 121 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 121 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "'সিডর' কোন ভাষার শব্দ?",
@@ -2491,7 +2491,7 @@
   "option_c": "বাংলা",
   "option_d": "ফারসি",
   "correct": "A",
-  "explanation": "সিডর সিংহলি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2507,8 +2507,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 122 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 122 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "কোনটি বিদেশি শব্দ নয়?",
@@ -2518,7 +2518,7 @@
   "option_c": "টেঁকি",
   "option_d": "দাদা",
   "correct": "C",
-  "explanation": "টেঁকি দেশি শব্দ — বিদেশি নয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2534,8 +2534,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 123 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 123 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "নিচের কোনটি মিশ্র শব্দ নয়?",
@@ -2545,7 +2545,7 @@
   "option_c": "হেড-মাস্টার",
   "option_d": "শাক-সবজি",
   "correct": "A",
-  "explanation": "বেতার মিশ্র শব্দ নয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2561,8 +2561,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 127 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 127 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'হাট-বাজার' কোন কোন ভাষার শব্দ নিয়ে গঠিত?",
@@ -2572,7 +2572,7 @@
   "option_c": "আরবি ও বাংলা",
   "option_d": "বাংলা ও পর্তুগিজ",
   "correct": "B",
-  "explanation": "হাট (বাংলা) + বাজার (ফারসি)।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2588,8 +2588,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 128 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 128 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "নিচের কোনটি বিদেশি শব্দ?",
@@ -2599,7 +2599,7 @@
   "option_c": "চাটাই",
   "option_d": "ওজন",
   "correct": "D",
-  "explanation": "ওজন আরবি-ফারসি উৎসের বিদেশি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2615,8 +2615,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 129 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 129 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "'হেড-মৌলভী' কোন কোন ভাষার শব্দ যোগে গঠিত হয়েছে?",
@@ -2626,7 +2626,7 @@
   "option_c": "তুর্কি+আরবি",
   "option_d": "ইংরেজি+পর্তুগিজ",
   "correct": "A",
-  "explanation": "হেড (ইংরেজি) + মৌলভী (ফারসি)।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2642,8 +2642,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 131 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 131 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'খ্রিষ্টাব্দ' হয়েছে-",
@@ -2653,7 +2653,7 @@
   "option_c": "অর্ধ-তৎসম শব্দ",
   "option_d": "বিদেশি শব্দ",
   "correct": "B",
-  "explanation": "খ্রিষ্ট (ইংরেজি/গ্রিক) + আব্দ (আরবি) — মিশ্র শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2669,8 +2669,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 132 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 132 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'ডাক্তার বাবু' কোন শ্রেণির শব্দ?",
@@ -2680,7 +2680,7 @@
   "option_c": "অর্ধ-তৎসম",
   "option_d": "দেশি",
   "correct": "A",
-  "explanation": "ডাক্তার (ইংরেজি) + বাবু (বাংলা) — মিশ্র শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2696,8 +2696,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 133 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 133 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'পকেটমার' শব্দটি কোন শ্রেণির?",
@@ -2707,7 +2707,7 @@
   "option_c": "বিদেশি",
   "option_d": "মিশ্র",
   "correct": "D",
-  "explanation": "পকেট (ইংরেজি) + মার (বাংলা) — মিশ্র শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2723,8 +2723,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 134 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 836, প্রশ্ন 134 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "'গিরি' কোন ভাষার শব্দ?",
@@ -2734,7 +2734,7 @@
   "option_c": "ওলন্দাজ",
   "option_d": "পাঞ্জাবি",
   "correct": "D",
-  "explanation": "গিরি পাঞ্জাবি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2750,8 +2750,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 140 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 140 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "আরবি উৎস থেকে আত্মীকৃত এবং প্রশাসনিক ও সাংস্কৃতিক ক্ষেত্রে ব্যবহৃত শব্দ হলো-",
@@ -2761,7 +2761,7 @@
   "option_c": "নমুনা",
   "option_d": "দস্তখত",
   "correct": "D",
-  "explanation": "দস্তখত আরবি উৎস থেকে আত্তীকৃত প্রশাসনিক শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2777,8 +2777,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 142 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 142 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "'চশমা' শব্দটি কোন ভাষা থেকে এসেছে?",
@@ -2788,7 +2788,7 @@
   "option_c": "ফারসি",
   "option_d": "তুর্কি",
   "correct": "C",
-  "explanation": "চশমা ফারসি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2804,8 +2804,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 144 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 144 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "'চাকু' শব্দটি কোন ভাষা থেকে এসেছে?",
@@ -2815,7 +2815,7 @@
   "option_c": "আরবি",
   "option_d": "ফারসি",
   "correct": "C",
-  "explanation": "চাকু আরবি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2831,8 +2831,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 145 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 145 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "'হাঙ্গামা' শব্দটি কোন ভাষার?",
@@ -2842,7 +2842,7 @@
   "option_c": "ফারসি",
   "option_d": "গুজরাটি",
   "correct": "C",
-  "explanation": "হাঙ্গামা ফারসি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2858,8 +2858,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 147 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 147 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "'গোরাম' কোন জাতীয় শব্দ?",
@@ -2869,7 +2869,7 @@
   "option_c": "দেশি",
   "option_d": "তৎসম",
   "correct": "B",
-  "explanation": "গোরাম (<গো-রক্ষ?) তদ্ভব শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2885,8 +2885,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 149 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 149 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "নিচের কোনটি তদ্ভব শব্দ নয়?",
@@ -2896,7 +2896,7 @@
   "option_c": "চাঁদ",
   "option_d": "দাঁত",
   "correct": "A",
-  "explanation": "লুঙ্গি বিদেশি (বর্মি) শব্দ — তদ্ভব নয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2912,8 +2912,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 150 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 150 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'দরজা' কোন ভাষা থেকে আগত শব্দ?",
@@ -2923,7 +2923,7 @@
   "option_c": "হিন্দি",
   "option_d": "পর্তুগিজ",
   "correct": "A",
-  "explanation": "দরজা ফারসি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2939,8 +2939,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 151 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 151 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'মহকুমা' শব্দটি কোন ভাষা থেকে এসেছে?",
@@ -2950,7 +2950,7 @@
   "option_c": "পর্তুগিজ",
   "option_d": "আরবি",
   "correct": "D",
-  "explanation": "মহকুমা আরবি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2966,8 +2966,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 153 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 153 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "'জোছনা' কোন শ্রেণির শব্দ?",
@@ -2977,7 +2977,7 @@
   "option_c": "দেশি",
   "option_d": "অর্ধ-তৎসম",
   "correct": "D",
-  "explanation": "জোছনা (<জ্যোৎস্না) অর্ধ-তৎসম শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -2993,8 +2993,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 155 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 155 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "'চর্মকার' কী ধরনের শব্দ?",
@@ -3004,7 +3004,7 @@
   "option_c": "তদ্ভব",
   "option_d": "সংস্কৃত",
   "correct": "D",
-  "explanation": "চর্মকার সংস্কৃত (তৎসম) শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3020,8 +3020,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 156 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 156 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "'বেগম' শব্দটি কোন ভাষা থেকে এসেছে?",
@@ -3031,7 +3031,7 @@
   "option_c": "ফারসি",
   "option_d": "আরবি",
   "correct": "B",
-  "explanation": "বেগম তুর্কি শব্দ (পাদটীকা: বাংলা একাডেমি অভিধান)।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3047,8 +3047,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 157 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 157 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "নিচের কোনটি মিশ্র শব্দ?",
@@ -3058,7 +3058,7 @@
   "option_c": "আলকাতরা",
   "option_d": "খ্রিষ্টাব্দ",
   "correct": "D",
-  "explanation": "খ্রিষ্ট (ইংরেজি) + আব্দ (আরবি) — মিশ্র শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3074,8 +3074,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 158 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 158 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "গুজরাটি শব্দের উদাহরণ কোনটি?",
@@ -3085,7 +3085,7 @@
   "option_c": "রিকসা",
   "option_d": "চাকু",
   "correct": "A",
-  "explanation": "হরতাল গুজরাটি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3101,8 +3101,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 161 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 161 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "কোনটি তদ্ভব শব্দ?",
@@ -3112,7 +3112,7 @@
   "option_c": "নক্ষত্র",
   "option_d": "গগন",
   "correct": "A",
-  "explanation": "চাঁদ তদ্ভব; বাকিগুলো তৎসম।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3128,8 +3128,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 162 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 837, প্রশ্ন 162 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "কোনটি তৎসম শব্দ নয়?",
@@ -3139,7 +3139,7 @@
   "option_c": "ভবন",
   "option_d": "ডিঙা",
   "correct": "D",
-  "explanation": "ডিঙা দেশি/তদ্ভব — তৎসম নয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3155,8 +3155,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 169 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 169 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "কোন প্রকার শব্দের মূল নির্ণয় করা যায় না?",
@@ -3166,7 +3166,7 @@
   "option_c": "অর্ধ-তৎসম",
   "option_d": "তৎসম",
   "correct": "B",
-  "explanation": "দেশি শব্দের মূল নির্ণয় করা যায় না।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3182,8 +3182,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 170 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 170 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "কোনটি অর্ধ-তৎসম শব্দ?",
@@ -3193,7 +3193,7 @@
   "option_c": "জোছনা",
   "option_d": "জবান",
   "correct": "C",
-  "explanation": "জোছনা (<জ্যোৎস্না) অর্ধ-তৎসম শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3209,8 +3209,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 171 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 171 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "নিচের কোনটি ফারসি ভাষা হতে আগত শব্দ?",
@@ -3220,7 +3220,7 @@
   "option_c": "জবান",
   "option_d": "কুপন",
   "correct": "B",
-  "explanation": "বেহেশত ফারসি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3236,8 +3236,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 172 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 172 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'তুর্কপ' শব্দটি কোন ভাষা থেকে আগত?",
@@ -3247,7 +3247,7 @@
   "option_c": "ফারসি",
   "option_d": "পর্তুগিজ",
   "correct": "B",
-  "explanation": "তুর্কপ ওলন্দাজ শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3263,8 +3263,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 173 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 173 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "নিম্নের কোনটি তৎসম শব্দ?",
@@ -3274,7 +3274,7 @@
   "option_c": "দধি",
   "option_d": "কলম",
   "correct": "C",
-  "explanation": "দধি তৎসম শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3290,8 +3290,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 174 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 174 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "কোনগুলো দেশি শব্দ-",
@@ -3301,7 +3301,7 @@
   "option_c": "ঝোকা, ঢ্যাঁপা",
   "option_d": "চাঁদ, ভাত",
   "correct": "C",
-  "explanation": "ঝোকা, ঢ্যাঁপা দেশি শব্দ (পাদটীকা অনুযায়ী)।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3317,8 +3317,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 175 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 175 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "নিচের কোনটি মুণ্ডারি ভাষার শব্দ?",
@@ -3328,7 +3328,7 @@
   "option_c": "চাকর",
   "option_d": "চুলা",
   "correct": "D",
-  "explanation": "চুলা মুণ্ডারি ভাষার শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3344,8 +3344,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 176 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 176 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "'রফতানি' কোন ভাষার শব্দ?",
@@ -3355,7 +3355,7 @@
   "option_c": "ফরাসি",
   "option_d": "গুজরাটি",
   "correct": "B",
-  "explanation": "রফতানি ফারসি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3371,8 +3371,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 177 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 177 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "কোনটি পর্তুগিজ শব্দ নয়?",
@@ -3382,7 +3382,7 @@
   "option_c": "আজহাট",
   "option_d": "আচার",
   "correct": "C",
-  "explanation": "আজহাট পর্তুগিজ শব্দ নয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3398,8 +3398,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 178 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 178 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "বিদেশি শব্দ নয় কোনটি?",
@@ -3409,7 +3409,7 @@
   "option_c": "কমল",
   "option_d": "গঞ্জ",
   "correct": "B",
-  "explanation": "পানি দেশি শব্দ — বিদেশি নয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3425,8 +3425,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 179 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 179 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'অঞ্জন' শব্দটি কোন শ্রেণির?",
@@ -3436,7 +3436,7 @@
   "option_c": "ফারসি",
   "option_d": "ইংরেজি",
   "correct": "B",
-  "explanation": "অঞ্জন তৎসম শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3452,8 +3452,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 182 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 182 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'মিনতি' শব্দটি যে শব্দযোগে তৈরি হয়েছে-",
@@ -3463,7 +3463,7 @@
   "option_c": "সংস্কৃত ও পর্তুগিজ",
   "option_d": "দেশীয় ও পর্তুগিজ",
   "correct": "A",
-  "explanation": "সংস্কৃত 'বিনতি' + আরবি 'মিন্নত'-এর অনুকরণে 'মিনতি'।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3479,8 +3479,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 183 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 183 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'বিশ্রুটি' কোন ভাষার শব্দ?",
@@ -3490,7 +3490,7 @@
   "option_c": "পর্তুগিজ",
   "option_d": "চীনা",
   "correct": "A",
-  "explanation": "বিশ্রুটি ফরাসি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3506,8 +3506,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 184 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 184 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'আঁকা' সাধিত শব্দটির সংস্কৃত ধাতু কোনটি?",
@@ -3517,7 +3517,7 @@
   "option_c": "অঙ্ক",
   "option_d": "অঙ্কিত",
   "correct": "C",
-  "explanation": "আঁকা শব্দের সংস্কৃত ধাতু 'অঙ্ক'।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3533,8 +3533,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 186 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 186 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "নিচের কোনটি পর্তুগিজ শব্দ?",
@@ -3544,7 +3544,7 @@
   "option_c": "তুর্কপ",
   "option_d": "ভিনেগার",
   "correct": "A",
-  "explanation": "চাবি পর্তুগিজ শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3560,8 +3560,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 187 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 187 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'বিমান' কোন ভাষার শব্দ?",
@@ -3571,7 +3571,7 @@
   "option_c": "তদ্ভব",
   "option_d": "পর্তুগিজ",
   "correct": "A",
-  "explanation": "বিমান তৎসম শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3587,8 +3587,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 188 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 838, প্রশ্ন 188 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'রেনেসাঁস' শব্দটি কোন ভাষা থেকে বাংলায় এসেছে?",
@@ -3598,7 +3598,7 @@
   "option_c": "পর্তুগিজ",
   "option_d": "ওলন্দাজ",
   "correct": "B",
-  "explanation": "রেনেসাঁস ফরাসি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3614,8 +3614,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 839, প্রশ্ন 195 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 839, প্রশ্ন 195 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'নারিকেল' কোন শ্রেণির শব্দ?",
@@ -3625,7 +3625,7 @@
   "option_c": "দেশি",
   "option_d": "বিদেশি",
   "correct": "C",
-  "explanation": "নারিকেল দেশি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3641,8 +3641,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 839, প্রশ্ন 196 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 839, প্রশ্ন 196 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "আরবি থেকে আগত বাংলা শব্দগুচ্ছ কোনটি?",
@@ -3652,7 +3652,7 @@
   "option_c": "দরিয়া-আজাদ-সুদ",
   "option_d": "দাম-উর্দি-ভরসা",
   "correct": "B",
-  "explanation": "কলম, হাকিম, দখল — আরবি উৎসের শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3668,8 +3668,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 839, প্রশ্ন 197 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 839, প্রশ্ন 197 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'গণপ্রজাতন্ত্রী' কোন শ্রেণির শব্দ?",
@@ -3679,7 +3679,7 @@
   "option_c": "দেশি",
   "option_d": "বিদেশি",
   "correct": "A",
-  "explanation": "গণপ্রজাতন্ত্রী তৎসম শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3695,8 +3695,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 839, প্রশ্ন 198 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 839, প্রশ্ন 198 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'গালিচা' কোন ভাষার শব্দ?",
@@ -3706,7 +3706,7 @@
   "option_c": "তুর্কি",
   "option_d": "হিন্দি",
   "correct": "B",
-  "explanation": "গালিচা ফারসি শব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3722,8 +3722,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "শব্দের শ্রেণিবিভাগ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 839, প্রশ্ন 199 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের ব্যাকরণ অনুশীলনী, পৃ. 839, প্রশ্ন 199 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "সমার্থক শব্দ ব্যবহার করলে-",
@@ -3733,7 +3733,7 @@
   "option_c": "শব্দার্থের অবনতি ঘটে",
   "option_d": "শব্দ ভাষার ভ্রম সৃষ্টি হয়",
   "correct": "A",
-  "explanation": "সমার্থক শব্দ ব্যবহারে ভাষা সমৃদ্ধ হয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3749,8 +3749,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 1 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 1 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "সমার্থক শব্দ ব্যবহার করলে বাক্যের-",
@@ -3760,7 +3760,7 @@
   "option_c": "সৌন্দর্য বৃদ্ধি পায়",
   "option_d": "সৌন্দর্য হ্রাস পায়",
   "correct": "C",
-  "explanation": "সমার্থক শব্দ ব্যবহারে বাক্যের সৌন্দর্য বৃদ্ধি পায়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3776,8 +3776,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 2 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 2 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "কোনটি 'অন্ধকার' শব্দের সমার্থক শব্দ?",
@@ -3787,7 +3787,7 @@
   "option_c": "ধারাপাত",
   "option_d": "তমসা",
   "correct": "D",
-  "explanation": "তমসা 'অন্ধকার' শব্দের সমার্থক।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3803,8 +3803,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 3 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 3 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "'অন্ধকার' এর সমার্থক শব্দ নয়-",
@@ -3814,7 +3814,7 @@
   "option_c": "আঁধার",
   "option_d": "অমানিশা",
   "correct": "B",
-  "explanation": "কাজল 'অন্ধকার'-এর সমার্থক শব্দ নয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3830,8 +3830,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 4 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 4 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'তিমির' শব্দের অর্থ কী?",
@@ -3841,7 +3841,7 @@
   "option_c": "সুশ্রী",
   "option_d": "সন্ধ্যা",
   "correct": "B",
-  "explanation": "তিমির অর্থ অন্ধকার।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3857,8 +3857,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 5 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 5 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "নিচের কোনটি 'অনুশীলন' শব্দের সমার্থক নয়?",
@@ -3868,7 +3868,7 @@
   "option_c": "তালিম",
   "option_d": "তালাশ",
   "correct": "D",
-  "explanation": "তালাশ 'অনুশীলন'-এর সমার্থক নয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3884,8 +3884,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 7 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 7 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "'আত্ম' এর সমার্থক শব্দ কোনটি?",
@@ -3895,7 +3895,7 @@
   "option_c": "মার্তণ্ড",
   "option_d": "কবর",
   "correct": "D",
-  "explanation": "'আত্ম'-এর সমার্থক শব্দ 'কবর'।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3911,8 +3911,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 8 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 8 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "'পাবক' নিচের কোন শব্দের প্রতিশব্দ?",
@@ -3922,7 +3922,7 @@
   "option_c": "অগ্নি",
   "option_d": "বাতাস",
   "correct": "C",
-  "explanation": "পাবক অর্থ অগ্নি — তাই অগ্নির প্রতিশব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3938,8 +3938,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 9 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 9 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "কোনটি 'অগ্নি' শব্দের প্রতিশব্দ নয়?",
@@ -3949,7 +3949,7 @@
   "option_c": "পাবক",
   "option_d": "হুতাশন",
   "correct": "B",
-  "explanation": "ফুলশর 'অগ্নি'-এর প্রতিশব্দ নয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3965,8 +3965,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 10 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 10 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'অগ্নি'র সমার্থক শব্দ নয়?",
@@ -3976,7 +3976,7 @@
   "option_c": "পাবক",
   "option_d": "অলক",
   "correct": "D",
-  "explanation": "অলক 'অগ্নি'-এর সমার্থক নয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -3992,8 +3992,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 11 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 11 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "কোনটি 'অগ্নি'র সমার্থক শব্দ নয়?",
@@ -4003,7 +4003,7 @@
   "option_c": "সবিত",
   "option_d": "প্রজ্বলিত",
   "correct": "D",
-  "explanation": "প্রজ্বলিত 'অগ্নি'-র সমার্থক শব্দ নয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -4019,18 +4019,18 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 13 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 13 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "নিচের কোন দুটি সমার্থক শব্দ?",
   "statement_bn": "",
-  "option_a": "কৃষ্ণ : পাবক",
+  "option_a": "কৃশানু : পাবক",
   "option_b": "বারিদ : সুধাকর",
   "option_c": "অম্বু : অহ্ন",
   "option_d": "বীচি : ওদন",
   "correct": "A",
-  "explanation": "কৃষ্ণ ও পাবক — দুটিই অগ্নির সমার্থক।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -4046,8 +4046,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 15 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 15 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "কোনটি সমার্থক শব্দ নয়?",
@@ -4057,7 +4057,7 @@
   "option_c": "বিভাবরী",
   "option_d": "হুতাশন",
   "correct": "C",
-  "explanation": "বিভাবরী রাত্রির সমার্থক — অগ্নির নয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -4073,8 +4073,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 16 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 16 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "'আকাশ' শব্দের সমার্থক শব্দ কোনটি?",
@@ -4084,7 +4084,7 @@
   "option_c": "প্রভাকর",
   "option_d": "সুধাকর",
   "correct": "A",
-  "explanation": "অন্তরীক্ষ 'আকাশ'-এর সমার্থক।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -4100,8 +4100,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 17 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ক",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 17 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "'আকাশ' শব্দের প্রতিশব্দ কোনগুলো?",
@@ -4111,7 +4111,7 @@
   "option_c": "ব্যোম, অন্তরীক্ষ, শূন্য",
   "option_d": "ধরিত্রী, মহী, মেদিনী",
   "correct": "C",
-  "explanation": "ব্যোম, অন্তরীক্ষ, শূন্য — আকাশের প্রতিশব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -4127,8 +4127,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 18 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 18 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "'আকাশ' এর সমার্থক শব্দ নয়-",
@@ -4138,7 +4138,7 @@
   "option_c": "অঘর",
   "option_d": "ভুবন",
   "correct": "D",
-  "explanation": "ভুবন 'আকাশ'-এর সমার্থক নয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -4154,8 +4154,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 19 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 19 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "নিচের কোনটি 'আকাশ' শব্দের সমার্থক নয়?",
@@ -4165,7 +4165,7 @@
   "option_c": "অঘর",
   "option_d": "ব্যোম",
   "correct": "B",
-  "explanation": "হিমাংশু চাঁদের সমার্থক — আকাশের নয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -4181,8 +4181,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 20 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 20 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'অঘর' এর প্রতিশব্দ কোনটি?",
@@ -4192,7 +4192,7 @@
   "option_c": "সমুদ্র",
   "option_d": "আকাশ",
   "correct": "D",
-  "explanation": "অঘর অর্থ আকাশ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -4208,8 +4208,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 21 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 21 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "'আনন্দ' এর সমার্থক শব্দ নয়-",
@@ -4219,7 +4219,7 @@
   "option_c": "সুখ",
   "option_d": "বিষাদ",
   "correct": "D",
-  "explanation": "বিষাদ 'আনন্দ'-এর সমার্থক নয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -4235,8 +4235,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 22 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 840, প্রশ্ন 22 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "'হুতি' শব্দের প্রতিশব্দ নয় কোনটি?",
@@ -4246,7 +4246,7 @@
   "option_c": "শেষ",
   "option_d": "বিরাম",
   "correct": "B",
-  "explanation": "বরেণ্য 'হুতি'-র প্রতিশব্দ নয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -4262,8 +4262,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 841, প্রশ্ন 28 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 841, প্রশ্ন 28 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'অগ্নি'র একটি প্রতিশব্দ হলো-",
@@ -4273,7 +4273,7 @@
   "option_c": "পাবন",
   "option_d": "বিভা",
   "correct": "C",
-  "explanation": "পাবন 'অগ্নি'-র প্রতিশব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -4289,8 +4289,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 841, প্রশ্ন 29 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 841, প্রশ্ন 29 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
   "statement": "'দেবতা' শব্দের সমার্থক শব্দ কোনটি?",
@@ -4300,7 +4300,7 @@
   "option_c": "দেউল",
   "option_d": "ভৃত",
   "correct": "B",
-  "explanation": "সুর 'দেবতা'-র সমার্থক।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -4316,8 +4316,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 841, প্রশ্ন 30 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 841, প্রশ্ন 30 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'চেউ' এর প্রতিশব্দ কোনটি?",
@@ -4327,7 +4327,7 @@
   "option_c": "বারিধি",
   "option_d": "ঊর্মি",
   "correct": "B",
-  "explanation": "বীচি 'চেউ'-এর প্রতিশব্দ।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -4343,8 +4343,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 841, প্রশ্ন 31 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 841, প্রশ্ন 31 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  },
  {
   "statement": "'লহরী' শব্দের অর্থ-",
@@ -4354,7 +4354,7 @@
   "option_c": "কবিতা",
   "option_d": "চেউ",
   "correct": "D",
-  "explanation": "লহরী অর্থ চেউ (ঢেউ)।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -4370,8 +4370,8 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 841, প্রশ্ন 32 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 841, প্রশ্ন 32 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
   "statement": "'অগ্নি'র সমার্থক শব্দ কোনটি?",
@@ -4381,7 +4381,7 @@
   "option_c": "পাবক",
   "option_d": "ভানু",
   "correct": "C",
-  "explanation": "পাবক 'অগ্নি'-র সমার্থক।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -4397,18 +4397,18 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 841, প্রশ্ন 35 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 841, প্রশ্ন 35 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
  },
  {
-  "statement": "'আত্ম' এর প্রতিশব্দ নয় কোনটি?",
+  "statement": "'আগুন' এর প্রতিশব্দ নয় কোনটি?",
   "statement_bn": "",
   "option_a": "অনল",
   "option_b": "বহ্নি",
   "option_c": "পাবক",
-  "option_d": "কবর",
+  "option_d": "কর",
   "correct": "D",
-  "explanation": "কবর 'আত্ম'-এর প্রতিশব্দ নয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -4424,18 +4424,18 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 841, প্রশ্ন 36 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 841, প্রশ্ন 36 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
  },
  {
-  "statement": "'কপোল' শব্দটির অর্থ কী?",
+  "statement": "'কল্লোল' শব্দটির অর্থ কী?",
   "statement_bn": "",
-  "option_a": "চেউ",
+  "option_a": "ঢেউ",
   "option_b": "গাল",
   "option_c": "চিবুক",
   "option_d": "কান",
-  "correct": "B",
-  "explanation": "কপোল অর্থ গাল।",
+  "correct": "A",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -4451,18 +4451,18 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 841, প্রশ্ন 37 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. খ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 841, প্রশ্ন 37 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
   "statement": "সমার্থক যুগল শব্দ-",
   "statement_bn": "",
-  "option_a": "হাসি-ব্যঙ্গ",
+  "option_a": "হাসি-খুশি",
   "option_b": "আকাশ-পাতাল",
-  "option_c": "বলি-বলম",
+  "option_c": "কালি-কলম",
   "option_d": "দিন-দিন",
-  "correct": "C",
-  "explanation": "বলি-বলম — সমার্থক যুগল শব্দ।",
+  "correct": "A",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -4478,18 +4478,18 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 841, প্রশ্ন 38 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. গ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 841, প্রশ্ন 38 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
  },
  {
-  "statement": "'ইশা' শব্দের সমার্থক শব্দ নয় কোনটি?",
+  "statement": "'ইচ্ছা' শব্দের সমার্থক শব্দ নয় কোনটি?",
   "statement_bn": "",
   "option_a": "অভিলাষ",
   "option_b": "বাসনা",
-  "option_c": "অম্বর",
+  "option_c": "আগ্রহ",
   "option_d": "বিভু",
   "correct": "D",
-  "explanation": "বিভু 'ইশা'-র সমার্থক নয়।",
+  "explanation": "",
   "difficulty": "medium",
   "source_type": "manual",
   "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
@@ -4505,7 +4505,385 @@
   "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
   "subtopic_bn": "সমার্থক শব্দ",
   "official_paper_crosschecked": "false",
-  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 841, প্রশ্ন 39 থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. ঘ",
-  "book_options": true
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 841, প্রশ্ন 39 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
+ },
+ {
+  "statement": "কোনটি 'কন্যা' শব্দের অর্থ নয়?",
+  "statement_bn": "",
+  "option_a": "তনয়া",
+  "option_b": "অলক",
+  "option_c": "নন্দিনী",
+  "option_d": "আত্মজা",
+  "correct": "B",
+  "explanation": "",
+  "difficulty": "medium",
+  "source_type": "manual",
+  "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
+  "author": "অমৃত",
+  "book_chapter": "সমার্থক শব্দ",
+  "book_page": 842,
+  "source_file_id": "",
+  "source_locator": "বই পৃ. 842 · প্রশ্ন 2",
+  "source_url": "",
+  "exam_name": "",
+  "exam_year": "",
+  "subject_bn": "বাংলা ভাষা ও সাহিত্য",
+  "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
+  "subtopic_bn": "সমার্থক শব্দ",
+  "official_paper_crosschecked": "false",
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 842, প্রশ্ন 2 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
+ },
+ {
+  "statement": "'কিরণ' শব্দের সমার্থক শব্দ কোনটি?",
+  "statement_bn": "",
+  "option_a": "শিখা",
+  "option_b": "অশনি",
+  "option_c": "সূর্য",
+  "option_d": "অংশু",
+  "correct": "D",
+  "explanation": "",
+  "difficulty": "medium",
+  "source_type": "manual",
+  "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
+  "author": "অমৃত",
+  "book_chapter": "সমার্থক শব্দ",
+  "book_page": 842,
+  "source_file_id": "",
+  "source_locator": "বই পৃ. 842 · প্রশ্ন 3",
+  "source_url": "",
+  "exam_name": "",
+  "exam_year": "",
+  "subject_bn": "বাংলা ভাষা ও সাহিত্য",
+  "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
+  "subtopic_bn": "সমার্থক শব্দ",
+  "official_paper_crosschecked": "false",
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 842, প্রশ্ন 3 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
+ },
+ {
+  "statement": "'কিরণ' এর সমার্থক শব্দ নয়-",
+  "statement_bn": "",
+  "option_a": "রশ্মি",
+  "option_b": "রবি",
+  "option_c": "কর",
+  "option_d": "প্রভা",
+  "correct": "B",
+  "explanation": "",
+  "difficulty": "medium",
+  "source_type": "manual",
+  "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
+  "author": "অমৃত",
+  "book_chapter": "সমার্থক শব্দ",
+  "book_page": 842,
+  "source_file_id": "",
+  "source_locator": "বই পৃ. 842 · প্রশ্ন 4",
+  "source_url": "",
+  "exam_name": "",
+  "exam_year": "",
+  "subject_bn": "বাংলা ভাষা ও সাহিত্য",
+  "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
+  "subtopic_bn": "সমার্থক শব্দ",
+  "official_paper_crosschecked": "false",
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 842, প্রশ্ন 4 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
+ },
+ {
+  "statement": "'কুহক' শব্দের সমার্থক শব্দ কোনটি?",
+  "statement_bn": "",
+  "option_a": "কুহেলী",
+  "option_b": "ধূম",
+  "option_c": "ছবি",
+  "option_d": "মায়া",
+  "correct": "D",
+  "explanation": "",
+  "difficulty": "medium",
+  "source_type": "manual",
+  "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
+  "author": "অমৃত",
+  "book_chapter": "সমার্থক শব্দ",
+  "book_page": 842,
+  "source_file_id": "",
+  "source_locator": "বই পৃ. 842 · প্রশ্ন 10",
+  "source_url": "",
+  "exam_name": "",
+  "exam_year": "",
+  "subject_bn": "বাংলা ভাষা ও সাহিত্য",
+  "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
+  "subtopic_bn": "সমার্থক শব্দ",
+  "official_paper_crosschecked": "false",
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 842, প্রশ্ন 10 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ঘ",
+  "book_options": false
+ },
+ {
+  "statement": "'বায়স' শব্দের অর্থ কী-",
+  "statement_bn": "",
+  "option_a": "শিয়াল",
+  "option_b": "বৃক",
+  "option_c": "কাক",
+  "option_d": "বুদ্ধিমান",
+  "correct": "C",
+  "explanation": "",
+  "difficulty": "medium",
+  "source_type": "manual",
+  "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
+  "author": "অমৃত",
+  "book_chapter": "সমার্থক শব্দ",
+  "book_page": 842,
+  "source_file_id": "",
+  "source_locator": "বই পৃ. 842 · প্রশ্ন 11",
+  "source_url": "",
+  "exam_name": "",
+  "exam_year": "",
+  "subject_bn": "বাংলা ভাষা ও সাহিত্য",
+  "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
+  "subtopic_bn": "সমার্থক শব্দ",
+  "official_paper_crosschecked": "false",
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 842, প্রশ্ন 11 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
+ },
+ {
+  "statement": "'কপোত' শব্দটির সঠিক অর্থ কোনটি?",
+  "statement_bn": "",
+  "option_a": "বক",
+  "option_b": "কবুতর",
+  "option_c": "হাড়গিলা",
+  "option_d": "ময়ূর",
+  "correct": "B",
+  "explanation": "",
+  "difficulty": "medium",
+  "source_type": "manual",
+  "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
+  "author": "অমৃত",
+  "book_chapter": "সমার্থক শব্দ",
+  "book_page": 842,
+  "source_file_id": "",
+  "source_locator": "বই পৃ. 842 · প্রশ্ন 13",
+  "source_url": "",
+  "exam_name": "",
+  "exam_year": "",
+  "subject_bn": "বাংলা ভাষা ও সাহিত্য",
+  "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
+  "subtopic_bn": "সমার্থক শব্দ",
+  "official_paper_crosschecked": "false",
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 842, প্রশ্ন 13 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
+ },
+ {
+  "statement": "কোনটি 'কুল' শব্দের প্রতিশব্দ নয়?",
+  "statement_bn": "",
+  "option_a": "জাতি",
+  "option_b": "প্রবর",
+  "option_c": "অবধি",
+  "option_d": "গোত্র",
+  "correct": "C",
+  "explanation": "",
+  "difficulty": "medium",
+  "source_type": "manual",
+  "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
+  "author": "অমৃত",
+  "book_chapter": "সমার্থক শব্দ",
+  "book_page": 842,
+  "source_file_id": "",
+  "source_locator": "বই পৃ. 842 · প্রশ্ন 14",
+  "source_url": "",
+  "exam_name": "",
+  "exam_year": "",
+  "subject_bn": "বাংলা ভাষা ও সাহিত্য",
+  "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
+  "subtopic_bn": "সমার্থক শব্দ",
+  "official_paper_crosschecked": "false",
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 842, প্রশ্ন 14 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
+ },
+ {
+  "statement": "কোনটি 'কূল' শব্দের প্রতিশব্দ নয়?",
+  "statement_bn": "",
+  "option_a": "তীর",
+  "option_b": "তট",
+  "option_c": "কুন্তল",
+  "option_d": "অবধি",
+  "correct": "C",
+  "explanation": "",
+  "difficulty": "medium",
+  "source_type": "manual",
+  "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
+  "author": "অমৃত",
+  "book_chapter": "সমার্থক শব্দ",
+  "book_page": 842,
+  "source_file_id": "",
+  "source_locator": "বই পৃ. 842 · প্রশ্ন 15",
+  "source_url": "",
+  "exam_name": "",
+  "exam_year": "",
+  "subject_bn": "বাংলা ভাষা ও সাহিত্য",
+  "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
+  "subtopic_bn": "সমার্থক শব্দ",
+  "official_paper_crosschecked": "false",
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 842, প্রশ্ন 15 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
+ },
+ {
+  "statement": "'কপোল' শব্দের অর্থ কী?",
+  "statement_bn": "",
+  "option_a": "গণ্ডদেশ",
+  "option_b": "ললাট",
+  "option_c": "চিবুক",
+  "option_d": "কপাল",
+  "correct": "A",
+  "explanation": "",
+  "difficulty": "medium",
+  "source_type": "manual",
+  "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
+  "author": "অমৃত",
+  "book_chapter": "সমার্থক শব্দ",
+  "book_page": 842,
+  "source_file_id": "",
+  "source_locator": "বই পৃ. 842 · প্রশ্ন 16",
+  "source_url": "",
+  "exam_name": "",
+  "exam_year": "",
+  "subject_bn": "বাংলা ভাষা ও সাহিত্য",
+  "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
+  "subtopic_bn": "সমার্থক শব্দ",
+  "official_paper_crosschecked": "false",
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 842, প্রশ্ন 16 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. ক",
+  "book_options": false
+ },
+ {
+  "statement": "নিচের কোন শব্দটি 'কপাল' এর সমার্থক?",
+  "statement_bn": "",
+  "option_a": "কপোল",
+  "option_b": "ললাট",
+  "option_c": "মস্তক",
+  "option_d": "কাপালিক",
+  "correct": "B",
+  "explanation": "",
+  "difficulty": "medium",
+  "source_type": "manual",
+  "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
+  "author": "অমৃত",
+  "book_chapter": "সমার্থক শব্দ",
+  "book_page": 842,
+  "source_file_id": "",
+  "source_locator": "বই পৃ. 842 · প্রশ্ন 18",
+  "source_url": "",
+  "exam_name": "",
+  "exam_year": "",
+  "subject_bn": "বাংলা ভাষা ও সাহিত্য",
+  "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
+  "subtopic_bn": "সমার্থক শব্দ",
+  "official_paper_crosschecked": "false",
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 842, প্রশ্ন 18 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
+ },
+ {
+  "statement": "'কেশ' এর সমার্থক শব্দ নয়-",
+  "statement_bn": "",
+  "option_a": "কুন্তলা",
+  "option_b": "চুল",
+  "option_c": "ললাট",
+  "option_d": "অলক",
+  "correct": "C",
+  "explanation": "",
+  "difficulty": "medium",
+  "source_type": "manual",
+  "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
+  "author": "অমৃত",
+  "book_chapter": "সমার্থক শব্দ",
+  "book_page": 842,
+  "source_file_id": "",
+  "source_locator": "বই পৃ. 842 · প্রশ্ন 19",
+  "source_url": "",
+  "exam_name": "",
+  "exam_year": "",
+  "subject_bn": "বাংলা ভাষা ও সাহিত্য",
+  "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
+  "subtopic_bn": "সমার্থক শব্দ",
+  "official_paper_crosschecked": "false",
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 842, প্রশ্ন 19 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. গ",
+  "book_options": false
+ },
+ {
+  "statement": "'কোরক' শব্দের সমার্থক শব্দ কোনটি?",
+  "statement_bn": "",
+  "option_a": "কৃতকর্ম",
+  "option_b": "কুঁড়ি",
+  "option_c": "কড়ি",
+  "option_d": "কুহক",
+  "correct": "B",
+  "explanation": "",
+  "difficulty": "medium",
+  "source_type": "manual",
+  "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
+  "author": "অমৃত",
+  "book_chapter": "সমার্থক শব্দ",
+  "book_page": 842,
+  "source_file_id": "",
+  "source_locator": "বই পৃ. 842 · প্রশ্ন 22",
+  "source_url": "",
+  "exam_name": "",
+  "exam_year": "",
+  "subject_bn": "বাংলা ভাষা ও সাহিত্য",
+  "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
+  "subtopic_bn": "সমার্থক শব্দ",
+  "official_paper_crosschecked": "false",
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 842, প্রশ্ন 22 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
+ },
+ {
+  "statement": "'কুটুম' শব্দের অর্থ কী?",
+  "statement_bn": "",
+  "option_a": "কালো",
+  "option_b": "আত্মীয়",
+  "option_c": "প্রতিবেশ",
+  "option_d": "কলরব",
+  "correct": "B",
+  "explanation": "",
+  "difficulty": "medium",
+  "source_type": "manual",
+  "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
+  "author": "অমৃত",
+  "book_chapter": "সমার্থক শব্দ",
+  "book_page": 842,
+  "source_file_id": "",
+  "source_locator": "বই পৃ. 842 · প্রশ্ন 23",
+  "source_url": "",
+  "exam_name": "",
+  "exam_year": "",
+  "subject_bn": "বাংলা ভাষা ও সাহিত্য",
+  "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
+  "subtopic_bn": "সমার্থক শব্দ",
+  "official_paper_crosschecked": "false",
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 842, প্রশ্ন 23 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
+ },
+ {
+  "statement": "'খড়্গ' এর সমার্থক শব্দ নয়-",
+  "statement_bn": "",
+  "option_a": "অসি",
+  "option_b": "চাকু",
+  "option_c": "কৃপাণ",
+  "option_d": "তরবারি",
+  "correct": "B",
+  "explanation": "",
+  "difficulty": "medium",
+  "source_type": "manual",
+  "source_title": "অমৃত বাংলা (বিসিএস প্রস্তুতি)",
+  "author": "অমৃত",
+  "book_chapter": "সমার্থক শব্দ",
+  "book_page": 842,
+  "source_file_id": "",
+  "source_locator": "বই পৃ. 842 · প্রশ্ন 26",
+  "source_url": "",
+  "exam_name": "",
+  "exam_year": "",
+  "subject_bn": "বাংলা ভাষা ও সাহিত্য",
+  "topic_bn": "বাংলা ভাষা ও ব্যাকরণ",
+  "subtopic_bn": "সমার্থক শব্দ",
+  "official_paper_crosschecked": "false",
+  "provenance_note": "অমৃত বাংলা বইয়ের সমার্থক শব্দ অনুশীলনী, পৃ. 842, প্রশ্ন 26 থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. খ",
+  "book_options": false
  }
 ]

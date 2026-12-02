@@ -5,16 +5,9 @@ Batch 03 — অমৃত বাংলা: "বাংলা ভাষা ও ব
 উৎস: ব্যবহারকারীর আপলোড করা ১৯টি স্ক্যান (image-23 … image-41) — অমৃত বাংলা
 বইয়ের "বাংলা ভাষা ও ব্যাকরণ" অধ্যায়ের অনুশীলনী।
 
-স্ক্যানের গঠন (যাচাই করা): প্রতিটি ছবি = বইয়ের এক পৃষ্ঠা, দুই কলামে ~২৪টি
-প্রশ্ন। পৃষ্ঠা নম্বর = ৮২৮ + (ছবি নম্বর − ২৩); ছাপা ফোলিও দিয়ে যাচাই:
-image-23→৮২৮, image-24→৮২৯, image-25→৮৩০, image-26→৮৩১, image-27→৮৩২,
-image-28→৮৩৩, image-29→৮৩৪।
-
-Source-Verified নিয়ম (README + ব্যাচ ০২): বইয়ের নিজের চার অপশন ও ছাপা
-পৃষ্ঠা থাকলে সারি `approved` + `is_verified = true`। এখানে সব সারির অপশন ও
-উত্তরই বইয়ে ছাপা, তাই সবগুলো verified-eligible (`book_options = true`)।
-তবু এগুলো বিসিএস বিগত বছরের প্রশ্ন নয় — `exam_name`/`year` খালি, যাতে
-past-paper frequency-তে কখনো না ঢোকে।
+এই ব্যাচ অসম্পূর্ণ খসড়া। স্ক্যান থেকে পড়ার ভুল পাওয়া গেছে; প্রতিটি সারি
+পুনঃযাচাই না হওয়া পর্যন্ত SQL ইমপোর্টে pending_review / is_verified=false।
+উৎসের ফোলিও image-37→৮৪২, image-38→৮৪৪: পৃষ্ঠা ৮৪৩ আপলোডে নেই।
 
 একাধিক উত্তর ছাপা থাকলে (`উ. ক, খ`) বা অপশন কাটা পড়লে সারি বাদ — `SKIPPED`-এ
 কারণসহ, কারণ একটিমাত্র `correct_option`-এ দুই উত্তর ফেলা যায় না।
@@ -67,7 +60,7 @@ def build():
             "option_a": opts[0], "option_b": opts[1],
             "option_c": opts[2], "option_d": opts[3],
             "correct": ans,
-            "explanation": expl.strip(),
+            "explanation": "",  # Draft explanations have not been source-checked.
             "difficulty": "medium",
             "source_type": "manual",
             "source_title": BOOK,
@@ -84,10 +77,10 @@ def build():
             "official_paper_crosschecked": "false",
             "provenance_note": (
                 f"অমৃত বাংলা বইয়ের {section} অনুশীলনী, পৃ. {page}, প্রশ্ন {qno} "
-                f"থেকে হুবহু ট্রান্সক্রাইব; বইয়ে ছাপা উত্তর: উ. {BN_LETTER[ans]}"
+                f"থেকে ট্রান্সক্রিপশনের খসড়া; পুনঃযাচাই প্রয়োজন; সম্ভাব্য ছাপা উত্তর: উ. {BN_LETTER[ans]}"
             ),
-            # বইয়ের নিজের চার অপশন + ছাপা উত্তর + ছাপা পৃষ্ঠা ⇒ Source Verified
-            "book_options": True,
+            # মানব-যাচাই শেষ না হওয়া পর্যন্ত কোনো সারি verified নয়।
+            "book_options": False,
         })
 
     seen, unique = set(), []
@@ -107,9 +100,8 @@ def render_sql(rows):
 -- অমৃত বাংলা: "বাংলা ভাষা ও ব্যাকরণ" অনুশীলনী (বই পৃ. ৮২৮–৮৩৪ …)
 --
 -- Source: the user's photographed pages (image-23 … image-41), transcribed at 4x.
--- Rule (user's decision): book options + printed page ⇒ Source Verified, so
--- these land approved + is_verified = true. They are book exercises, NOT BCS
--- past papers — exam_name/year stay NULL so they never feed past-paper frequency.
+-- Draft only: transcription errors have been found. Rows require review and
+-- must never be auto-approved. Exam name/year stay NULL.
 --
 -- Idempotent: duplicates skipped on the statement fingerprint; subject, topic and
 -- subtopic resolved by NAME inside the course (no hard-coded uuids).
@@ -171,7 +163,7 @@ begin
       case when r->>'difficulty' in ('easy','medium','hard') then r->>'difficulty' else 'medium' end,
       (r->>'source_title') || ' — ' || (r->>'source_locator'),
       'manual', null,
-      case when v_verified then 'approved' else 'draft' end,
+      'pending_review',
       v_verified,
       encode(digest(btrim(r->>'statement'),'sha256'),'hex'),
       '{BATCH}-' || lpad((v_created + v_skipped + 1)::text, 3, '0'),
@@ -209,7 +201,7 @@ def main():
     for target in (HERE, ROOT / "data/bcs-book-bank"):
         (target / "bcs-book-bank-questions-03.csv").write_text("", encoding="utf-8")
         with (target / "bcs-book-bank-questions-03.csv").open("w", encoding="utf-8-sig", newline="") as fh:
-            w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore")
+            w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore", lineterminator="\n")
             w.writeheader()
             w.writerows(rows)
 
