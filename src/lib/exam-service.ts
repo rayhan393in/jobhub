@@ -88,7 +88,12 @@ export async function startStructuredAttempt(input: {
 export async function getAttemptPaper(attemptId: string): Promise<AttemptPaper> {
   const supabase = await client();
   const { data, error } = await supabase.rpc("jh_get_attempt_paper", { p_attempt_id: attemptId });
-  if (error) throw new Error(error.message);
+  if (error) {
+    // Keep the PostgreSQL code so the page can distinguish an unavailable
+    // attempt from a real database/runtime failure instead of turning both
+    // into a misleading 404.
+    throw Object.assign(new Error(error.message), { code: error.code });
+  }
   const payload = data as AttemptPaper & { questions: ExamQuestion[] };
   if (Array.isArray(payload.saved_answers) && payload.saved_answers.length > 0) {
     return payload as AttemptPaper & { saved_answers: SavedAnswer[] };
