@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import type { AttemptPaper, SavedAnswer } from "@/lib/types";
+import type { AttemptPaper, SavedAnswer, SelfMark, SelfMarks } from "@/lib/types";
 
 export type SaveState = "idle" | "saving" | "saved" | "error";
 
@@ -25,6 +25,9 @@ export type ExamSession = {
   unansweredCount: number;
   markedCount: number;
   progress: number;
+  /** The student's own right/wrong/not-answered ticks (never scored). */
+  selfMarks: SelfMarks;
+  setSelfMark: (questionId: string, mark: SelfMark | null) => void;
   select: (questionId: string, option: number) => void;
   clear: (questionId: string) => void;
   toggleMark: (questionId: string) => void;
@@ -35,13 +38,17 @@ export type ExamSession = {
 function applySaved(saved: SavedAnswer[] | undefined) {
   const answers: AnswerMap = {};
   const marks: MarkMap = {};
+  const selfMarks: SelfMarks = {};
   for (const row of saved ?? []) {
     if (row.selected_option !== null && row.selected_option !== undefined) {
       answers[row.question_id] = row.selected_option;
     }
     if (row.marked_for_review) marks[row.question_id] = true;
+    const own = row.student_marks ?? {};
+    const key = (["correct", "wrong", "not_answered"] as const).find((mark) => own[mark]);
+    if (key) selfMarks[row.question_id] = key;
   }
-  return { answers, marks };
+  return { answers, marks, selfMarks };
 }
 
 /**
@@ -62,6 +69,7 @@ export function useExamSession(attemptId: string | null): ExamSession {
   const [loadError, setLoadError] = React.useState<string | null>(null);
   const [answers, setAnswers] = React.useState<AnswerMap>({});
   const [marks, setMarks] = React.useState<MarkMap>({});
+  const [selfMarks, setSelfMarks] = React.useState<SelfMarks>({});
   const [saveState, setSaveState] = React.useState<SaveState>("idle");
   const [saveError, setSaveError] = React.useState<string | null>(null);
   const [remainingSeconds, setRemainingSeconds] = React.useState(0);
@@ -106,6 +114,7 @@ export function useExamSession(attemptId: string | null): ExamSession {
       const restored = applySaved(nextPaper.saved_answers);
       setAnswers(restored.answers);
       setMarks(restored.marks);
+      setSelfMarks(restored.selfMarks);
       setSubmitted(nextPaper.attempt.status !== "in_progress");
       setSave("idle");
       setSaveError(null);
@@ -218,6 +227,42 @@ export function useExamSession(attemptId: string | null): ExamSession {
     [enqueue, marks, submitted, expired],
   );
 
+  /**
+   * Self-check tick. Optimistic on screen, saved through its own endpoint —
+   * a failure reverts the tick instead of pretending it saved.
+   */
+  const setSelfMark = React.useCallback(
+    (questionId: string, mark: SelfMark | null) => {
+      if (submitted || expired || !attemptId) return;
+      const previous = selfMarks[questionId];
+      const next = previous === mark ? null : mark;
+      setSelfMarks((current) => {
+        const copy = { ...current };
+        if (next) copy[questionId] = next;
+        else delete copy[questionId];
+        return copy;
+      });
+      void (async () => {
+        try {
+          const response = await fetch("/api/exams/mark", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ attemptId, questionId, mark: next }),
+          });
+          if (!response.ok) throw new Error("mark not saved");
+        } catch {
+          setSelfMarks((current) => {
+            const copy = { ...current };
+            if (previous) copy[questionId] = previous;
+            else delete copy[questionId];
+            return copy;
+          });
+        }
+      })();
+    },
+    [attemptId, selfMarks, submitted, expired],
+  );
+
   const toggleMark = React.useCallback(
     (questionId: string) => {
       if (submitted) return;
@@ -230,6 +275,21 @@ export function useExamSession(attemptId: string | null): ExamSession {
     [answers, enqueue, submitted],
   );
 
+  /**
+   * Wait for the write queue to empty (bounded). Returns false when answers are
+   * still unsaved — the caller then keeps the paper open instead of losing them.
+   */
+  const flushPending = React.useCallback(async (timeoutMs: number) => {
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() < deadline) {
+      if (queueRef.current.size === 0 && inFlightRef.current === 0) {
+        return failedRef.current === 0;
+      }
+      await new Promise((resolve) => window.setTimeout(resolve, 120));
+    }
+    return queueRef.current.size === 0 && inFlightRef.current === 0 && failedRef.current === 0;
+  }, []);
+
   const submit = React.useCallback(
     async (reason: "manual" | "timeout" = "manual") => {
       if (!attemptId || submitGuard.current) return false;
@@ -237,8 +297,16 @@ export function useExamSession(attemptId: string | null): ExamSession {
       setSubmitting(true);
       setSubmitError(null);
 
-      if (queueRef.current.size === 0 && inFlightRef.current === 0) {
-        // nothing pending
+      // Never submit on top of unsaved answers: flush the queue first and abort
+      // if a write still fails, so the student can retry instead of silently
+      // losing the answers they can see on screen (this really happened).
+      if (queueRef.current.size > 0 || inFlightRef.current > 0) {
+        setSave("saving");
+        const flushed = await flushPending(3000);
+        if (!flushed) {
+          setSubmitError("কিছু উত্তর এখনো সংরক্ষিত হয়নি — সংযোগ ঠিক করে আবার চেষ্টা করুন।");
+          return false;
+        }
       }
 
       try {
@@ -262,7 +330,7 @@ export function useExamSession(attemptId: string | null): ExamSession {
         submitGuard.current = false;
       }
     },
-    [attemptId],
+    [attemptId, flushPending, setSave],
   );
 
   /** Auto-submit once when the clock reaches zero. */
@@ -302,6 +370,8 @@ export function useExamSession(attemptId: string | null): ExamSession {
     answeredCount,
     unansweredCount: questionIds.length - answeredCount,
     markedCount,
+    selfMarks,
+    setSelfMark,
     progress: questionIds.length > 0 ? (answeredCount / questionIds.length) * 100 : 0,
     select,
     clear,

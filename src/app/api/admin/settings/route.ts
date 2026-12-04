@@ -7,7 +7,7 @@ import { writeAudit } from "@/lib/audit";
 export const dynamic = "force-dynamic";
 
 const schema = z.object({
-  key: z.enum(["platform", "exam_limits", "marking", "pdf_downloads"]),
+  key: z.enum(["platform", "exam_limits", "marking", "pdf_downloads", "result_policy"]),
   value: z.record(z.string(), z.unknown()),
 });
 
@@ -57,6 +57,13 @@ export async function PATCH(request: Request) {
     value.positive_marks = positive;
     value.negative_marks = negative;
     value.unanswered_marks = Number(value.unanswered_marks ?? 0) || 0;
+  }
+
+  // The answer sheet is a product decision, not a hard-coded rule: the admin
+  // decides whether a submitted paper immediately reveals the key once the
+  // whole class has finished (see jh_get_attempt_review).
+  if (parsed.data.key === "result_policy") {
+    value.answer_sheet_on_submit = value.answer_sheet_on_submit !== false;
   }
 
   // Requirement 7: the admin decides which PDF downloads students may take.

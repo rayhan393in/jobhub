@@ -747,7 +747,7 @@ function ScopeTree({
                               ) : null}
                             </div>
 
-                            {topicOpen ? (
+                            {topicOpen && topic.subtopics.length > 0 ? (
                               <ul className="ml-5 space-y-0.5 border-l border-[var(--border)] pb-1 pl-2">
                                 {topic.subtopics.map((sub) => {
                                   const subKey = scopeKey("subtopic", sub.id);

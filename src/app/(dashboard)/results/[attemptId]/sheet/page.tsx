@@ -188,6 +188,7 @@ export default async function ResultSheetPage({ params }: { params: Promise<{ at
         year: item.year,
         difficulty: item.difficulty,
         examName: item.exam_name ?? "",
+        sourceTitle: item.source_title ?? "",
         bookChapter: item.book_chapter ?? "",
         bookPage: item.book_page ?? null,
       }))}

@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { formatDate, formatDateTime, formatNumber } from "@/lib/format";
+import { LIVE_EXAM_OPENS_AT } from "@/lib/exams/window";
 import { Dialog, Kpi, Notice, StatusPill, SyncPill } from "@/components/admin/exam-ui";
 import { CourseSelector, useCoursePlan, type CourseOption } from "@/components/admin/course-context";
 import {
@@ -1109,7 +1110,7 @@ function TemplatesTab({
 }) {
   const empty = {
     id: "", name_bn: "", question_count: 100, pyq_count: 60, practice_count: 40,
-    duration_minutes: 60, total_marks: 100, negative_marks: 0.25, default_start_time: "21:00",
+    duration_minutes: 60, total_marks: 100, negative_marks: 0.25, default_start_time: LIVE_EXAM_OPENS_AT,
     exam_kind: "daily", course_id: courseId as string | null, is_active: true,
   };
   const [form, setForm] = React.useState<typeof empty | null>(null);
@@ -1352,7 +1353,7 @@ function CreateTab({
     routineDay: "",
     templateId: "",
     date: todayDhaka(),
-    time: "21:00",
+    time: LIVE_EXAM_OPENS_AT,
     duration: 60,
     questions: 100,
     totalMarks: 100,

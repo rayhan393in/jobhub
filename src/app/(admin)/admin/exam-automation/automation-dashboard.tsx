@@ -6,6 +6,7 @@ import {
   ListChecks, PauseCircle, Play, RefreshCcw, ShieldCheck, Snowflake, Sparkles, Wand2,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { AdvancedBuilder } from "./advanced-builder";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { formatDateTime, formatNumber, formatPercent } from "@/lib/format";
@@ -320,6 +321,12 @@ export function AutomationDashboard({
           </label>
         </div>
       </div>
+
+      <AdvancedBuilder
+        key={`${course.courseId}:${course.planId ?? payload.plans.find((p) => p.status === "published")?.id ?? payload.plans[0]?.id ?? ""}`}
+        courseId={course.courseId}
+        planId={course.planId ?? payload.plans.find((p) => p.status === "published")?.id ?? payload.plans[0]?.id ?? null}
+      />
 
       {error ? <Notice tone="error">{error}</Notice> : null}
       {notice ? <Notice tone="success">{notice}</Notice> : null}

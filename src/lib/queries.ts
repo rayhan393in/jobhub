@@ -116,6 +116,7 @@ export type ScheduleWithCourse = ExamSchedule & {
   course?: { slug: string; title_bn: string; title_en: string };
   my_attempt_id?: string | null;
   my_status?: string | null;
+  my_deadline_at?: string | null;
 };
 
 /** Published exams with the visitor's own attempt state joined in. */
@@ -145,20 +146,22 @@ export async function listPublishedSchedules(options?: {
   const rows = (data ?? []) as unknown as ScheduleWithCourse[];
   if (!options?.userId || rows.length === 0) return rows;
 
-  const { data: attempts, error: attemptsError } = await supabase
-    .from("exam_attempts")
-    .select("id, schedule_id, status")
-    .eq("user_id", options.userId)
-    .in(
-      "schedule_id",
-      rows.map((r) => r.id),
-    );
-  logDbError("schedule-attempts", attemptsError);
-
-  const map = new Map((attempts ?? []).map((a) => [a.schedule_id as string, a]));
+  const scheduleIds = rows.map((r) => r.id);
+  // This RPC exposes only the caller's safe attempt state even during an
+  // embargo. Fall back to legacy RLS when the additive migration is absent.
+  const lookup = await supabase.rpc("jh_own_schedule_attempts", { p_schedule_ids: scheduleIds });
+  const fallback = lookup.error
+    ? await supabase.from("exam_attempts").select("id, schedule_id, status, deadline_at")
+        .eq("user_id", options.userId).in("schedule_id", scheduleIds)
+    : null;
+  if (fallback?.error) logDbError("schedule-attempts", fallback.error);
+  type AttemptState = { schedule_id: string; id: string; status: string; deadline_at: string };
+  const attempts = (lookup.error ? fallback?.data : lookup.data) as AttemptState[] | null;
+  const map = new Map<string, AttemptState>((attempts ?? []).map((a) => [a.schedule_id, a]));
   return rows.map((row) => {
     const attempt = map.get(row.id);
-    return { ...row, my_attempt_id: attempt?.id ?? null, my_status: attempt?.status ?? null };
+    return { ...row, my_attempt_id: attempt?.id ?? null, my_status: attempt?.status ?? null,
+      my_deadline_at: attempt?.deadline_at ?? null };
   });
 }
 
@@ -403,6 +406,14 @@ export async function releaseDueResults(): Promise<void> {
   if (!supabase) return;
   const { error } = await supabase.rpc("jh_release_due_results");
   if (error) console.error("[release-sweep]", error.message);
+  try {
+    const admin = getAdminClient();
+    if (admin) {
+      await admin.rpc("jh_run_live_exam_worker", { p_limit: 50 });
+    }
+  } catch {
+    // Best-effort V2 lifecycle sweep alongside V1 release sweep
+  }
 }
 
 export async function getLeaderboard(params: {
