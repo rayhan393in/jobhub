@@ -158,12 +158,12 @@ export async function submitAttempt(attemptId: string, reason: "manual" | "timeo
   return data as {
     already_submitted: boolean;
     result_id: string;
-    score: number;
+    score: number | null;
     total_marks?: number;
-    correct?: number;
-    wrong?: number;
-    unanswered?: number;
-    accuracy?: number;
+    correct?: number | null;
+    wrong?: number | null;
+    unanswered?: number | null;
+    accuracy?: number | null;
     is_released: boolean;
     result_release_at?: string;
     submitted_at?: string;

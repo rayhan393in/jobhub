@@ -220,6 +220,8 @@ export type ExamQuestion = {
   topic_id: string | null;
   subtopic_id: string | null;
   source: string;
+  exam_name?: string | null;
+  source_title?: string | null;
   year: number | null;
   subject_title_bn?: string | null;
   topic_title_bn?: string | null;

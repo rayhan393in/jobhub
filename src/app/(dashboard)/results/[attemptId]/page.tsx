@@ -176,7 +176,7 @@ export default async function ResultPage({ params }: { params: Promise<{ attempt
             <div>
               <Badge tone="brand">{MODE_LABELS[mode]?.bn ?? "পরীক্ষা"}</Badge>
               <h1 className="mt-2.5 text-[1.375rem] font-bold tracking-[-0.03em] text-[var(--text)]">
-                {showKey ? "ফলাফল ও উত্তরপত্র" : "আপনার ব্যক্তিগত ফলাফল"}
+                {showKey ? "ফলাফল ও উত্তরপত্র" : hasSummary ? "আপনার ব্যক্তিগত ফলাফল" : "ফলাফল প্রকাশের অপেক্ষায়"}
               </h1>
               <p className="mt-1 text-[0.75rem] text-[var(--text-muted)]">
                 {paper.attempt.submitted_at
@@ -275,7 +275,7 @@ export default async function ResultPage({ params }: { params: Promise<{ attempt
               {review.answer_sheet_instant === false
                 ? `আপনার ক্লাসের ${formatNumber(review.answer_sheet_pending_attempts ?? 0)} জন এখনো পরীক্ষা দিচ্ছেন — তাঁরা শেষ হলেই সঠিক উত্তর ও ব্যাখ্যা খুলে যাবে।`
                 : review.result_release_at
-                  ? `${formatDateTime(review.result_release_at)}-এ সঠিক উত্তর, ব্যাখ্যা ও লিডারবোর্ড (র‍্যাঙ্কসহ) প্রকাশিত হবে।`
+                  ? `${formatDateTime(review.result_release_at)}-এর পর সঠিক উত্তর, ব্যাখ্যা ও লিডারবোর্ড (র‍্যাঙ্কসহ) প্রকাশিত হবে।`
                   : "নির্ধারিত সময়ে সঠিক উত্তর, ব্যাখ্যা ও লিডারবোর্ড প্রকাশিত হবে।"}
             </li>
             <li>লাইভ পরীক্ষার সময় অন্য কারও ফলাফল দেখা যায় না — সবাই একই নিয়মে ফল পায়।</li>

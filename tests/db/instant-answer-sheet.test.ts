@@ -74,6 +74,9 @@ beforeAll(async () => {
            ('${Q[2]}', '${COURSE}', '${SUBJECT}', 'প্রশ্ন তিন নম্বর', 'ক3', 'খ3', 'গ3', 'ঘ3', 2,
             'approved', true, 'sheet-q3');
 
+    update public.questions set exam_name = 'পরীক্ষার নাম', source_title = 'বইয়ের নাম',
+      source = 'মূল সম্পাদকীয় তথ্য', explanation = 'মূল ব্যাখ্যা' where id = '${Q[0]}';
+
     insert into public.exam_questions (paper_id, question_id, position)
     values ('${PAPER}', '${Q[0]}', 1), ('${PAPER}', '${Q[1]}', 2), ('${PAPER}', '${Q[2]}', 3);
 
@@ -124,6 +127,10 @@ describe("instant answer sheet", () => {
     expect(items.map((i) => i.position)).toEqual([1, 2, 3]);
     expect(items[0].selected_option).toBe(0);
     expect(items[0].correct_option).toBe(0);
+    expect(items[0]).toMatchObject({
+      exam_name: "পরীক্ষার নাম", source_title: "বইয়ের নাম",
+      source: "মূল সম্পাদকীয় তথ্য", explanation: "মূল ব্যাখ্যা",
+    });
     expect(items[1].selected_option).toBe(2);
     expect(items[1].correct_option).toBe(1);
     expect(items[2].selected_option).toBeNull();

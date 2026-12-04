@@ -6,6 +6,7 @@ import { requirePermission } from "@/lib/permissions";
 import { formatNumber, relativeFromNow } from "@/lib/format";
 import { AdminPageHeader } from "@/components/admin/admin-ui";
 import { QuestionEditor } from "./question-editor";
+import { BuilderReview } from "./builder-review";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "প্রশ্ন সম্পাদনা" };
@@ -73,6 +74,8 @@ export default async function QuestionDetailPage({ params }: { params: Promise<{
           createdAt: question.created_at as string,
         }}
       />
+
+      <BuilderReview questionId={String(question.id)} examName={(question.exam_name as string | null) ?? null} sourceType={String(question.source_type)} />
 
       <section className="jh-card mt-4 p-5" aria-labelledby="history">
         <h2 id="history" className="text-[0.875rem] font-semibold text-[var(--text)]">রিভিউ ইতিহাস</h2>

@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { formatClock, formatNumber, toBengaliDigits } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { formatQuestionSource } from "@/lib/question-source";
 import { useExamSession, type SaveState } from "./use-exam-session";
 import { AnswerSheet } from "./answer-sheet";
 import type { ExamQuestion, ReviewItem } from "@/lib/types";
@@ -623,6 +624,10 @@ const QuestionCard = React.forwardRef<
       <p className="mt-3 max-w-[68ch] font-bangla text-[1rem] font-medium leading-[1.9] text-[var(--text)] sm:text-[1.0625rem]">
         {question.statement}
       </p>
+
+      {formatQuestionSource(question) ? (
+        <p className="mt-1 text-[0.6875rem] text-[var(--text-subtle)]">{formatQuestionSource(question)}</p>
+      ) : null}
 
       <div className="mt-3.5 grid gap-2 sm:grid-cols-2">
         {question.options.map((option, optionIndex) => {

@@ -5,6 +5,7 @@ import { Check, ChevronDown, CircleX, ListFilter } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { formatNumber, toBengaliDigits } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { formatQuestionSource } from "@/lib/question-source";
 import type { ReviewItem } from "@/lib/types";
 
 const OPTION_KEYS = ["ক", "খ", "গ", "ঘ"];
@@ -92,6 +93,7 @@ export function AnswerReview({ items, flaggedIds }: { items: ReviewItem[]; flagg
         <ol className="space-y-3">
           {visible.map((item) => {
             const selected = item.selected_option;
+            const source = formatQuestionSource(item);
             return (
               <li key={item.question_id} className="jh-card p-4 sm:p-5">
                 <div className="flex items-start justify-between gap-2">
@@ -152,13 +154,8 @@ export function AnswerReview({ items, flaggedIds }: { items: ReviewItem[]; flagg
                   </div>
                 ) : null}
 
-                {item.exam_name || item.source || item.year || item.book_chapter ? (
-                  <p className="mt-2 text-[0.625rem] text-[var(--text-subtle)]">
-                    উৎস: {item.exam_name || item.source}
-                    {item.year ? ` · ${formatNumber(item.year)}` : ""}
-                    {item.book_chapter ? ` · ${item.book_chapter}` : ""}
-                    {item.book_page ? ` · পৃষ্ঠা ${formatNumber(item.book_page)}` : ""}
-                  </p>
+                {source ? (
+                  <p className="mt-2 text-[0.625rem] text-[var(--text-subtle)]">{source}</p>
                 ) : null}
               </li>
             );
