@@ -172,10 +172,16 @@ export async function GET(request: Request) {
 
   const exams = rows.map((row) => {
     const attempts = attemptsBySchedule.get(row.id);
-    const display = displayStatus(
-      { status: row.status, starts_at: row.starts_at, ends_at: row.ends_at, result_release_at: row.result_release_at },
-      { released: row.status === "completed" },
-    );
+    // `released` is derived inside displayStatus from result_release_at, which
+    // mirrors the student-facing RPCs. Passing status === "completed" as
+    // `released` used to mark every finished exam as published immediately,
+    // before its release time.
+    const display = displayStatus({
+      status: row.status,
+      starts_at: row.starts_at,
+      ends_at: row.ends_at,
+      result_release_at: row.result_release_at,
+    });
     return {
       id: row.id,
       course_id: row.course_id,

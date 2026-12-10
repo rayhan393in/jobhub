@@ -202,8 +202,8 @@ export function RecentResultsCard({
           <EmptyState
             compact
             icon={<Trophy className="size-4" />}
-            title="এখনো কোনো প্রকাশিত ফলাফল নেই"
-            description="পরীক্ষা দিয়ে জমা দিলে ফলাফল প্রকাশের পর এখানে দেখা যাবে।"
+            title="এখনো কোনো ফলাফল নেই"
+            description="পরীক্ষা জমা দিলেই স্কোর এখানে দেখা যাবে; উত্তরপত্র প্রকাশের সময় খুলবে।"
           />
         </div>
       ) : (
@@ -218,7 +218,9 @@ export function RecentResultsCard({
                   </p>
                   <p className="text-[0.6875rem] text-[var(--text-subtle)]">
                     {result.submitted_at ? relativeFromNow(result.submitted_at) : "—"} ·{" "}
-                    {formatNumber(result.correct)} সঠিক · {formatNumber(result.wrong)} ভুল
+                    {result.is_released
+                      ? `${formatNumber(result.correct)} সঠিক · ${formatNumber(result.wrong)} ভুল`
+                      : "উত্তরপত্র প্রকাশের অপেক্ষায়"}
                   </p>
                 </div>
                 <div className="shrink-0 text-right">
@@ -229,7 +231,7 @@ export function RecentResultsCard({
                     </span>
                   </p>
                   <p className="text-[0.625rem] text-mint-600 dark:text-mint-500">
-                    {formatPercent(result.accuracy)} নির্ভুলতা
+                    {result.is_released ? `${formatPercent(result.accuracy)} নির্ভুলতা` : "স্কোর প্রস্তুত"}
                   </p>
                 </div>
                 <Link

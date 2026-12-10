@@ -66,19 +66,29 @@ export type ExamTiming = {
  * conservative answer (it never claims results exist when they might not).
  */
 export function displayStatus(exam: ExamTiming, options: { released?: boolean; now?: Date } = {}): DisplayExamStatus {
-  const now = (options.now ?? new Date()).getTime();
+  const nowDate = options.now ?? new Date();
+  const now = nowDate.getTime();
   const starts = new Date(exam.starts_at).getTime();
   const ends = new Date(exam.ends_at).getTime();
+  const release = new Date(exam.result_release_at).getTime();
+  // Mirrors `jh_get_attempt_review` and `jh_leaderboard`: a publication time
+  // that has passed means the result is out, whether or not the persisted
+  // `is_released` flag has been swept yet. Without this the admin table read
+  // every finished exam as "result pending" forever.
+  const released = Boolean(options.released) || (Number.isFinite(release) && now >= release);
 
   if (exam.status === "archived") return "archived";
   if (exam.status === "cancelled") return "cancelled";
   if (exam.status === "draft") return "draft";
-  if (exam.status === "completed") return options.released ? "result_published" : "result_pending";
+  // `completed` means the exam is over, whatever the window says — the only
+  // question left is whether its results are out.
+  if (exam.status === "completed") return released ? "result_published" : "result_pending";
 
-  // published
+  // published — the window wins first. Only a finished exam can have a
+  // released result, so `released` must not short-circuit a running one.
   if (now < starts) return "scheduled";
   if (now <= ends) return "live";
-  return options.released ? "result_published" : "result_pending";
+  return released ? "result_published" : "result_pending";
 }
 
 /**

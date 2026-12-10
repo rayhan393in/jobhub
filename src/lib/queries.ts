@@ -596,7 +596,6 @@ export async function listMyResults(userId: string, limit = 10): Promise<ResultH
       "id, attempt_id, score, total_marks, accuracy, correct_count, wrong_count, unanswered_count, is_released, course_id, schedule_id, created_at",
     )
     .eq("user_id", userId)
-    .eq("is_released", true)
     .order("created_at", { ascending: false })
     .limit(limit);
   logDbError("my-results", error);
@@ -610,7 +609,7 @@ export async function listMyResults(userId: string, limit = 10): Promise<ResultH
     wrong: r.wrong_count as number,
     unanswered: r.unanswered_count as number,
     mode: "scheduled" as const,
-    is_released: true,
+    is_released: Boolean(r.is_released),
     submitted_at: r.created_at as string,
     title_bn: null,
     title_en: null,

@@ -22,11 +22,16 @@ describe("display status is derived, never stored", () => {
     expect(displayStatus({ ...exam(), starts_at: "2026-11-27T21:00:00+06:00" }, { now: NOW })).toBe("scheduled");
     expect(displayStatus(exam(), { now: NOW })).toBe("scheduled");
     expect(displayStatus(exam(), { now: new Date("2026-11-27T21:30:00+06:00") })).toBe("live");
-    expect(displayStatus(exam(), { now: new Date("2026-11-27T23:00:00+06:00") })).toBe("result_pending");
-    expect(
-      displayStatus(exam(), { now: new Date("2026-11-27T23:00:00+06:00"), released: true }),
-    ).toBe("result_published");
+    // 22:30 release → 23:00 is past publication, so the key is out even though
+    // no sweep has written `is_released` yet (matches jh_get_attempt_review).
+    expect(displayStatus(exam(), { now: new Date("2026-11-27T23:00:00+06:00") })).toBe("result_published");
+    // Between the end (22:00) and the release (22:30) it is still pending.
+    expect(displayStatus(exam(), { now: new Date("2026-11-27T22:15:00+06:00") })).toBe("result_pending");
+    // A completed exam is over whatever the window says; only release decides.
     expect(displayStatus({ ...exam(), status: "completed" }, { now: NOW })).toBe("result_pending");
+    expect(
+      displayStatus({ ...exam(), status: "completed" }, { now: new Date("2026-11-27T23:00:00+06:00") }),
+    ).toBe("result_published");
     expect(displayStatus({ ...exam(), status: "cancelled" }, { now: NOW })).toBe("cancelled");
     expect(displayStatus({ ...exam(), status: "archived" }, { now: NOW })).toBe("archived");
   });
