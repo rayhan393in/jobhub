@@ -3,12 +3,13 @@
 import * as React from "react";
 import Link from "next/link";
 import {
-  AlertTriangle, ArrowRight, BadgeCheck, Cog, History, Layers, PauseCircle, RefreshCcw,
+  AlertTriangle, ArrowRight, BadgeCheck, Cog, HeartPulse, History, Layers, PauseCircle, RefreshCcw,
   ShieldCheck, Snowflake, Sparkles, Wand2,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
+import { RoutineHealth } from "./routine-health";
 import { formatDateTime, formatNumber, formatPercent } from "@/lib/format";
 import { Dialog, Kpi, Notice } from "@/components/admin/exam-ui";
 import { CourseSelector, useCoursePlan, type CourseOption } from "@/components/admin/course-context";
@@ -145,7 +146,7 @@ const HISTORY_TONE: Record<string, "success" | "warning" | "danger" | "neutral" 
   cancelled: "neutral",
 };
 
-type Tab = "rules" | "history";
+type Tab = "health" | "rules" | "history";
 
 const emptyRule = (planId: string | null): Rule => ({
   id: "",
@@ -178,7 +179,7 @@ export function AutomationDashboard({
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [notice, setNotice] = React.useState<string | null>(null);
-  const [tab, setTab] = React.useState<Tab>("rules");
+  const [tab, setTab] = React.useState<Tab>("health");
   const [editing, setEditing] = React.useState<Rule | null>(null);
 
   const load = React.useCallback(async (courseId: string) => {
@@ -343,6 +344,7 @@ export function AutomationDashboard({
           {/* tabs */}
           <div className="flex gap-1 overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1">
             {([
+              ["health", "রুটিন অবস্থা", HeartPulse],
               ["rules", `জেনারেশন নিয়ম (${payload.rules.length})`, Cog],
               ["history", "সিঙ্ক ইতিহাস", History],
             ] as const).map(([key, label, Icon]) => (
@@ -361,6 +363,8 @@ export function AutomationDashboard({
               </button>
             ))}
           </div>
+
+          {tab === "health" ? <RoutineHealth courseId={course.courseId} /> : null}
 
           {tab === "rules" ? (
             <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
