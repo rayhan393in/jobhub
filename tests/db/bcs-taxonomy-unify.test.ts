@@ -68,7 +68,8 @@ describe("20261219000000 — BCS taxonomy unify", () => {
 
   it("keeps every active subtopic the syllabus migration created", async () => {
     // 504 minus the one duplicate নদ-নদী row the unify step collapses, plus the
-    // two subtopics it adds (বাংলা: পদ, প্রয়োগ ও অপ্রয়োগ).
+    // two subtopics it adds (বাংলা: পদ, প্রয়োগ ও অপ্রয়োগ), plus the 26 rows
+    // 20270112000000 lands from the printed syllabus book.
     const subs = await scalar<number>(
       db,
       `select count(*) from public.subtopics st
@@ -77,7 +78,7 @@ describe("20261219000000 — BCS taxonomy unify", () => {
         where s.course_id = $1 and s.is_active and t.is_active and st.is_active`,
       [courseId],
     );
-    expect(Number(subs)).toBe(505);
+    expect(Number(subs)).toBe(531);
   });
 
   it("deletes the retired placeholder branch", async () => {

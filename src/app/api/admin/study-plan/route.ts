@@ -73,22 +73,24 @@ export async function GET(request: Request) {
   );
 
   // The master prompt's publish checklist — every number from live data.
-  // The BCS syllabus is pinned to its exact approved shape (10/137/366);
-  // every other course validates against its own registered syllabus, so the
-  // gate works per-course instead of assuming one program.
+  // The BCS syllabus is pinned to its approved shape. Keep this in step with
+  // 20261214000000_bcs_preliminary_taxonomy.sql (10 subjects / 55 topics) and
+  // 20270112000000_bcs_syllabus_book_alignment.sql (531 active subtopics):
+  // the old 10/137/366 values described the retired placeholder tree, so
+  // non-BCS courses were the only ones that could ever pass.
   const { data: courseRow } = await supabase
     .from("courses")
     .select("slug")
     .eq("id", courseId)
     .maybeSingle();
   const pinned =
-    courseRow?.slug === "bcs" ? { subjects: 10, topics: 137, subtopics: 366 } : null;
+    courseRow?.slug === "bcs" ? { subjects: 10, topics: 55, subtopics: 531 } : null;
 
   const structureChecks = pinned
     ? [
-        { rule: "১০টি বিষয় অন্তর্ভুক্ত", ok: rows.length === pinned.subjects, detail: `${rows.length}/১০` },
-        { rule: "১৩৭টি টপিক অন্তর্ভুক্ত", ok: totals.topics === pinned.topics, detail: `${totals.topics}/১৩৭` },
-        { rule: "৩৬৬টি সাবটপিক অন্তর্ভুক্ত", ok: totals.subtopics === pinned.subtopics, detail: `${totals.subtopics}/৩৬৬` },
+        { rule: "১০টি বিষয় অন্তর্ভুক্ত", ok: rows.length === pinned.subjects, detail: `${rows.length}/${pinned.subjects}` },
+        { rule: "৫৫টি টপিক অন্তর্ভুক্ত", ok: totals.topics === pinned.topics, detail: `${totals.topics}/${pinned.topics}` },
+        { rule: "৫৩১টি সাবটপিক অন্তর্ভুক্ত", ok: totals.subtopics === pinned.subtopics, detail: `${totals.subtopics}/${pinned.subtopics}` },
       ]
     : [
         { rule: "সিলেবাসে বিষয় নিবন্ধিত", ok: rows.length > 0, detail: `${rows.length}টি বিষয়` },

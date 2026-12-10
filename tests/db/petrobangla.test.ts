@@ -215,9 +215,11 @@ describe("coverage engine reuse (course-generic)", () => {
     // 503 rows from 20261214000000 is the real baseline: its unit list is built
     // from the subtopics its own claim step kept, not from all 504, so one
     // retired-shape unit never gets a row. 20261219000000 adds the 2 subtopics
-    // বাংলা/পদ and বাংলা/প্রয়োগ ও অপ্রয়োগ with their first-study rows, keeping
-    // coverage at 100% (verified by jh_coverage_unassigned returning nothing).
-    expect(bcsAssignments).toBe(505);
+    // বাংলা/পদ and বাংলা/প্রয়োগ ও অপ্রয়োগ, and 20270112000000 adds the 26
+    // lines from the printed syllabus book — each with its first-study row,
+    // keeping coverage at 100% (verified by jh_coverage_unassigned returning
+    // nothing).
+    expect(bcsAssignments).toBe(531);
   });
 });
 
