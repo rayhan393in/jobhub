@@ -1,5 +1,6 @@
 import "server-only";
 import { getServerClient } from "./supabase/server";
+import { livePriorityMix } from "./syllabus-priority-mix";
 
 /**
  * The public syllabus (সিলেবাস) reader.
@@ -147,14 +148,16 @@ export async function getCourseSyllabus(courseSlug: string): Promise<(Syllabus &
   for (const t of topicRows) {
     const metadata = (t.metadata ?? {}) as Record<string, unknown>;
     const list = topicsBySubject.get(t.subject_id) ?? [];
+    const topicSubtopics = subtopicsByTopic.get(t.id) ?? [];
+    const storedMix = typeof metadata.priority_mix === "string" ? metadata.priority_mix : null;
     list.push({
       id: t.id,
       slug: t.slug,
       title_bn: t.title_bn,
       title_en: t.title_en,
       priority: typeof metadata.priority === "string" ? metadata.priority : null,
-      priority_mix: typeof metadata.priority_mix === "string" ? metadata.priority_mix : null,
-      subtopics: subtopicsByTopic.get(t.id) ?? [],
+      priority_mix: livePriorityMix(topicSubtopics, storedMix),
+      subtopics: topicSubtopics,
     });
     topicsBySubject.set(t.subject_id, list);
   }
