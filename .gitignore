@@ -48,3 +48,4 @@ yarn-error.log*
 __pycache__/
 .preview-routine.html
 gen/taxonomy-v4/__pycache__/
+.tmp/

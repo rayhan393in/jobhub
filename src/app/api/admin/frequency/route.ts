@@ -52,6 +52,14 @@ const bodySchema = z.discriminatedUnion("action", [
     courseId: z.string().uuid(),
   }),
   z.object({
+    // Turn measured counts into the P1/P2/P3 badge the syllabus page renders.
+    // `overwriteHuman` defaults to false: a first run only fills gaps and
+    // leaves every hand-assigned badge alone.
+    action: z.literal("derive_priorities"),
+    courseId: z.string().uuid(),
+    overwriteHuman: z.boolean().default(false),
+  }),
+  z.object({
     action: z.literal("clear"),
     courseId: z.string().uuid(),
     examName: z.string().trim().min(2).max(160).optional(),
@@ -88,6 +96,18 @@ export async function POST(request: Request) {
     const summary = data as { exams: number; rows: number } | null;
     return NextResponse.json(
       { ok: true, exams: summary?.exams ?? 0, rows: summary?.rows ?? 0 },
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
+  if (body.action === "derive_priorities") {
+    const { data, error } = await supabase.rpc("jh_apply_derived_priorities", {
+      p_course_id: body.courseId,
+      p_overwrite_human: body.overwriteHuman,
+    });
+    if (error) return fromDbError(error);
+    return NextResponse.json(
+      { ok: true, summary: data },
       { headers: { "Cache-Control": "no-store" } },
     );
   }
@@ -232,6 +252,22 @@ export async function PUT(request: Request) {
     topicByKey.set(`${row.subject_id}::${row.title_bn.trim().toLowerCase()}`, row.id);
   }
 
+  // Subtopics are the unit the printed analysis actually counts (e.g. "সন্ধি",
+  // "The Determiner"), so they must resolve rather than collapse to the topic.
+  // Keyed on topic + title so two subjects may reuse a name without colliding.
+  const topicIds = ((topics ?? []) as Array<{ id: string }>).map((row) => row.id);
+  const { data: subtopics } = topicIds.length
+    ? await supabase
+        .from("subtopics")
+        .select("id, topic_id, title_bn")
+        .in("topic_id", topicIds)
+        .eq("is_active", true)
+    : { data: [] as Array<{ id: string; topic_id: string; title_bn: string }> };
+  const subtopicByKey = new Map<string, string>();
+  for (const row of (subtopics ?? []) as Array<{ id: string; topic_id: string; title_bn: string }>) {
+    subtopicByKey.set(`${row.topic_id}::${row.title_bn.trim().toLowerCase()}`, row.id);
+  }
+
   const pick = (row: Record<string, string>, keys: string[]) => {
     for (const key of keys) if (row[key]) return row[key];
     return "";
@@ -239,6 +275,7 @@ export async function PUT(request: Request) {
 
   const unresolvedSubjects = new Set<string>();
   const unresolvedTopics = new Set<string>();
+  const unresolvedSubtopics = new Set<string>();
   const ready: z.infer<typeof rowSchema>[] = [];
   const errors: Array<{ row: number; message: string }> = [];
 
@@ -246,6 +283,7 @@ export async function PUT(request: Request) {
     const examName = pick(row, ["exam_name", "exam", "পরীক্ষা"]);
     const subjectName = pick(row, ["subject", "বিষয়"]);
     const topicName = pick(row, ["topic", "টপিক"]);
+    const subtopicName = pick(row, ["subtopic", "সাব-টপিক", "সাবটপিক"]);
     const countRaw = pick(row, ["count", "question_count", "questions", "সংখ্যা"]);
 
     if (!examName) {
@@ -260,6 +298,14 @@ export async function PUT(request: Request) {
     const topicId = subjectId && topicName ? topicByKey.get(`${subjectId}::${topicName.trim().toLowerCase()}`) : undefined;
     if (topicName && !topicId) {
       unresolvedTopics.add(`${subjectName} → ${topicName}`);
+      return;
+    }
+    const subtopicId =
+      topicId && subtopicName ? subtopicByKey.get(`${topicId}::${subtopicName.trim().toLowerCase()}`) : undefined;
+    if (subtopicName && topicId && !subtopicId) {
+      // Not dropped: a count filed against the wrong row would bias the
+      // ranking, so an unresolved subtopic is reported for a human to fix.
+      unresolvedSubtopics.add(`${subjectName} → ${topicName} → ${subtopicName}`);
       return;
     }
 
@@ -277,7 +323,7 @@ export async function PUT(request: Request) {
       exam_year: year && year >= 1971 && year <= 2100 ? year : null,
       subject_id: subjectId ?? null,
       topic_id: topicId ?? null,
-      subtopic_id: null,
+      subtopic_id: subtopicId ?? null,
       question_count: count,
       source_title: pick(row, ["source_title", "source", "উৎস"]),
       source_file_id: "",
@@ -293,6 +339,7 @@ export async function PUT(request: Request) {
         errors: errors.slice(0, 25),
         missingSubjects: [...unresolvedSubjects],
         missingTopics: [...unresolvedTopics],
+        missingSubtopics: [...unresolvedSubtopics],
         preview: ready.slice(0, 10),
       },
       { headers: { "Cache-Control": "no-store" } },
@@ -307,7 +354,7 @@ export async function PUT(request: Request) {
     course_id: body.courseId,
     subject_id: row.subject_id ?? null,
     topic_id: row.topic_id ?? null,
-    subtopic_id: null,
+    subtopic_id: row.subtopic_id ?? null,
     exam_name: row.exam_name,
     exam_year: row.exam_year ?? null,
     question_count: row.question_count,
@@ -322,7 +369,14 @@ export async function PUT(request: Request) {
   if (error) return fromDbError(error);
 
   return NextResponse.json(
-    { ok: true, saved: payload.length, errors, missingSubjects: [...unresolvedSubjects], missingTopics: [...unresolvedTopics] },
+    {
+      ok: true,
+      saved: payload.length,
+      errors,
+      missingSubjects: [...unresolvedSubjects],
+      missingTopics: [...unresolvedTopics],
+      missingSubtopics: [...unresolvedSubtopics],
+    },
     { headers: { "Cache-Control": "no-store" } },
   );
 }
