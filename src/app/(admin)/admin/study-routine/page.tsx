@@ -18,8 +18,8 @@ export const metadata: Metadata = { title: "৬০ দিনের স্টা�
  *  - exact unassigned-unit list (the publish blocker)
  *  - PYQ 70:30 readiness per subject
  *  - PYQ metadata backfill queue
- * No hardcoded totals: 10/137/366 appear only as TARGETS in the checklist,
- * and the checklist fails loudly whenever live counts differ.
+ * No hardcoded totals: every figure is counted live, and the checklist fails
+ * loudly whenever live counts differ from the approved shape.
  */
 export default async function StudyRoutineHubPage({
   searchParams,
