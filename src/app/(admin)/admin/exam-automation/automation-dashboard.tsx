@@ -1,15 +1,16 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import {
-  AlertTriangle, ArrowRight, BadgeCheck, Ban, CheckCheck, Clock, Cog, History, Layers,
-  ListChecks, PauseCircle, Play, RefreshCcw, ShieldCheck, Snowflake, Sparkles, Wand2,
+  AlertTriangle, ArrowRight, BadgeCheck, Cog, History, Layers, PauseCircle, RefreshCcw,
+  ShieldCheck, Snowflake, Sparkles, Wand2,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { formatDateTime, formatNumber, formatPercent } from "@/lib/format";
-import { Dialog, Kpi, Notice, SyncPill } from "@/components/admin/exam-ui";
+import { Dialog, Kpi, Notice } from "@/components/admin/exam-ui";
 import { CourseSelector, useCoursePlan, type CourseOption } from "@/components/admin/course-context";
 
 /**
@@ -144,7 +145,7 @@ const HISTORY_TONE: Record<string, "success" | "warning" | "danger" | "neutral" 
   cancelled: "neutral",
 };
 
-type Tab = "queue" | "rules" | "history";
+type Tab = "rules" | "history";
 
 const emptyRule = (planId: string | null): Rule => ({
   id: "",
@@ -177,9 +178,7 @@ export function AutomationDashboard({
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [notice, setNotice] = React.useState<string | null>(null);
-  const [tab, setTab] = React.useState<Tab>("queue");
-  const [selected, setSelected] = React.useState<string[]>([]);
-  const [confirmDismiss, setConfirmDismiss] = React.useState(false);
+  const [tab, setTab] = React.useState<Tab>("rules");
   const [editing, setEditing] = React.useState<Rule | null>(null);
 
   const load = React.useCallback(async (courseId: string) => {
@@ -200,7 +199,6 @@ export function AutomationDashboard({
         issues: data.issues ?? [],
         stats: data.stats ?? {},
       });
-      setSelected([]);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "অটোমেশনের তথ্য লোড করা যায়নি।");
     } finally {
@@ -248,7 +246,6 @@ export function AutomationDashboard({
         // to know that rather than assume the rest failed.
         if (data.remaining) parts.push(`${data.remaining}টি দিন বাকি — আবার চালান`);
         setNotice(parts.length > 0 ? `${successMessage} — ${parts.join(", ")}।` : successMessage);
-        setConfirmDismiss(false);
         await load(course.courseId);
       } catch (caught) {
         setError(caught instanceof Error ? caught.message : "কাজটি সম্পন্ন হয়নি।");
@@ -261,11 +258,6 @@ export function AutomationDashboard({
 
   const stats = payload.stats;
   const coverage = payload.coverage;
-  const queue = payload.queue;
-  const allSelected = queue.length > 0 && selected.length === queue.length;
-
-  const toggle = (id: string) =>
-    setSelected((current) => (current.includes(id) ? current.filter((entry) => entry !== id) : [...current, id]));
 
   return (
     <div className="mx-auto w-full max-w-[1500px] space-y-3">
@@ -285,9 +277,17 @@ export function AutomationDashboard({
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" onClick={() => void post({ action: "run" }, "সিঙ্ক চালানো হয়েছে")} disabled={!canEdit || busy}>
-            <Play className="size-3.5" aria-hidden /> সিঙ্ক চালান
-          </Button>
+          {/*
+            The primary action is no longer "run the sync queue" — that path
+            could sit forever waiting for a human decision. Generation now
+            always succeeds in the Exam Studio; this screen keeps the rules and
+            the audit trail, and links to the place that actually builds papers.
+          */}
+          <Link href="/admin/exam-studio">
+            <Button size="sm">
+              <Wand2 className="size-3.5" aria-hidden /> এক্সাম স্টুডিওতে যান
+            </Button>
+          </Link>
           <Button
             size="sm"
             variant="outline"
@@ -324,14 +324,18 @@ export function AutomationDashboard({
       {error ? <Notice tone="error">{error}</Notice> : null}
       {notice ? <Notice tone="success">{notice}</Notice> : null}
 
-      {/* KPIs — all measured */}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-        <Kpi icon={<ListChecks className="size-4" aria-hidden />} value={formatNumber(stats.undecided ?? 0)} label="সিদ্ধান্ত অপেক্ষমাণ" tone="warning" />
-        <Kpi icon={<Clock className="size-4" aria-hidden />} value={formatNumber(stats.needs_approval ?? 0)} label="অনুমোদন দরকার" tone="accent" />
-        <Kpi icon={<AlertTriangle className="size-4" aria-hidden />} value={formatNumber(stats.out_of_sync ?? 0)} label="অসামঞ্জস্য" tone="danger" />
-        <Kpi icon={<Snowflake className="size-4" aria-hidden />} value={formatNumber(stats.frozen_skipped ?? 0)} label="ফ্রোজেন (অপরিবর্তিত)" tone="info" />
-        <Kpi icon={<BadgeCheck className="size-4" aria-hidden />} value={formatNumber(stats.synced ?? 0)} label="সিঙ্ক সম্পন্ন" tone="success" />
+      {/*
+        There is deliberately no "decision pending" tile here.
+        That number used to sit here as a warning, but it measured work the admin
+        could not usefully do: routine changes waited for an approval that no
+        longer gates generation. Question generation lives in the Exam Studio and
+        always succeeds; what remains here is the rule book and the audit trail.
+      */}
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
         <Kpi icon={<Cog className="size-4" aria-hidden />} value={formatNumber(stats.active_rules ?? 0)} label="সক্রিয় নিয়ম" tone="brand" />
+        <Kpi icon={<BadgeCheck className="size-4" aria-hidden />} value={formatNumber(stats.synced ?? 0)} label="সিঙ্ক সম্পন্ন" tone="success" />
+        <Kpi icon={<Snowflake className="size-4" aria-hidden />} value={formatNumber(stats.frozen_skipped ?? 0)} label="ফ্রোজেন (অপরিবর্তিত)" tone="info" />
+        <Kpi icon={<AlertTriangle className="size-4" aria-hidden />} value={formatNumber(stats.out_of_sync ?? 0)} label="হস্তক্ষেপ দরকার" tone="danger" />
       </div>
 
       <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -339,7 +343,6 @@ export function AutomationDashboard({
           {/* tabs */}
           <div className="flex gap-1 overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1">
             {([
-              ["queue", `পরিবর্তনের কিউ (${queue.length})`, ListChecks],
               ["rules", `জেনারেশন নিয়ম (${payload.rules.length})`, Cog],
               ["history", "সিঙ্ক ইতিহাস", History],
             ] as const).map(([key, label, Icon]) => (
@@ -358,105 +361,6 @@ export function AutomationDashboard({
               </button>
             ))}
           </div>
-
-          {tab === "queue" ? (
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-3 py-2.5">
-                <div className="min-w-0">
-                  <h2 className="text-[0.8125rem] font-bold text-[var(--text)]">সিদ্ধান্তের অপেক্ষায়</h2>
-                  <p className="text-[0.6875rem] text-[var(--text-muted)]">
-                    প্রতিটি সারিতে লেখা আছে কী ঘটবে — অনুমোদন দিলে ঠিক সেটাই কার্যকর হবে।
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {queue.length > 0 ? (
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      onClick={() => setSelected(allSelected ? [] : queue.map((row) => row.id))}
-                    >
-                      {allSelected ? "সব বাদ" : "সব বাছাই"}
-                    </Button>
-                  ) : null}
-                  <Button
-                    size="sm"
-                    disabled={!canEdit || busy || selected.length === 0}
-                    onClick={() => void post({ action: "approve", logIds: selected }, "অনুমোদিত ও প্রয়োগ করা হয়েছে")}
-                  >
-                    <CheckCheck className="size-3.5" aria-hidden /> বাছাইগুলো অনুমোদন ({selected.length})
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    disabled={!canEdit || busy || selected.length === 0}
-                    onClick={() => setConfirmDismiss(true)}
-                  >
-                    <Ban className="size-3.5" aria-hidden /> উপেক্ষা
-                  </Button>
-                </div>
-              </div>
-
-              {loading ? (
-                <div className="space-y-2 p-3">
-                  {[0, 1, 2].map((index) => (
-                    <div key={index} className="h-14 animate-pulse rounded-xl bg-[var(--surface-muted)]" />
-                  ))}
-                </div>
-              ) : queue.length === 0 ? (
-                <div className="flex flex-col items-center gap-1.5 px-4 py-10 text-center">
-                  <BadgeCheck className="size-7 text-emerald-500" aria-hidden />
-                  <p className="text-[0.8125rem] font-semibold text-[var(--text)]">কোনো পরিবর্তন অপেক্ষমাণ নেই</p>
-                  <p className="max-w-md text-[0.6875rem] text-[var(--text-muted)]">
-                    রুটিনে টপিক, তারিখ বা দিন বদলালে সেই পরিবর্তন স্বয়ংক্রিয়ভাবে এখানে জমা হবে।
-                  </p>
-                </div>
-              ) : (
-                <ul className="divide-y divide-[var(--border)]">
-                  {queue.map((row) => (
-                    <li key={row.id} className="flex items-start gap-2.5 px-3 py-2.5">
-                      <input
-                        type="checkbox"
-                        checked={selected.includes(row.id)}
-                        onChange={() => toggle(row.id)}
-                        className="mt-1 size-4 shrink-0 rounded border-[var(--border)] accent-[var(--brand)]"
-                        aria-label="সারিটি বাছাই করুন"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <Badge tone="brand">{CHANGE_LABELS[row.change_type] ?? row.change_type}</Badge>
-                          <span className="text-[0.6875rem] font-medium text-[var(--text-muted)]">
-                            {row.routine_date ?? "—"}
-                          </span>
-                          {row.config_version ? (
-                            <span className="text-[0.625rem] text-[var(--text-subtle)]">v{row.config_version}</span>
-                          ) : null}
-                          {row.exam_frozen ? <SyncPill status="frozen" /> : null}
-                        </div>
-                        <p className="mt-1 truncate text-[0.8125rem] font-semibold text-[var(--text)]">
-                          {row.exam_title ?? row.detail_bn}
-                        </p>
-                        <p className="mt-0.5 text-[0.6875rem] leading-relaxed text-[var(--text-muted)]">
-                          {row.reason}
-                          {row.delta_days !== null
-                            ? ` (${row.delta_days > 0 ? "+" : ""}${row.delta_days} দিন)`
-                            : ""}
-                        </p>
-                        <p className="mt-0.5 text-[0.625rem] text-[var(--text-subtle)]">
-                          {row.rule_name ? `নিয়ম: ${row.rule_name} · ` : "নিয়ম নেই · "}
-                          {formatDateTime(row.created_at)}
-                        </p>
-                      </div>
-                      {row.decision ? (
-                        <Badge tone={row.action_kind?.startsWith("mark_frozen") ? "info" : "accent"}>
-                          {row.decision}
-                        </Badge>
-                      ) : null}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ) : null}
 
           {tab === "rules" ? (
             <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
@@ -519,9 +423,26 @@ export function AutomationDashboard({
                             : ""}
                         </p>
                       </div>
-                      <Button size="sm" variant="outline" disabled={!canEdit} onClick={() => setEditing(rule)}>
-                        সম্পাদনা
-                      </Button>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <Button size="sm" variant="outline" disabled={!canEdit} onClick={() => setEditing(rule)}>
+                          সম্পাদনা
+                        </Button>
+                        {/*
+                          "রান করুন" is now a per-rule action instead of a queue
+                          batch: it applies the rule to routine days that have no
+                          exam yet, which is the one thing an admin still has to
+                          trigger by hand. It is not an approval gate — a paper
+                          that can be built is always built.
+                        */}
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          disabled={!canEdit || busy}
+                          onClick={() => void post({ action: "run", planId: rule.plan_id }, "নিয়ম প্রয়োগ করা হয়েছে")}
+                        >
+                          প্রয়োগ
+                        </Button>
+                      </div>
                     </li>
                   ))}
                 </ul>
@@ -677,35 +598,6 @@ export function AutomationDashboard({
           </div>
         </div>
       </div>
-
-      {/* dismiss confirmation — destructive in the sense that the change stops
-          being actionable, so it is never one click. */}
-      <Dialog
-        open={confirmDismiss}
-        onClose={() => setConfirmDismiss(false)}
-        title="পরিবর্তনগুলো উপেক্ষা করবেন?"
-        description="পরীক্ষা অপরিবর্তিত থাকবে। শুধু এই পরিবর্তনগুলো আর কাজের তালিকায় থাকবে না।"
-        width="sm"
-        footer={
-          <div className="flex justify-end gap-2">
-            <Button size="sm" variant="ghost" onClick={() => setConfirmDismiss(false)}>
-              বাতিল
-            </Button>
-            <Button
-              size="sm"
-              variant="danger"
-              loading={busy}
-              onClick={() => void post({ action: "dismiss", logIds: selected }, "উপেক্ষা করা হয়েছে")}
-            >
-              হ্যাঁ, উপেক্ষা করুন
-            </Button>
-          </div>
-        }
-      >
-        <p className="text-[0.75rem] text-[var(--text-muted)]">
-          {selected.length}টি পরিবর্তন উপেক্ষা করা হবে। এগুলো ইতিহাসে “cancelled” হিসেবে থেকে যাবে।
-        </p>
-      </Dialog>
 
       {editing ? (
         <RuleDialog

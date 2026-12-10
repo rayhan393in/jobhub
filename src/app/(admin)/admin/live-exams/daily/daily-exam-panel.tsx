@@ -33,6 +33,15 @@ type StrictInfo = {
   sections: StrictSection[];
 };
 
+type FallbackInfo = {
+  used: boolean;
+  requestedTotal?: number;
+  achievedTotal?: number;
+  approvedUsed?: number;
+  pendingUsed?: number;
+  warnings?: { code: string; message: string }[];
+};
+
 type DayPlan =
   | { kind: "grand"; position: number }
   | { kind: "none" }
@@ -51,6 +60,7 @@ type DayPlan =
       secondaryPlan: { planned: number; requested: number; availableTotal: number; usedWholeSubjectFallback: boolean };
       checks: Check[];
       blocked: boolean;
+      needsFallback?: boolean;
       strict: StrictInfo | null;
     };
 
@@ -106,6 +116,7 @@ export function DailyExamPanel({ courses, today }: { courses: Course[]; today: s
   const [error, setError] = React.useState<string | null>(null);
   const [done, setDone] = React.useState<string | null>(null);
 
+  const [fallback, setFallback] = React.useState<FallbackInfo | null>(null);
   const [showConfig, setShowConfig] = React.useState(false);
   const [configDraft, setConfigDraft] = React.useState<Config | null>(null);
 
@@ -127,6 +138,7 @@ export function DailyExamPanel({ courses, today }: { courses: Course[]; today: s
       }
       setPreview(payload as Preview);
       setConfigDraft(payload.config as Config);
+      setFallback(null);
     } catch {
       setError("নেটওয়ার্ক সমস্যা।");
     } finally {
@@ -151,6 +163,7 @@ export function DailyExamPanel({ courses, today }: { courses: Course[]; today: s
         if (payload.checks) setPreview((current) => (current ? { ...current, plan: { ...(current.plan as object), ...payload } as DayPlan } : current));
         return;
       }
+      setFallback((payload.fallback as FallbackInfo) ?? null);
       setDone(
         payload.published
           ? `পরীক্ষা প্রকাশিত — মূল ${formatNumber(payload.main.count)} + সহ ${formatNumber(payload.secondary.count)} প্রশ্ন।`
@@ -410,8 +423,17 @@ export function DailyExamPanel({ courses, today }: { courses: Course[]; today: s
           disabled={!courseId || !plan || plan.kind !== "daily"}>
           ড্রাফট তৈরি
         </Button>
-        <Button size="sm" loading={busy === "publish"} onClick={() => create(true)}
-          disabled={!courseId || !plan || plan.kind !== "daily" || plan.blocked || preview?.existing?.status === "published"}>
+        <Button
+          size="sm"
+          loading={busy === "publish"}
+          onClick={() => create(true)}
+          disabled={!courseId || !plan || plan.kind !== "daily" || plan.blocked || preview?.existing?.status === "published"}
+          title={
+            plan?.kind === "daily" && plan.needsFallback
+              ? "কিছু চেক ব্যর্থ — তবু প্রশ্নপত্র তৈরি হবে (ব্যাকফিল/অপেক্ষমাণ প্রশ্নসহ)"
+              : undefined
+          }
+        >
           <Radio className="size-3.5" aria-hidden />
           তৈরি ও প্রকাশ
         </Button>
@@ -433,6 +455,29 @@ export function DailyExamPanel({ courses, today }: { courses: Course[]; today: s
           <CircleCheck className="mt-0.5 size-3 shrink-0" aria-hidden />
           {done}
         </p>
+      ) : null}
+
+      {fallback?.used ? (
+        <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-2 dark:border-amber-500/30 dark:bg-amber-500/10">
+          <p className="flex items-center gap-1 text-[0.6875rem] font-bold text-amber-800 dark:text-amber-300">
+            <TriangleAlert className="size-3 shrink-0" aria-hidden />
+            ফলব্যাক ব্যবহার হয়েছে — {formatNumber(fallback.achievedTotal ?? 0)}/
+            {formatNumber(fallback.requestedTotal ?? 0)} প্রশ্ন
+          </p>
+          <p className="mt-0.5 text-[0.625rem] text-amber-800/80 dark:text-amber-300/80">
+            অনুমোদিত {formatNumber(fallback.approvedUsed ?? 0)} · রিভিউ-অপেক্ষমাণ{" "}
+            {formatNumber(fallback.pendingUsed ?? 0)}
+          </p>
+          {fallback.warnings && fallback.warnings.length > 0 ? (
+            <ul className="mt-1 space-y-0.5">
+              {fallback.warnings.map((warning, index) => (
+                <li key={`${warning.code}-${index}`} className="text-[0.5625rem] leading-relaxed text-amber-800/80 dark:text-amber-300/80">
+                  • {warning.message}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
       ) : null}
 
       {plan?.kind === "grand" ? (
@@ -496,7 +541,13 @@ export function DailyExamPanel({ courses, today }: { courses: Course[]; today: s
             </ul>
             {plan.blocked ? (
               <p className="mt-1.5 text-[0.625rem] font-semibold text-red-700 dark:text-red-400">
-                গুরুতর সমস্যা থাকায় প্রকাশ বন্ধ — প্রশ্নব্যাংকে অনুমোদিত প্রশ্ন বাড়ান, কনফিগে প্রশ্নসংখ্যা কমান, বা রুটিনে টপিক যোগ করুন।
+                এই কোর্সে কোনো ব্যবহারযোগ্য প্রশ্ন নেই — প্রশ্ন ইমপোর্ট বা অনুমোদন করার পরেই পরীক্ষা তৈরি হবে।
+              </p>
+            ) : plan.needsFallback ? (
+              <p className="mt-1.5 flex items-start gap-1 text-[0.625rem] font-medium text-amber-700 dark:text-amber-400">
+                <CircleAlert className="mt-0.5 size-3 shrink-0" aria-hidden />
+                কিছু চেক ব্যর্থ — প্রকাশ আটকাবে না। সফট বিল্ডার একই বিষয়ের অন্য টপিক বা রিভিউ-অপেক্ষমাণ প্রশ্ন
+                দিয়ে ঘাটতি পূরণ করবে এবং কোন ঘাটতি কীভাবে ভরাট হয়েছে তা নিচে দেখানো হবে।
               </p>
             ) : null}
           </div>

@@ -4,7 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { fromDbError, assertSameOrigin, requireApiPermission } from "@/lib/api";
 import {
-  hasCriticalFailure,
+  needsFallback,
   planSubject,
   resolveRotation,
   splitAcrossBlocks,
@@ -17,6 +17,7 @@ import {
   type SubjectPlan,
   type ValidationCheck,
 } from "@/lib/daily-exam";
+import { buildPaper } from "@/lib/exams/dual-mode-service";
 import { writeAudit } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
@@ -274,7 +275,10 @@ type DailyPlan = {
   thirdPlan: SubjectPlan | null;
   items: { subject_id?: string; topic_id?: string; subtopic_id?: string; count: number }[];
   checks: ValidationCheck[];
+  /** No question at all could be planned — the only hard stop. */
   blocked: boolean;
+  /** At least one rule failed; publishing will backfill instead of refusing. */
+  needsFallback: boolean;
   strict: StrictInfo | null;
 };
 
@@ -428,7 +432,11 @@ async function buildDayPlan(
     thirdPlan,
     items: planRows.flatMap((row) => row.plan.items),
     checks,
-    blocked: hasCriticalFailure(checks),
+    // `blocked` now means "the legacy planner could not fill every seat", which
+    // the route answers with a fallback build rather than a refusal. It stays
+    // true only when literally nothing can be drawn.
+    blocked: planRows.every((row) => row.plan.planned === 0),
+    needsFallback: needsFallback(checks),
     strict,
   };
 }
@@ -580,18 +588,29 @@ export async function POST(request: Request) {
   if (plan.kind !== "daily") {
     return NextResponse.json({ error: "রোটেশন নির্ধারণ করা যায়নি।" }, { status: 409 });
   }
-  // Critical validation failures block PUBLISHING; a draft may still be saved
-  // so the admin can see the shortfall in context.
+  // A shortfall no longer blocks publishing. `plan.blocked` is true only when
+  // the planner could place zero questions, which means the bank is empty for
+  // this course — there is nothing to backfill from, and saying so is honest.
   if (body.publish && plan.blocked) {
     return NextResponse.json(
       {
-        error: "প্রি-পাবলিশ যাচাইকরণে গুরুতর সমস্যা — প্রকাশ বন্ধ রাখা হয়েছে।",
-        code: "VALIDATION_FAILED",
+        error: "এই কোর্সে কোনো ব্যবহারযোগ্য প্রশ্ন নেই — প্রশ্ন ইমপোর্ট বা অনুমোদন করুন।",
+        code: "EMPTY_BANK",
         checks: plan.checks,
       },
       { status: 409 },
     );
   }
+  // The legacy sectioned builders refuse a paper the moment a section is
+  // short. On a young bank that is exactly the case the studio exists for, so
+  // when the plan needs fallback the paper is built by the dual-mode builder,
+  // which widens the scope (same subject → whole course), takes pending review
+  // questions when approved ones run out, and reports every substitution.
+  // Strict PYQ study mode is an explicitly chosen contract (a hard floor that
+  // is never padded), so it keeps its own builder. Every other plan is allowed
+  // to backfill.
+  const useFallbackBuilder =
+    body.publish && plan.needsFallback && !(plan.strict && plan.strict.pyqMode === "strict");
 
   const { data: mainSubject } = await supabase
     .from("subjects").select("title_bn").eq("id", plan.mainSubjectId).maybeSingle();
@@ -665,6 +684,7 @@ export async function POST(request: Request) {
 
   let paperId: string | null = null;
   let buildError: string | null = null;
+  let fallbackResult: Awaited<ReturnType<typeof buildPaper>> | null = null;
   if (body.publish) {
     // jh_build_paper_with_mix flattens its composition and loses the section
     // split, so the daily exam uses the sectioned builder: exact per-subject
@@ -695,12 +715,43 @@ export async function POST(request: Request) {
     // `fill` mode goes through the soft builder, which turns a PYQ shortfall
     // into extra same-subject practice questions instead of an error. `strict`
     // keeps the hard-fail builder with its real-count error message.
+    if (useFallbackBuilder) {
+      fallbackResult = await buildPaper(supabase, {
+        courseId: body.courseId,
+        sections: sections.map((section) => ({
+          subjectId: section.subject_id,
+          count: section.count,
+          topicIds: section.topic_ids as string[],
+        })),
+        allowPending: true,
+        titleEn: titleBn,
+        titleBn,
+        durationMinutes: context.config.duration_minutes,
+        totalMarks: questionCount,
+        negativeMarks: context.config.negative_marks,
+        createdBy: user.id,
+        difficulty: {
+          hard: context.config.difficulty_mix.hard,
+          medium: context.config.difficulty_mix.medium,
+          easy: context.config.difficulty_mix.easy,
+        },
+        paperType: "scheduled",
+        scheduleId: schedule.id,
+        meta: { source: "daily_rotation_fallback", exam_date: body.date },
+      }).catch((error: Error) => {
+        buildError = error.message;
+        return null;
+      });
+      if (fallbackResult) paperId = fallbackResult.paperId;
+    }
     const strictInfo = plan.strict;
     const builder: "jh_build_paper_sectioned" | "jh_build_paper_daily_soft" | "jh_build_paper_7030" =
       !strictInfo
         ? "jh_build_paper_sectioned"
         : strictInfo.pyqMode === "fill" ? "jh_build_paper_daily_soft" : "jh_build_paper_7030";
-    const { data: paper, error } = strictInfo && builder !== "jh_build_paper_sectioned"
+    const { data: paper, error } = fallbackResult
+      ? { data: fallbackResult.paperId, error: null }
+      : strictInfo && builder !== "jh_build_paper_sectioned"
       ? await supabase.rpc(builder, {
           p_course_id: body.courseId,
           p_sections: sections,
@@ -732,6 +783,8 @@ export async function POST(request: Request) {
       buildError = error.message;
     } else {
       paperId = paper as string;
+      // The schedule is published only after a paper exists, in one statement,
+      // so the freeze trigger never sees a published exam without content.
       await supabase
         .from("exam_schedules")
         .update({ status: "published", published_by: user.id, published_at: new Date().toISOString() })
@@ -758,6 +811,18 @@ export async function POST(request: Request) {
       checks: plan.checks,
       paperId,
       published: Boolean(paperId),
+      // Report exactly how the paper was assembled, so the panel can show the
+      // yellow "fallback used" badge instead of pretending everything was clean.
+      fallback: fallbackResult
+        ? {
+            used: true,
+            requestedTotal: fallbackResult.requestedTotal,
+            achievedTotal: fallbackResult.achievedTotal,
+            approvedUsed: fallbackResult.approvedUsed,
+            pendingUsed: fallbackResult.pendingUsed,
+            warnings: fallbackResult.warnings,
+          }
+        : { used: false },
       error: buildError,
     },
     { headers: { "Cache-Control": "no-store" }, status: buildError ? 409 : 200 },

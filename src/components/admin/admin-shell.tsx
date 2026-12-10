@@ -87,6 +87,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     icon: LinksGroupIcon,
     items: [
       { href: "/admin/routines", label: "রুটিন ম্যানেজার", icon: CalendarDays, permission: "routine.manage", hint: "কোর্সভিত্তিক স্টাডি প্ল্যান" },
+      { href: "/admin/exam-studio", label: "এক্সাম স্টুডিও", icon: Sparkles, permission: "exam.publish", hint: "রুটিন / ম্যানুয়াল · দ্রুত তৈরি" },
       { href: "/admin/live-exams", label: "লাইভ এক্সাম ম্যানেজার", icon: CalendarClock, permission: "exam.publish", hint: "পরীক্ষা তৈরি · সময়সূচি · প্রকাশ" },
       { href: "/admin/exam-automation", label: "এক্সাম অটোমেশন", icon: Wand2, permission: "exam.publish", hint: "রুটিন → পরীক্ষা · অনুমোদন · ইতিহাস" },
       { href: "/admin/performance", label: "পারফরম্যান্স ও অ্যানালিটিক্স", icon: ChartNoAxesColumn, permission: "analytics.view", hint: "শিক্ষার্থী · টপিক · ফলাফল · রিপোর্ট" },

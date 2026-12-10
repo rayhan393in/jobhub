@@ -155,7 +155,15 @@ export type ValidationCheck = {
 /**
  * The pre-publish checklist from the spec (section 9). Every rule is listed
  * even when it passes, so the admin sees WHAT was verified, not just a green
- * button. `critical: true` failures block publishing.
+ * button.
+ *
+ * `critical: true` failures are NOT hard blocks for publishing any more. A
+ * shortfall means the legacy 90:10 planner could not fill every seat from the
+ * verified bank — it does not mean the platform should refuse to give students
+ * an exam. `hasCriticalFailure` is kept for the one thing that is genuinely
+ * impossible (an empty request) and for the strict PYQ study mode, which is a
+ * separate, explicitly chosen contract. Everywhere else the caller uses
+ * `needsFallback` and the dual-mode builder to fill the paper instead.
  */
 export function validateDailyPlan(input: {
   questionCount: number;
@@ -248,6 +256,17 @@ export function validateDailyPlan(input: {
 
 export function hasCriticalFailure(checks: ValidationCheck[]): boolean {
   return checks.some((check) => check.critical && !check.ok);
+}
+
+/**
+ * True when at least one rule failed, critical or not.
+ *
+ * This is the flag the fallback flow reacts to: the route widens the scope and
+ * lets the soft builder backfill, then reports what changed. `ok` failures are
+ * surfaced to the admin as yellow badges, not as a refusal.
+ */
+export function needsFallback(checks: ValidationCheck[]): boolean {
+  return checks.some((check) => !check.ok);
 }
 
 // ---------------------------------------------------------------------------
