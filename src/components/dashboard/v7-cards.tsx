@@ -13,13 +13,14 @@ const MASTERY_COLORS = ["#7c3aed", "#c026d3", "#6366f1", "#0ea5e9", "#10b981", "
  */
 export function MasteryCard({ subjects }: { subjects: SubjectPerformance[] }) {
   const top = subjects.slice(0, 6);
-  const totalAttempted = top.reduce((a, s) => a + s.attempted, 0);
+  const totalAttempted = subjects.reduce((sum, subject) => sum + subject.attempted, 0);
   const overall =
     totalAttempted > 0
-      ? Math.round(top.reduce((a, s) => a + s.accuracy * s.attempted, 0) / totalAttempted)
+      ? Math.round(subjects.reduce((sum, subject) => sum + subject.accuracy * subject.attempted, 0) / totalAttempted)
       : 0;
+  const donutAttempted = top.reduce((sum, subject) => sum + subject.attempted, 0);
 
-  const shares = top.map((s) => (totalAttempted > 0 ? (s.attempted / totalAttempted) * 360 : 0));
+  const shares = top.map((subject) => (donutAttempted > 0 ? (subject.attempted / donutAttempted) * 360 : 0));
   const offsets = shares.map((_, i) => shares.slice(0, i).reduce((a, b) => a + b, 0));
   const stops = top
     .map((_, i) => `${MASTERY_COLORS[i % MASTERY_COLORS.length]} ${offsets[i]}deg ${offsets[i] + shares[i]}deg`)

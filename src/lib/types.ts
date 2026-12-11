@@ -220,15 +220,24 @@ export type ExamQuestion = {
   topic_id: string | null;
   subtopic_id: string | null;
   source: string;
+  exam_name?: string | null;
+  source_title?: string | null;
   year: number | null;
   subject_title_bn?: string | null;
   topic_title_bn?: string | null;
 };
 
+/** The student's own self-check, never used for scoring. */
+export type SelfMark = "correct" | "wrong" | "not_answered";
+
+export type SelfMarks = Record<string, SelfMark>;
+
 export type SavedAnswer = {
   question_id: string;
   selected_option: number | null;
   marked_for_review: boolean;
+  /** `{ "correct": true }` style jsonb from student_answers.student_marks. */
+  student_marks?: Record<string, boolean> | null;
 };
 
 export type AttemptPaper = {
@@ -253,7 +262,18 @@ export type ReviewItem = ExamQuestion & {
 };
 
 export type AttemptReview = {
+  /** True when the answer KEY (correct option + explanation) may be shown. */
   released: boolean;
+  /** Same answer as `released`, kept for older callers. */
+  key_available?: boolean;
+  /**
+   * False while classmates are still sitting the same paper: the student's own
+   * answer sheet is available, the key is withheld until they finish.
+   */
+  answer_sheet_instant?: boolean;
+  answer_sheet_pending_attempts?: number;
+  /** The key was opened early because the last classmate finished. */
+  key_released_early?: boolean;
   result_release_at?: string | null;
   score?: number | null;
   total_marks?: number;

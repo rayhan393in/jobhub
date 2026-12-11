@@ -92,6 +92,13 @@ export const saveAnswerSchema = z.object({
   markedForReview: z.boolean().optional().default(false),
 });
 
+export const setAnswerMarkSchema = z.object({
+  attemptId: z.string().uuid(),
+  questionId: z.string().uuid(),
+  // null clears the self-check on that question.
+  mark: z.enum(["correct", "wrong", "not_answered"]).nullable(),
+});
+
 export const submitAttemptSchema = z.object({
   attemptId: z.string().uuid(),
   reason: z.enum(["manual", "timeout"]).default("manual"),

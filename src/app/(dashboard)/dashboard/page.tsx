@@ -6,17 +6,21 @@ import { HeroSection } from "@/components/dashboard/hero-section";
 import { ResumeBanner, LiveExamsBanner, type ResumeAttempt } from "@/components/dashboard/exam-banners";
 import { StatsGrid } from "@/components/dashboard/stats-grid";
 import { RecentResultsCard } from "@/components/dashboard/activity-cards";
+import { TodayRoutineSection } from "@/components/dashboard/today-routine-section";
+import { TodayRoutineProgressProvider } from "@/components/dashboard/today-routine-progress";
+import { DashboardAnnouncementCard } from "@/components/dashboard/dashboard-announcement";
 import { WeakTopicsCard, UpcomingExamsCard } from "@/components/dashboard/insight-cards";
 import { CourseContextBar, QuickActions } from "@/components/dashboard/course-context";
 import { AiCoachCard, MasteryCard, StudyCalendarCard } from "@/components/dashboard/v7-cards";
 import { ExamCountdownCard } from "@/components/dashboard/exam-countdown-card";
 import { WeeklyTrendCard } from "@/components/dashboard/weekly-trend";
 import {
-  ensureDefaultEnrollment, getStudentAnalytics, isFirstAdminSeatOpen, listCourses,
-  listMyActivityDays, listMyEnrollments, listMyResults, listMyRoutineProgress,
-  listPublishedSchedules, listRoutines, getOpenAttempts,
+  ensureDefaultEnrollment, getDashboardAnnouncement, getStudentAnalytics, isFirstAdminSeatOpen, listCourses,
+  listMyActivityDays, listMyAssignedRoutineProgress, listMyEnrollments, listMyMonthlyTrend, listMyResults,
+  listPublishedSchedules, listRoutines, listStudyPlanAssignmentsForDay, getOpenAttempts,
 } from "@/lib/queries";
 import { dhakaDateKey } from "@/lib/format";
+import { normalizeTodayRoutineTasks, routineUnitKey, type TodayRoutineTask } from "@/lib/today-routine";
 
 export const dynamic = "force-dynamic";
 
@@ -53,36 +57,101 @@ export default async function DashboardPage({
     await ensureDefaultEnrollment(user.id, defaultCourseId);
     enrollments = await listMyEnrollments(user.id);
   }
-  const [courseList, targetAnalytics, results, schedules, routines, openAttempts, adminSeatOpen, activityDays] = await Promise.all([
+  const routineCourseIds = targetCourseId
+    ? [targetCourseId]
+    : [...new Set(enrollments.filter((row) => row.status === "active").map((row) => row.course_id))];
+
+  const [
+    courseList,
+    analytics,
+    results,
+    schedules,
+    routines,
+    openAttempts,
+    adminSeatOpen,
+    activityDays,
+    assignments,
+    routineProgress,
+    monthlyTrend,
+    announcement,
+  ] = await Promise.all([
     listCourses(),
-    // Scope analytics to the student's target course so BCS and Petrobangla
-    // numbers never blend into one misleading average.
+    // One selected course, or the explicit all-enrolled-courses view.
     getStudentAnalytics(targetCourseId),
-    listMyResults(user.id, 5),
-    // Server-side date filter: only exams that have not ended yet. Without it
-    // the ascending limit-20 window fills with past schedules late in a season
-    // and today's live exam silently drops off the dashboard.
-    listPublishedSchedules({ userId: user.id, limit: 20, from: new Date().toISOString() }),
-    // Routines scoped to the target course so another course's plan never
-    // leaks into this student's hero chips.
-    listRoutines({ fromDate: today, courseId: targetCourseId ?? undefined, limit: 10 }),
+    listMyResults(user.id, 5, targetCourseId),
+    listPublishedSchedules({ userId: user.id, limit: 20, from: new Date().toISOString(), courseId: targetCourseId ?? undefined }),
+    listRoutines({ fromDate: today, toDate: today, courseIds: routineCourseIds, limit: 1000 }),
     getOpenAttempts(user.id),
-    // Only query this for non-staff: it is a cheap check but pointless for staff.
     isStaff(user.role) ? Promise.resolve(false) : isFirstAdminSeatOpen(),
     listMyActivityDays(user.id),
+    listStudyPlanAssignmentsForDay(routineCourseIds, today),
+    listMyAssignedRoutineProgress(user.id, today, routineCourseIds),
+    listMyMonthlyTrend(user.id, targetCourseId, today),
+    getDashboardAnnouncement(),
   ]);
-  const routineProgress = await listMyRoutineProgress(user.id, today);
-
-  // Fallback: a student whose attempts all live outside the target course
-  // (or who has no target set) should still see their real history rather
-  // than an empty dashboard. Only costs a second RPC in that edge case.
-  const analytics =
-    targetCourseId && (targetAnalytics?.summary?.attempts ?? 0) === 0
-      ? ((await getStudentAnalytics(null)) ?? targetAnalytics)
-      : targetAnalytics;
 
   const names = displayName(user);
   const courseById = new Map(courseList.map((c) => [c.id, c]));
+  const routineById = new Map(routines.map((routine) => [routine.id, routine]));
+  const routineSourceAvailable = assignments !== null;
+  const routineProgressAvailable = routineProgress !== null;
+  const statusByUnit = new Map<string, string>();
+  for (const row of routineProgress ?? []) {
+    if (!row.subject_id || !row.topic_id) continue;
+    const key = routineUnitKey({
+      courseId: row.course_id,
+      date: today,
+      topicId: row.topic_id,
+      subtopicId: row.subtopic_id,
+    });
+    if (row.status === "done" || !statusByUnit.has(key)) statusByUnit.set(key, row.status);
+  }
+  const todayRoutineTasks: TodayRoutineTask[] = normalizeTodayRoutineTasks(
+    (assignments ?? []).flatMap((assignment) => {
+      const routine = assignment.routine_id ? routineById.get(assignment.routine_id) : null;
+      if (
+        !routine ||
+        routine.course_id !== assignment.course_id ||
+        routine.routine_date !== today ||
+        routine.status !== "published"
+      ) return [];
+      const course = courseById.get(assignment.course_id);
+      const unitKey = routineUnitKey({
+        courseId: assignment.course_id,
+        date: assignment.first_study_date,
+        topicId: assignment.topic_id,
+        subtopicId: assignment.subtopic_id,
+      });
+      return [{
+        key: unitKey,
+        assignmentId: assignment.id,
+        courseId: assignment.course_id,
+        courseSlug: course?.slug ?? null,
+        courseTitleBn: course?.title_bn ?? "",
+        courseOrder: course?.sort_order ?? Number.MAX_SAFE_INTEGER,
+        date: assignment.first_study_date,
+        routineId: routine.id,
+        routineTitleBn: routine.title_bn,
+        slotLabel: routine.slot_label ?? null,
+        taskKind: routine.task_kind ?? "study",
+        subjectId: assignment.subject_id,
+        subjectTitleBn: assignment.subject_title_bn ?? "",
+        subjectOrder: assignment.subject_sort_order,
+        topicId: assignment.topic_id,
+        topicTitleBn: assignment.topic_title_bn ?? "",
+        topicOrder: assignment.topic_sort_order,
+        subtopicId: assignment.subtopic_id,
+        subtopicTitleBn: assignment.subtopic_title_bn,
+        subtopicOrder: assignment.subtopic_sort_order,
+        minutes: assignment.minutes,
+        objectiveBn: assignment.objective_bn,
+        status: !routineProgressAvailable
+          ? "unknown" as const
+          : statusByUnit.get(unitKey) === "done" ? "done" as const : "pending" as const,
+      }];
+    }),
+  );
+
   const activeEnrolledCourses = enrollments
     .filter((e) => e.status === "active")
     .map((e) => courseById.get(e.course_id))
@@ -93,8 +162,6 @@ export default async function DashboardPage({
     (s) => new Date(s.starts_at).getTime() <= now && new Date(s.ends_at).getTime() > now,
   );
   const upcomingExams = schedules.filter((s) => new Date(s.starts_at).getTime() > now).slice(0, 3);
-  const todayRoutines = routines.filter((r) => r.routine_date === today);
-  const todayStudy = todayRoutines.filter((r) => r.task_kind !== "exam");
   const liveExam = liveExams[0] ?? null;
   const todayExam =
     liveExam ??
@@ -104,6 +171,7 @@ export default async function DashboardPage({
     null;
 
   const summary = analytics?.summary;
+  const hasData = Boolean(summary && summary.attempts > 0);
   // A topic only counts as "weak" with at least 3 attempted questions —
   // one wrong answer out of one question is noise, not a diagnosis. Topics
   // already arrive sorted by accuracy ascending from the RPC.
@@ -116,78 +184,52 @@ export default async function DashboardPage({
     (t) => t.attempted >= 1 && t.attempted < WEAK_TOPIC_MIN_ATTEMPTS,
   );
   const subjects = analytics?.subjects ?? [];
-  const hasData = Boolean(summary && summary.attempts > 0);
   const weekly = analytics?.weekly ?? [];
-
-  // ---- V7 derived metrics (all from real records) --------------------
-  // Daily goals: today's study tasks ticked off via routine_progress.
-  const doneRoutineIds = new Set(
-    routineProgress.filter((r) => r.status === "done" && r.routineId).map((r) => r.routineId),
-  );
-  const dailyGoals = todayStudy.slice(0, 6).map((r) => ({
-    id: r.id,
-    label: `${r.subject_title_bn ?? r.title_bn}${r.topic_title_bn ? ` — ${r.topic_title_bn}` : ""}`,
-    done: doneRoutineIds.has(r.id),
-  }));
-
-  // Study streak: consecutive active days ending today/yesterday.
-  const shiftDay = (key: string, delta: number) => {
-    const [y, m, d] = key.split("-").map(Number);
-    const dt = new Date(Date.UTC(y, m - 1, d));
-    dt.setUTCDate(dt.getUTCDate() + delta);
-    return dt.toISOString().slice(0, 10);
-  };
-  let streak = 0;
-  let cursor = activityDays.has(today) ? today : shiftDay(today, -1);
-  while (activityDays.has(cursor)) {
-    streak += 1;
-    cursor = shiftDay(cursor, -1);
-  }
-  const activeDays12w = activityDays.size;
-
-  // Readiness: labeled estimate — accuracy (50%) + consistency (30%) +
-  // practice volume (20%). null until the student has real attempts.
-  const answeredTotal = (summary?.correct ?? 0) + (summary?.wrong ?? 0);
-  const readiness = hasData
-    ? Math.min(
-        100,
-        Math.round(
-          0.5 * (summary?.avg_accuracy ?? 0) +
-            0.3 * Math.min(100, (activeDays12w / 60) * 100) +
-            0.2 * Math.min(100, answeredTotal / 10),
-        ),
-      )
-    : null;
   const enrolledTitles = activeEnrolledCourses.map((c) => c.title_bn);
+  // Key the provider by the complete fetched snapshot: a server refresh after
+  // a successful write, or a course/date/assignment change, must rehydrate it
+  // without a setState-in-effect loop in the client provider.
+  const routineProviderKey = JSON.stringify([
+    today,
+    routineCourseIds,
+    routineSourceAvailable,
+    routineProgressAvailable,
+    todayRoutineTasks,
+  ]);
 
   return (
     <div className="w-full">
       {adminSeatOpen ? <FirstAdminBanner /> : null}
 
-      <HeroSection
-        nameBn={names.bn}
-        summary={summary}
-        hasData={hasData}
-        todayStudy={todayStudy}
-        liveExam={liveExam}
-        todayExam={todayExam}
-        enrolledTitles={enrolledTitles}
-        goals={dailyGoals}
-      />
+      <TodayRoutineProgressProvider
+        key={routineProviderKey}
+        initialTasks={todayRoutineTasks}
+        sourceAvailable={routineSourceAvailable}
+        progressAvailable={routineProgressAvailable}
+      >
+        <HeroSection
+          nameBn={names.bn}
+          liveExam={liveExam}
+          todayExam={todayExam}
+          enrolledTitles={enrolledTitles}
+        />
 
-      <CourseContextBar
-        enrolledCourses={activeEnrolledCourses}
-        selectedId={targetCourseId}
-        defaultId={defaultCourseId}
-      />
+        <CourseContextBar
+          enrolledCourses={activeEnrolledCourses}
+          selectedId={targetCourseId}
+          defaultId={defaultCourseId}
+        />
 
-      <ResumeBanner attempts={openAttempts as unknown as ResumeAttempt[]} courseById={courseById} now={now} />
-      <LiveExamsBanner exams={liveExams} />
-      <StatsGrid summary={summary} streak={streak} activeDays={activeDays12w} readiness={readiness} />
+        <TodayRoutineSection today={today} />
 
-      {/* Row A — সাপ্তাহিক ট্রেন্ড · দক্ষতা donut (আজকের রুটিন হিরোর Daily Goals-এই থাকে — ডুপ্লিকেট নয়) */}
+        {announcement ? <DashboardAnnouncementCard announcement={announcement} /> : null}
+        <ResumeBanner attempts={openAttempts as unknown as ResumeAttempt[]} courseById={courseById} now={now} />
+        <LiveExamsBanner exams={liveExams} />
+        <StatsGrid summary={summary} />
+      </TodayRoutineProgressProvider>
+
       <div className="mt-5 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-        <WeeklyTrendCard weekly={weekly} hasData={hasData} />
+        <WeeklyTrendCard weekly={weekly} monthly={monthlyTrend} />
         <MasteryCard subjects={subjects} />
       </div>
 
@@ -197,7 +239,7 @@ export default async function DashboardPage({
         <UpcomingExamsCard exams={upcomingExams} />
         <RecentResultsCard results={results} courseById={courseById} />
         <div id="ai-coach" className="scroll-mt-20">
-          <AiCoachCard weakTopics={weakTopics} summary={summary} todayRoutineCount={todayStudy.length} />
+          <AiCoachCard weakTopics={weakTopics} summary={summary} todayRoutineCount={todayRoutineTasks.length} />
         </div>
       </div>
 

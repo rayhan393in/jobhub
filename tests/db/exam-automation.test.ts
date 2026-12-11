@@ -401,7 +401,7 @@ describe("security", () => {
  * routine day's OWN subjects and topics rather than from the whole course.
  */
 describe("creating an exam from a real routine day", () => {
-  it("derives 21:00 Dhaka and scopes the paper to the day's subjects", async () => {
+  it("derives the existing Dhaka entry window and scopes the paper to the day's subjects", async () => {
     // The seeded bank starts unverified; this suite needs real availability, so
     // approve it here exactly as the exam-flow suite does.
     await actAsService(db);
@@ -433,6 +433,21 @@ describe("creating an exam from a real routine day", () => {
       );
     const t1 = await topicOf(subjects[0].id);
     const t2 = await topicOf(subjects[1].id);
+
+    // The seed bank alone cannot fill 100; add verified fixtures in each
+    // subject so this tests a genuinely buildable paper, not a shortfall.
+    await db.query(`insert into public.questions
+      (course_id,subject_id,topic_id,statement,option_a,option_b,option_c,option_d,
+       correct_option,status,is_verified,verified_by,fingerprint)
+      select $1,$2,$3,'Automation fixture question ' || i,'A','B','C','D',0,
+             'approved',true,$4,'automation-main-' || i from generate_series(1,80) i`,
+      [courseId, subjects[0].id, t1, ADMIN]);
+    await db.query(`insert into public.questions
+      (course_id,subject_id,topic_id,statement,option_a,option_b,option_c,option_d,
+       correct_option,status,is_verified,verified_by,fingerprint)
+      select $1,$2,$3,'Automation fixture second question ' || i,'A','B','C','D',0,
+             'approved',true,$4,'automation-second-' || i from generate_series(1,30) i`,
+      [courseId, subjects[1].id, t2, ADMIN]);
 
     // Two blocks, exactly how a plan day is stored.
     await db.query(
@@ -473,9 +488,9 @@ describe("creating an exam from a real routine day", () => {
     );
     expect(created).toHaveLength(1);
 
-    // 21:00 Asia/Dhaka (+06:00) on the routine date, one hour long.
-    expect(new Date(created[0].starts_at).toISOString()).toBe("2027-04-10T15:00:00.000Z");
-    expect(new Date(created[0].ends_at).toISOString()).toBe("2027-04-10T16:00:00.000Z");
+    // Existing legacy window: 17:00–21:30 Asia/Dhaka (+06:00).
+    expect(new Date(created[0].starts_at).toISOString()).toBe("2027-04-10T11:00:00.000Z");
+    expect(new Date(created[0].ends_at).toISOString()).toBe("2027-04-10T15:30:00.000Z");
     expect(new Date(created[0].result_release_at).getTime())
       .toBeGreaterThan(new Date(created[0].ends_at).getTime());
 
@@ -668,5 +683,33 @@ describe("composition never promises the same question twice", () => {
       [courseId],
     );
     expect(picked).toBe(20);
+  });
+});
+
+describe("automation action linkage", () => {
+  it("rejects an unrelated schedule for an unlinked log without changing either", async () => {
+    await actAsService(db);
+    const examId = await makeExam({ status: "draft", day: "2030-03-02", startsAt: "2030-03-02T21:00:00+06:00", endsAt: "2030-03-02T22:00:00+06:00" });
+    const logId = await scalar<string>(db, `insert into public.exam_sync_logs
+      (course_id,plan_id,routine_date,change_type,status) values ($1,$2,'2030-03-01','day_deleted','detected') returning id`, [courseId,planId]);
+    await actAs(db, ADMIN);
+    await expect(db.query(`select public.jh_apply_exam_sync($1::jsonb,$2)`,
+      [JSON.stringify([{ kind: "cancel_exam", logId, scheduleId: examId }]),ADMIN])).rejects.toThrow(/not linked/i);
+    await actAsService(db);
+    expect(await scalar<string>(db, `select status from public.exam_schedules where id=$1`, [examId])).toBe("draft");
+    expect(await scalar<string>(db, `select status from public.exam_sync_logs where id=$1`, [logId])).toBe("detected");
+  });
+
+  it("allows the planner's same-plan same-day link and records the authenticated actor", async () => {
+    await actAsService(db);
+    const examId = await makeExam({ status: "draft", day: "2030-04-01", startsAt: "2030-04-01T21:00:00+06:00", endsAt: "2030-04-01T22:00:00+06:00" });
+    const logId = await scalar<string>(db, `insert into public.exam_sync_logs
+      (course_id,plan_id,routine_date,change_type,status) values ($1,$2,'2030-04-01','day_deleted','detected') returning id`, [courseId,planId]);
+    await actAs(db, ADMIN);
+    await db.query(`select public.jh_apply_exam_sync($1::jsonb,null)`,
+      [JSON.stringify([{ kind: "cancel_exam", logId, scheduleId: examId }])]);
+    await actAsService(db);
+    expect(await scalar<string>(db, `select approved_by from public.exam_sync_logs where id=$1`, [logId])).toBe(ADMIN);
+    expect(await scalar<string>(db, `select status from public.exam_schedules where id=$1`, [examId])).toBe("cancelled");
   });
 });

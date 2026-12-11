@@ -32,12 +32,12 @@ export default async function ScheduleDetailPage({ params }: { params: Promise<{
   if (!data) notFound();
   const schedule = data as ExamSchedule & { course?: { title_bn: string; title_en: string } };
 
-  const { data: attempt } = await supabase
-    .from("exam_attempts")
-    .select("id, status")
-    .eq("schedule_id", scheduleId)
-    .eq("user_id", user.id)
-    .maybeSingle();
+  const attemptLookup = await supabase.rpc("jh_own_schedule_attempts", { p_schedule_ids: [scheduleId] });
+  const legacyAttempt = attemptLookup.error
+    ? await supabase.from("exam_attempts").select("id, status, deadline_at")
+        .eq("schedule_id", scheduleId).eq("user_id", user.id).maybeSingle()
+    : null;
+  const attempt = attemptLookup.error ? legacyAttempt?.data : attemptLookup.data?.[0];
 
   const now = Date.now();
   const start = new Date(schedule.starts_at).getTime();
