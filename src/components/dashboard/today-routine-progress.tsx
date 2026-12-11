@@ -99,14 +99,14 @@ export function TodayRoutineHeroProgress() {
       : "সংরক্ষিত অগ্রগতি লোড করা যায়নি";
   if (!sourceAvailable || summary.total === 0) {
     return (
-      <div className="flex min-h-28 w-full items-center gap-3 rounded-2xl border border-white/20 bg-white/[0.08] p-4 backdrop-blur-sm xl:w-64 xl:flex-none 2xl:w-[18rem]">
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-violet-100">
+      <div className="flex min-h-28 w-full items-center gap-3 rounded-[1.4rem] border border-white/15 bg-gradient-to-br from-white/[0.14] via-white/[0.08] to-white/[0.04] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl xl:min-h-full xl:flex-col xl:justify-center xl:gap-4 xl:px-5 xl:py-6 xl:text-center">
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-amber-200/15 text-amber-100 ring-1 ring-white/10 shadow-inner xl:size-14">
           <CalendarDays className="size-5" aria-hidden />
         </span>
-        <div className="min-w-0">
+        <div className="min-w-0 xl:w-full">
           <p className="text-[0.75rem] font-bold text-white">আজকের রুটিন</p>
-          <p className="mt-1 break-words text-[0.875rem] font-bold leading-snug text-violet-100">{message}</p>
-          <Link href="/routines" className="mt-1 inline-flex text-[0.6875rem] font-semibold text-white underline-offset-2 hover:underline">
+          <p className="mt-1 break-words text-[0.875rem] font-bold leading-snug text-violet-100 xl:text-balance">{message}</p>
+          <Link href="/routines" className="mt-2 inline-flex min-h-8 items-center rounded-full border border-white/15 bg-white/[0.08] px-3 text-[0.6875rem] font-bold text-white underline-offset-2 transition hover:bg-white/[0.16] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200">
             রুটিন দেখুন →
           </Link>
         </div>
@@ -116,14 +116,14 @@ export function TodayRoutineHeroProgress() {
 
   if (!progressAvailable || summary.done === null || summary.percentage === null) {
     return (
-      <div className="flex min-h-28 w-full items-center gap-3 rounded-2xl border border-white/20 bg-white/[0.08] p-4 backdrop-blur-sm xl:w-64 xl:flex-none 2xl:w-[18rem]">
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-violet-100">
+      <div className="flex min-h-28 w-full items-center gap-3 rounded-[1.4rem] border border-white/15 bg-gradient-to-br from-white/[0.14] via-white/[0.08] to-white/[0.04] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl xl:min-h-full xl:flex-col xl:justify-center xl:gap-4 xl:px-5 xl:py-6 xl:text-center">
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-amber-200/15 text-amber-100 ring-1 ring-white/10 shadow-inner xl:size-14">
           <CalendarDays className="size-5" aria-hidden />
         </span>
-        <div className="min-w-0">
+        <div className="min-w-0 xl:w-full">
           <p className="text-[0.75rem] font-bold text-white">আজকের রুটিন</p>
-          <p className="mt-1 break-words text-[0.875rem] font-bold leading-snug text-violet-100">{message}</p>
-          <p className="mt-0.5 text-[0.6875rem] text-violet-200">{formatNumber(summary.total)}টি নির্ধারিত ইউনিট</p>
+          <p className="mt-1 break-words text-[0.875rem] font-bold leading-snug text-violet-100 xl:text-balance">{message}</p>
+          <p className="mt-1 text-[0.6875rem] text-violet-200">{formatNumber(summary.total)}টি নির্ধারিত ইউনিট</p>
         </div>
       </div>
     );
@@ -132,35 +132,35 @@ export function TodayRoutineHeroProgress() {
   const percentage = summary.percentage;
   const done = summary.done;
   return (
-    <div className="flex w-full items-center gap-3 rounded-2xl border border-white/20 bg-white/[0.08] p-3 backdrop-blur-sm xl:w-auto">
+    <div className="relative flex w-full items-center gap-3 rounded-[1.4rem] border border-white/15 bg-gradient-to-br from-white/[0.15] via-white/[0.08] to-white/[0.045] p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_18px_38px_-24px_rgba(0,0,0,0.8)] backdrop-blur-xl xl:min-h-full xl:flex-col xl:justify-center xl:gap-4 xl:p-5">
       <div
-        className="relative flex size-24 shrink-0 items-center justify-center rounded-full sm:size-28"
+        className="relative flex size-24 shrink-0 items-center justify-center rounded-full p-[4px] shadow-[0_0_28px_-12px_rgba(134,239,172,0.8)] sm:size-28"
         style={{
-          background: `conic-gradient(#4ade80 ${percentage * 3.6}deg, rgba(255,255,255,0.16) 0deg)`,
+          background: `conic-gradient(#86efac ${percentage * 3.6}deg, rgba(255,255,255,0.16) 0deg)`,
         }}
         role="img"
         aria-label={`আজকের নির্ধারিত রুটিনের ${formatNumber(percentage)} শতাংশ সম্পন্ন`}
       >
-        <div className="absolute inset-[10%] flex flex-col items-center justify-center rounded-full bg-[#312370]">
+        <div className="absolute inset-[7%] flex flex-col items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-[#281c61] to-[#352875] shadow-[inset_0_2px_8px_rgba(0,0,0,0.25)]">
           <span className="text-[1.5rem] font-extrabold tabular-nums leading-none text-white">
             {formatNumber(percentage)}%
           </span>
           <span className="mt-1 text-[0.5625rem] font-semibold text-violet-200">আজকের অগ্রগতি</span>
         </div>
       </div>
-      <div className="min-w-0 flex-1 xl:w-36 xl:flex-none">
-        <p className="flex items-center gap-1.5 text-[0.8125rem] font-bold text-white">
+      <div className="min-w-0 flex-1 xl:w-full xl:flex-none xl:text-center">
+        <p className="flex items-center gap-1.5 text-[0.8125rem] font-bold text-white xl:justify-center">
           <CalendarCheck2 className="size-4 shrink-0 text-emerald-300" aria-hidden />
           নির্ধারিত ইউনিট
         </p>
         <p className="mt-1 text-[0.75rem] font-semibold text-violet-100">
           {formatNumber(done)} / {formatNumber(summary.total)} সম্পন্ন
         </p>
-        <Link href="#today-routine" className="mt-2 inline-flex text-[0.6875rem] font-bold text-white underline-offset-2 hover:underline">
+        <Link href="#today-routine" className="mt-2 inline-flex min-h-8 items-center rounded-full border border-white/15 bg-white/[0.08] px-3 text-[0.6875rem] font-bold text-white underline-offset-2 transition hover:bg-white/[0.16] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200">
           রুটিনে যান →
         </Link>
       </div>
-      {done === summary.total ? <CheckCircle2 className="hidden size-5 shrink-0 text-emerald-300 sm:block" aria-hidden /> : null}
+      {done === summary.total ? <CheckCircle2 className="absolute right-3 top-3 hidden size-5 shrink-0 text-emerald-300 sm:block xl:right-4 xl:top-4" aria-hidden /> : null}
     </div>
   );
 }
