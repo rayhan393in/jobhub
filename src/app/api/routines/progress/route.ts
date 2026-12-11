@@ -28,6 +28,7 @@ const schema = z.object({
   subjectId: z.string().uuid().nullable().optional(),
   topicId: z.string().uuid().nullable().optional(),
   subtopicId: z.string().uuid().nullable().optional(),
+  assignmentId: z.string().uuid().optional(),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   status: z.enum(["pending", "in_progress", "done", "skipped"]),
   completion: z.number().int().min(0).max(100).optional(),
@@ -56,6 +57,49 @@ export async function POST(request: Request) {
   const supabase = await getServerClient();
   if (!supabase) return NextResponse.json({ error: "সার্ভার কনফিগারেশন নেই।" }, { status: 500 });
 
+  // Dashboard unit ticks carry the exact assignment row so callers cannot
+  // mark a different course/day/taxonomy unit through this UI action.
+  if (body.assignmentId) {
+    if (!body.routineId || !body.subjectId || !body.topicId) {
+      return NextResponse.json({ error: "অ্যাসাইনমেন্টের সম্পূর্ণ বিষয় নির্বাচন করুন।" }, { status: 422 });
+    }
+    const { data: assignment, error: assignmentError } = await supabase
+      .from("study_plan_assignments")
+      .select("id, course_id, subject_id, topic_id, subtopic_id, routine_id, first_study_date")
+      .eq("id", body.assignmentId)
+      .eq("course_id", body.courseId)
+      .eq("first_study_date", body.date)
+      .maybeSingle();
+    if (assignmentError) {
+      return NextResponse.json({ error: `অ্যাসাইনমেন্ট যাচাই করা যায়নি: ${assignmentError.message}` }, { status: 500 });
+    }
+    if (
+      !assignment ||
+      assignment.routine_id !== body.routineId ||
+      assignment.subject_id !== body.subjectId ||
+      assignment.topic_id !== body.topicId ||
+      assignment.subtopic_id !== (body.subtopicId ?? null)
+    ) {
+      return NextResponse.json({ error: "এই দিনের নির্ধারিত ইউনিটটি পাওয়া যায়নি।" }, { status: 422 });
+    }
+    const { data: routine, error: routineError } = await supabase
+      .from("routines")
+      .select("id, course_id, routine_date, status")
+      .eq("id", body.routineId)
+      .maybeSingle();
+    if (routineError) {
+      return NextResponse.json({ error: `রুটিন যাচাই করা যায়নি: ${routineError.message}` }, { status: 500 });
+    }
+    if (
+      !routine ||
+      routine.course_id !== body.courseId ||
+      routine.routine_date !== body.date ||
+      routine.status !== "published"
+    ) {
+      return NextResponse.json({ error: "এই রুটিনটি আর সক্রিয় নেই।" }, { status: 422 });
+    }
+  }
+
   // A personal plan slot must belong to the caller. RLS enforces this too, but
   // checking here produces a clear error instead of a silent zero-row update.
   if (body.planId) {
@@ -64,7 +108,7 @@ export async function POST(request: Request) {
       .select("id, user_id, course_id")
       .eq("id", body.planId)
       .maybeSingle();
-    if (!plan || plan.user_id !== user.id) {
+    if (!plan || plan.user_id !== user.id || plan.course_id !== body.courseId) {
       return NextResponse.json({ error: "এই প্ল্যানটি আপনার নয়।" }, { status: 403 });
     }
   }

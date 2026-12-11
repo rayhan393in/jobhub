@@ -167,12 +167,13 @@ export async function listPublishedSchedules(options?: {
 
 export async function listRoutines(options?: {
   courseId?: string;
+  courseIds?: string[];
   fromDate?: string;
   toDate?: string;
   limit?: number;
 }): Promise<Routine[]> {
   const supabase = await getServerClient();
-  if (!supabase) return [];
+  if (!supabase || (options?.courseIds && options.courseIds.length === 0)) return [];
   let query = supabase
     .from("routines")
     .select(
@@ -183,6 +184,7 @@ export async function listRoutines(options?: {
     .order("slot_label", { ascending: true, nullsFirst: false })
     .limit(options?.limit ?? 60);
   if (options?.courseId) query = query.eq("course_id", options.courseId);
+  if (options?.courseIds) query = query.in("course_id", options.courseIds);
   if (options?.fromDate) query = query.gte("routine_date", options.fromDate);
   if (options?.toDate) query = query.lte("routine_date", options.toDate);
   const { data, error } = await query;
@@ -220,6 +222,211 @@ export async function listRoutines(options?: {
       .map((id) => subtopicNames.get(id))
       .filter(Boolean) ?? []) as string[],
   })) as unknown as Routine[];
+}
+
+export type StudyPlanAssignmentDayRow = {
+  id: string;
+  course_id: string;
+  subject_id: string;
+  topic_id: string;
+  subtopic_id: string | null;
+  routine_id: string | null;
+  first_study_date: string;
+  minutes: number;
+  objective_bn: string | null;
+  subject_title_bn: string | null;
+  subject_sort_order: number;
+  topic_title_bn: string | null;
+  topic_sort_order: number;
+  subtopic_title_bn: string | null;
+  subtopic_sort_order: number | null;
+};
+
+function embeddedSortOrder(value: unknown): number | null {
+  const row = Array.isArray(value) ? value[0] : value;
+  if (!row || typeof row !== "object" || !("sort_order" in row)) return null;
+  const order = Number((row as { sort_order: unknown }).sort_order);
+  return Number.isFinite(order) ? order : null;
+}
+
+/**
+ * First-study units assigned to one Dhaka-local day. The day filter is applied
+ * to `first_study_date` (not the creation date or a rolling progress window),
+ * so a historical day's tasks can never inflate today's denominator.
+ */
+export async function listStudyPlanAssignmentsForDay(
+  courseIds: string[],
+  dateKey: string,
+): Promise<StudyPlanAssignmentDayRow[] | null> {
+  const supabase = await getServerClient();
+  if (!supabase) return null;
+  if (courseIds.length === 0) return [];
+
+  const pageSize = 1000;
+  const output: StudyPlanAssignmentDayRow[] = [];
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await supabase
+      .from("study_plan_assignments")
+      .select(
+        "id, course_id, subject_id, topic_id, subtopic_id, routine_id, first_study_date, minutes, objective_bn, subject:subjects(title_bn,sort_order), topic:topics(title_bn,sort_order), subtopic:subtopics(title_bn,sort_order)",
+      )
+      .in("course_id", courseIds)
+      .eq("first_study_date", dateKey)
+      .not("routine_id", "is", null)
+      .order("course_id")
+      .order("subject_id")
+      .order("topic_id")
+      .order("subtopic_id", { ascending: true, nullsFirst: true })
+      .order("id")
+      .range(from, from + pageSize - 1);
+    if (error) {
+      logDbError("study-plan-assignments-day", error);
+      return null;
+    }
+
+    const page = (data ?? []) as unknown as Array<Record<string, unknown>>;
+    for (const row of page) {
+      output.push({
+        id: String(row.id),
+        course_id: String(row.course_id),
+        subject_id: String(row.subject_id),
+        topic_id: String(row.topic_id),
+        subtopic_id: typeof row.subtopic_id === "string" ? row.subtopic_id : null,
+        routine_id: typeof row.routine_id === "string" ? row.routine_id : null,
+        first_study_date: String(row.first_study_date),
+        minutes: Number(row.minutes) || 0,
+        objective_bn: typeof row.objective_bn === "string" ? row.objective_bn : null,
+        subject_title_bn: flattenEmbeddedTitle(row.subject),
+        subject_sort_order: embeddedSortOrder(row.subject) ?? Number.MAX_SAFE_INTEGER,
+        topic_title_bn: flattenEmbeddedTitle(row.topic),
+        topic_sort_order: embeddedSortOrder(row.topic) ?? Number.MAX_SAFE_INTEGER,
+        subtopic_title_bn: flattenEmbeddedTitle(row.subtopic),
+        subtopic_sort_order: embeddedSortOrder(row.subtopic),
+      });
+    }
+    if (page.length < pageSize) break;
+  }
+  return output;
+}
+
+export type RoutineProgressRecord = {
+  course_id: string;
+  subject_id: string | null;
+  topic_id: string | null;
+  subtopic_id: string | null;
+  status: string;
+};
+
+/** Saved per-unit progress for exactly the requested course set and day. */
+export async function listMyAssignedRoutineProgress(
+  userId: string,
+  dateKey: string,
+  courseIds: string[],
+): Promise<RoutineProgressRecord[] | null> {
+  const supabase = await getServerClient();
+  if (!supabase) return null;
+  if (courseIds.length === 0) return [];
+
+  const pageSize = 1000;
+  const output: RoutineProgressRecord[] = [];
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await supabase
+      .from("routine_progress")
+      .select("course_id, subject_id, topic_id, subtopic_id, status")
+      .eq("user_id", userId)
+      .eq("progress_date", dateKey)
+      .in("course_id", courseIds)
+      .order("course_id")
+      .order("subject_id")
+      .order("topic_id")
+      .order("subtopic_id", { ascending: true, nullsFirst: true })
+      .range(from, from + pageSize - 1);
+    if (error) {
+      logDbError("assigned-routine-progress", error);
+      return null;
+    }
+    const page = (data ?? []) as unknown as RoutineProgressRecord[];
+    output.push(...page);
+    if (page.length < pageSize) break;
+  }
+  return output;
+}
+
+export type StudentTrendDay = { date: string; score: number; attempts: number };
+
+function shiftDhakaDate(key: string, days: number): string {
+  const [year, month, day] = key.split("-").map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+function dhakaMidnightUtc(dateKey: string): string {
+  const [year, month, day] = dateKey.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day) - 6 * 60 * 60 * 1000).toISOString();
+}
+
+/**
+ * Thirty Dhaka-local days of released, completed attempts. The authenticated
+ * row policy also hides any lifecycle-embargoed live-exam score; empty dates
+ * are represented as zero activity, never interpolated or estimated.
+ */
+export async function listMyMonthlyTrend(
+  userId: string,
+  courseId: string | null,
+  today: string,
+): Promise<StudentTrendDay[]> {
+  const supabase = await getServerClient();
+  if (!supabase) return [];
+
+  const firstDate = shiftDhakaDate(today, -29);
+  const endDate = shiftDhakaDate(today, 1);
+  const pageSize = 1000;
+  const rows: { submitted_at: string | null; score: number | string | null }[] = [];
+  for (let from = 0; ; from += pageSize) {
+    let query = supabase
+      .from("exam_attempts")
+      .select("submitted_at, score")
+      .eq("user_id", userId)
+      .in("status", ["submitted", "expired"])
+      .eq("is_released", true)
+      .not("submitted_at", "is", null)
+      .gte("submitted_at", dhakaMidnightUtc(firstDate))
+      .lt("submitted_at", dhakaMidnightUtc(endDate))
+      .order("submitted_at", { ascending: true })
+      .range(from, from + pageSize - 1);
+    if (courseId) query = query.eq("course_id", courseId);
+    const { data, error } = await query;
+    if (error) {
+      logDbError("monthly-student-trend", error);
+      return [];
+    }
+    const page = (data ?? []) as unknown as { submitted_at: string | null; score: number | string | null }[];
+    rows.push(...page);
+    if (page.length < pageSize) break;
+  }
+
+  const aggregates = new Map<string, { sum: number; attempts: number }>();
+  for (const row of rows) {
+    if (!row.submitted_at) continue;
+    const score = Number(row.score);
+    if (!Number.isFinite(score)) continue;
+    const date = dhakaDateKeyOf(new Date(row.submitted_at));
+    const aggregate = aggregates.get(date) ?? { sum: 0, attempts: 0 };
+    aggregate.sum += score;
+    aggregate.attempts += 1;
+    aggregates.set(date, aggregate);
+  }
+
+  return Array.from({ length: 30 }, (_, index) => {
+    const date = shiftDhakaDate(firstDate, index);
+    const aggregate = aggregates.get(date);
+    return {
+      date,
+      score: aggregate ? Number((aggregate.sum / aggregate.attempts).toFixed(2)) : 0,
+      attempts: aggregate?.attempts ?? 0,
+    };
+  });
 }
 
 export type PlanTopicPair = {
@@ -394,6 +601,52 @@ export async function getStudentAnalytics(courseId?: string | null): Promise<Stu
     return null;
   }
   return data as StudentAnalytics;
+}
+
+export type DashboardAnnouncement = {
+  title_bn: string;
+  body_bn: string;
+  href: string | null;
+  link_label: string | null;
+};
+
+/**
+ * Read the optional admin-authored dashboard announcement. The setting is
+ * absent by default, so the dashboard never invents announcement copy.
+ */
+export async function getDashboardAnnouncement(): Promise<DashboardAnnouncement | null> {
+  if (!hasPrivilegedKey) return null;
+  try {
+    const supabase = getAdminClient();
+    const { data, error } = await supabase
+      .from("system_settings")
+      .select("value")
+      .eq("key", "dashboard_announcement")
+      .maybeSingle();
+    if (error) {
+      logDbError("dashboard-announcement", error);
+      return null;
+    }
+    const value = (data?.value ?? {}) as Record<string, unknown>;
+    const title = typeof value.title_bn === "string" ? value.title_bn.trim() : "";
+    const body = typeof value.body_bn === "string" ? value.body_bn.trim() : "";
+    if (value.enabled !== true || !title || !body) return null;
+
+    const hrefValue = typeof value.href === "string" ? value.href.trim() : "";
+    const href = hrefValue.startsWith("/") && !hrefValue.startsWith("//") && !hrefValue.includes("\\")
+      ? hrefValue
+      : null;
+    const linkLabelValue = typeof value.link_label === "string" ? value.link_label.trim() : "";
+    return {
+      title_bn: title,
+      body_bn: body,
+      href,
+      link_label: href && linkLabelValue ? linkLabelValue : null,
+    };
+  } catch (error) {
+    console.error("[db:dashboard-announcement]", (error as Error).message);
+    return null;
+  }
 }
 
 /**
@@ -598,10 +851,14 @@ export async function getOpenAttempts(userId: string) {
   return data ?? [];
 }
 
-export async function listMyResults(userId: string, limit = 10): Promise<ResultHistoryRow[]> {
+export async function listMyResults(
+  userId: string,
+  limit = 10,
+  courseId?: string | null,
+): Promise<ResultHistoryRow[]> {
   const supabase = await getServerClient();
   if (!supabase) return [];
-  const { data, error } = await supabase
+  let query = supabase
     .from("results")
     .select(
       "id, attempt_id, score, total_marks, accuracy, correct_count, wrong_count, unanswered_count, is_released, course_id, schedule_id, created_at",
@@ -610,6 +867,8 @@ export async function listMyResults(userId: string, limit = 10): Promise<ResultH
     .eq("is_released", true)
     .order("created_at", { ascending: false })
     .limit(limit);
+  if (courseId) query = query.eq("course_id", courseId);
+  const { data, error } = await query;
   logDbError("my-results", error);
   return (data ?? []).map((r) => ({
     attempt_id: r.attempt_id as string,
