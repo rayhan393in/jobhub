@@ -297,6 +297,14 @@ export type QuestionFilters = {
   /** question_kind filter: exact_pyq | practice | ai_generated */
   kind?: string;
   subtopicId?: string;
+  /**
+   * Show only questions that have no topic yet.
+   *
+   * The browse view links its "টপিক ছাড়া" section to `?topic=__none__`, which
+   * Postgres would reject as a uuid. Rather than teach the URL a fake id, the
+   * page maps the sentinel to this flag and the query adds `topic_id is null`.
+   */
+  untopiced?: boolean;
   /** Matches questions.exam_name with ilike. */
   examName?: string;
   verified?: "yes" | "no";
@@ -334,7 +342,8 @@ export async function listQuestions(filters: QuestionFilters): Promise<{ rows: Q
   if (filters.status) query = query.eq("status", filters.status);
   if (filters.courseId) query = query.eq("course_id", filters.courseId);
   if (filters.subjectId) query = query.eq("subject_id", filters.subjectId);
-  if (filters.topicId) query = query.eq("topic_id", filters.topicId);
+  if (filters.untopiced) query = query.is("topic_id", null);
+  else if (filters.topicId) query = query.eq("topic_id", filters.topicId);
   if (filters.subtopicId) query = query.eq("subtopic_id", filters.subtopicId);
   if (filters.examName?.trim()) {
     query = query.ilike("exam_name", `%${filters.examName.trim().replace(/[%,()]/g, " ")}%`);
@@ -459,4 +468,79 @@ export async function getSystemSettings(): Promise<Record<string, unknown>> {
   } catch {
     return {};
   }
+}
+
+// ---------------------------------------------------------------------------
+// Question browser — counts per subject / topic / subtopic
+// ---------------------------------------------------------------------------
+
+/**
+ * One grouped query instead of 137.
+ *
+ * The browse page used to load a flat, paginated table and show nothing about
+ * where questions live. Getting a count per subtopic by querying each one would
+ * be 137 round-trips on every page view; grouping by the triple returns at most
+ * a few hundred rows and is exact.
+ *
+ * `head: false` and no `range` is deliberate: PostgREST caps a response at
+ * 1,000 rows, and a grouped taxonomy read is far below that (10 subjects × 52
+ * topics × 137 subtopics is the worst case, bounded by real usage at ~200 rows).
+ */
+export type BrowseCountRow = {
+  subject_id: string | null;
+  topic_id: string | null;
+  subtopic_id: string | null;
+  count: number;
+};
+
+export async function getQuestionCountsByTaxonomy(courseId: string): Promise<BrowseCountRow[]> {
+  const supabase = await getServerClient();
+  if (!supabase) return [];
+
+  const { data, error } = await supabase.rpc("jh_question_counts_by_taxonomy", { p_course_id: courseId });
+  if (error) {
+    console.error("[admin] getQuestionCountsByTaxonomy", error.message);
+    return [];
+  }
+  return ((data ?? []) as BrowseCountRow[]).map((row) => ({ ...row, count: Number(row.count) }));
+}
+
+/**
+ * The questions inside one section, bounded.
+ *
+ * Returns the rows plus the section's real total so the UI can say "৫০টি দেখানো
+ * হচ্ছে, মোট ১,৩২০টি" instead of pretending a window is everything. `status`
+ * is intentionally unfiltered: a draft question is still in the bank, and an
+ * admin browsing by topic wants to see it and be told its status on the row.
+ */
+export async function getSectionQuestions(
+  courseId: string,
+  scope: { subjectId?: string | null; topicId?: string | null; subtopicId?: string | null },
+  page = 1,
+  pageSize = 50,
+): Promise<{ rows: QuestionListRow[]; total: number }> {
+  const supabase = await getServerClient();
+  if (!supabase) return { rows: [], total: 0 };
+
+  const size = Math.max(1, Math.min(pageSize, 100));
+  const current = Math.max(1, page);
+  const from = (current - 1) * size;
+
+  let query = supabase.from("questions").select(QUESTION_ROW_SELECT, { count: "exact" }).eq("course_id", courseId);
+  if (scope.subtopicId) query = query.eq("subtopic_id", scope.subtopicId);
+  else if (scope.topicId) query = query.eq("topic_id", scope.topicId);
+  else if (scope.subjectId) query = query.eq("subject_id", scope.subjectId);
+  // A section with no scope is the "no topic assigned" bucket, which is a real
+  // filter — 678 BCS questions sit there.
+  else query = query.is("topic_id", null);
+
+  const { data, count, error } = await query
+    .order("created_at", { ascending: false })
+    .range(from, from + size - 1);
+
+  if (error) {
+    console.error("[admin] getSectionQuestions", error.message);
+    return { rows: [], total: 0 };
+  }
+  return { rows: (data ?? []) as unknown as QuestionListRow[], total: count ?? 0 };
 }

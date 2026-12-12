@@ -168,6 +168,20 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /*
+   * Deliberately NOT `scroll-behavior: smooth`.
+   *
+   * A smooth scroll applies to Next's own scroll restoration too, so any soft
+   * navigation that reset the position made the page animate back to the top —
+   * on the question bank that meant clicking a filter, a page number or the
+   * edit button sent the reader gliding upward every single time. Anchored
+   * in-page jumps can opt in with `.jh-smooth-scroll`; the default is instant.
+   */
+  scroll-behavior: auto;
+}
+
+/* Opt-in smooth scrolling for in-page anchors only. */
+.jh-smooth-scroll {
   scroll-behavior: smooth;
 }
 

@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  BookCopy, BookOpenCheck, CheckCircle2, ChartPie, Clock3, Download, Eye,
-  GraduationCap, History, Landmark, Layers, List, Pencil, PenLine, RotateCcw,
-  Search, SlidersHorizontal, Sparkles, TrendingUp, X, XCircle, Zap,
-} from "lucide-react";
+import { BookCopy, BookOpenCheck, ChartPie, CheckCircle2, Clock3, Download, Eye, GraduationCap, History, Landmark, Layers, List, ListTree, Pencil, PenLine, RotateCcw, Search, SlidersHorizontal, Sparkles, TrendingUp, X, XCircle, Zap } from "lucide-react";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/field";
 import {
@@ -93,7 +89,12 @@ export default async function QuestionBankPage({
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const courseParam = params.course && UUID.test(params.course) ? params.course : undefined;
   const subjectParam = params.subject && UUID.test(params.subject) ? params.subject : undefined;
-  const topicParam = params.topic && UUID.test(params.topic) ? params.topic : undefined;
+  // `__none__` comes from the browse view's "টপিক ছাড়া" section: it is not an
+  // id, it means "every question that still has no topic". Translate it into a
+  // flag instead of letting the uuid guard drop the filter on the floor.
+  const untopicedParam = params.topic === "__none__";
+  const topicParam =
+    !untopicedParam && params.topic && UUID.test(params.topic) ? params.topic : undefined;
   const viewParam = params.view && UUID.test(params.view) ? params.view : undefined;
   const subtopicParam = params.subtopic && UUID.test(params.subtopic) ? params.subtopic : undefined;
   const kindParam =
@@ -106,6 +107,7 @@ export default async function QuestionBankPage({
     courseId: courseParam,
     subjectId: subjectParam,
     topicId: topicParam,
+    untopiced: untopicedParam,
     difficulty: params.difficulty,
     sourceType: params.source,
     kind: kindParam,
@@ -276,7 +278,7 @@ export default async function QuestionBankPage({
     <div
       className={cn(
         "mx-auto w-full max-w-7xl",
-        viewQuestion && "xl:grid xl:max-w-[100rem] xl:grid-cols-[minmax(0,1fr)_21rem] xl:items-start xl:gap-4",
+        viewQuestion && "xl:grid xl:max-w-[100rem] xl:grid-cols-[minmax(0,1fr)_18rem] xl:items-start xl:gap-4",
       )}
     >
       {/* ===================== Detail side panel ===================== */}
@@ -304,6 +306,16 @@ export default async function QuestionBankPage({
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-2">
+            {/* The tree view is where the same bank is read section by section;
+                it keeps the current course so the two views stay in sync. */}
+            <Link
+              href={`/admin/questions/browse${courseParam ? `?course=${courseParam}` : ""}`}
+              scroll={false}
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[var(--brand)]/35 bg-[var(--brand-soft)] px-3.5 text-[0.75rem] font-semibold text-[var(--brand)] transition hover:border-[var(--brand)]"
+            >
+              <ListTree className="size-3.5" aria-hidden />
+              সেকশন ভিউ
+            </Link>
             <NewQuestionDialog courses={courses.map((c) => ({ id: c.id, title_bn: c.title_bn }))} />
             <Link
               href="/admin/bulk"
@@ -479,6 +491,7 @@ export default async function QuestionBankPage({
         <div className="mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="কোর্স ফিল্টার">
           <span className="text-[0.6875rem] font-semibold text-[var(--text-subtle)]">কোর্স নির্বাচন:</span>
           <Link
+                          scroll={false}
             href={hrefWith({ course: undefined, subject: undefined, topic: undefined, page: undefined })}
             className={cn(
               "inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-[0.75rem] font-semibold transition",
@@ -492,6 +505,7 @@ export default async function QuestionBankPage({
           </Link>
           {courses.map((course) => (
             <Link
+                          scroll={false}
               key={course.id}
               href={hrefWith({ course: course.id, subject: undefined, topic: undefined, page: undefined })}
               className={cn(
@@ -513,6 +527,7 @@ export default async function QuestionBankPage({
             const Icon = tab.icon;
             return (
               <Link
+                          scroll={false}
                 key={tab.key}
                 href={tab.href}
                 role="tab"
@@ -552,6 +567,7 @@ export default async function QuestionBankPage({
             </p>
             {query.toString() ? (
               <Link
+                          scroll={false}
                 href="/admin/questions"
                 className="inline-flex items-center gap-1 text-[0.6875rem] font-semibold text-[var(--text-subtle)] hover:text-[var(--brand)]"
               >
@@ -671,6 +687,7 @@ export default async function QuestionBankPage({
           </div>
           <div className="flex items-center justify-end gap-2 border-t border-[var(--border)] bg-[var(--surface-muted)]/60 px-4 py-3">
             <Link
+                          scroll={false}
               href="/admin/questions"
               className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 text-[0.75rem] font-semibold text-[var(--text-muted)]"
             >
@@ -825,6 +842,7 @@ export default async function QuestionBankPage({
                             <Eye className="size-3.5" aria-hidden />
                           </Link>
                           <Link
+                          scroll={false}
                             href={`/admin/questions/${question.id}`}
                             className="rounded-lg p-1.5 text-[var(--text-subtle)] transition hover:bg-[var(--brand-soft)] hover:text-[var(--brand)]"
                             aria-label="প্রশ্ন সম্পাদনা"
@@ -848,6 +866,7 @@ export default async function QuestionBankPage({
                 <div className="flex items-center gap-1" role="group" aria-label="প্রতি পৃষ্ঠায় প্রশ্ন">
                   {PAGE_SIZES.map((size) => (
                     <Link
+                          scroll={false}
                       key={size}
                       href={hrefWith({ ps: size === 20 ? undefined : String(size), page: undefined })}
                       className={cn(
@@ -867,6 +886,7 @@ export default async function QuestionBankPage({
                 <nav className="flex items-center gap-1" aria-label="Pagination">
                   {page > 1 ? (
                     <Link
+                          scroll={false}
                       href={hrefWith({ page: String(page - 1) })}
                       className="flex size-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[0.75rem] font-semibold text-[var(--text-muted)] hover:border-[var(--brand)]/40 hover:text-[var(--brand)]"
                       aria-label="আগের পৃষ্ঠা"
@@ -879,6 +899,7 @@ export default async function QuestionBankPage({
                       <span key={`gap-${i}`} className="px-1 text-[0.75rem] text-[var(--text-subtle)]">…</span>
                     ) : (
                       <Link
+                          scroll={false}
                         key={item}
                         href={hrefWith({ page: item === 1 ? undefined : String(item) })}
                         aria-current={item === page ? "page" : undefined}
@@ -895,6 +916,7 @@ export default async function QuestionBankPage({
                   )}
                   {page < pages ? (
                     <Link
+                          scroll={false}
                       href={hrefWith({ page: String(page + 1) })}
                       className="flex size-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[0.75rem] font-semibold text-[var(--text-muted)] hover:border-[var(--brand)]/40 hover:text-[var(--brand)]"
                       aria-label="পরের পৃষ্ঠা"
@@ -1068,6 +1090,7 @@ function QuestionDetailPanel({
 
         <div className="mt-4 flex items-center gap-2">
           <Link
+                          scroll={false}
             href={`/admin/questions/${question.id}`}
             className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--brand)] text-[0.75rem] font-bold text-white shadow-[0_6px_16px_-6px_rgba(124,58,237,0.6)] transition hover:brightness-110"
           >

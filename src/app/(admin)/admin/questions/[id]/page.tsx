@@ -35,7 +35,7 @@ export default async function QuestionDetailPage({ params }: { params: Promise<{
   if (!question) notFound();
 
   return (
-    <div className="mx-auto w-full max-w-4xl">
+    <div className="mx-auto w-full max-w-6xl">
       <AdminPageHeader
         back={{ href: "/admin/questions", label: "প্রশ্নব্যাংক" }}
         eyebrow="প্রশ্ন সম্পাদনা"

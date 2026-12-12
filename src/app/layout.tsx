@@ -5,6 +5,7 @@ import "@fontsource-variable/noto-sans-bengali";
 import "./globals.css";
 import { ToastProvider } from "@/components/ui/toast";
 import { themeScript } from "@/components/ui/theme-toggle";
+import { KeepScroll } from "@/components/ui/keep-scroll";
 
 export const metadata: Metadata = {
   title: {
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           মূল কন্টেন্টে যান
         </a>
+        <KeepScroll />
         <ToastProvider>{children}</ToastProvider>
       </body>
     </html>
