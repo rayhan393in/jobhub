@@ -460,8 +460,8 @@ export default async function QuestionBrowserPage({
 /**
  * Page links for an opened section.
  *
- * Plain links with `scroll={false}` — no client state, so the browser'sBack
- * button steps through pages the way a reader expects, and the page never
+ * Plain links with `scroll={false}` — no client state, so the browser's
+ * back button steps through pages the way a reader expects, and the page never
  * jumps to the top when one is opened.
  */
 function Pager({
