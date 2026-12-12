@@ -17,8 +17,11 @@ import * as React from "react";
  * jump back. This component makes it structural:
  *
  *   - it records `window.scrollY` on scroll (throttled by rAF);
- *   - it re-applies that position after the route settles, once, per
- *     pathname+search transition;
+ *   - when only the query string changes (a filter, a page number, an opened
+ *     section — all of which keep the same pathname) it re-applies that
+ *     position after the route settles;
+ *   - when the pathname changes it does nothing, so moving to a genuinely
+ *     different page still starts at the top, as readers expect;
  *   - it never overrides a position the browser itself restores for a
  *     back/forward navigation (that is a user intent, not a jump).
  *
@@ -27,7 +30,7 @@ import * as React from "react";
 export function KeepScroll() {
   const position = React.useRef(0);
   const pending = React.useRef(false);
-  const lastKey = React.useRef<string>("");
+  const lastPath = React.useRef<string>("");
 
   React.useEffect(() => {
     let frame = 0;
@@ -58,11 +61,14 @@ export function KeepScroll() {
   React.useEffect(() => {
     // Runs after every soft navigation. `location` is read at effect time, so
     // this is the settled URL, not the one being left.
-    const key = `${window.location.pathname}${window.location.search}`;
-    if (key === lastKey.current) return;
-    const first = lastKey.current === "";
-    lastKey.current = key;
+    const path = window.location.pathname;
+    const samePage = lastPath.current === path;
+    const first = lastPath.current === "";
+    lastPath.current = path;
 
+    // A different page is a different reading context: leave the default
+    // "start at the top" alone.
+    if (!samePage) return;
     // Do not fight an explicit anchor navigation (`#main`, `#section`).
     if (window.location.hash) return;
     // The very first paint has nothing meaningful to restore.
@@ -79,6 +85,7 @@ export function KeepScroll() {
       window.requestAnimationFrame(() => {
         if (!pending.current) return;
         window.scrollTo({ top: target, behavior: "auto" });
+        position.current = target;
         pending.current = false;
       });
     });
