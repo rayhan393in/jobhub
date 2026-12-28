@@ -8,6 +8,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { formatNumber } from "@/lib/format";
+import { LIVE_EXAM_OPENS_AT, LIVE_EXAM_RESULT_DELAY_MINUTES } from "@/lib/exams/window";
 
 type Course = { id: string; title_bn: string };
 type Subject = { id: string; title_bn: string };
@@ -98,8 +99,8 @@ export function DailyExamPanel({ courses, today }: { courses: Course[]; today: s
   const router = useRouter();
   const [courseId, setCourseId] = React.useState(courses[0]?.id ?? "");
   const [date, setDate] = React.useState(today);
-  const [startTime, setStartTime] = React.useState("21:00");
-  const [resultDelay, setResultDelay] = React.useState(30);
+  const [startTime, setStartTime] = React.useState(LIVE_EXAM_OPENS_AT);
+  const [resultDelay, setResultDelay] = React.useState(LIVE_EXAM_RESULT_DELAY_MINUTES);
 
   const [preview, setPreview] = React.useState<Preview | null>(null);
   const [busy, setBusy] = React.useState<string | null>(null);

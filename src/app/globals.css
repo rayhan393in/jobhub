@@ -507,6 +507,18 @@ input[type="number"] {
     break-inside: avoid;
   }
 
+  /* The answer sheet prints as a real marking sheet: gradients and tinted
+   * hero panels waste ink and hide the handwritten tick a teacher adds. */
+  .jh-hero-field,
+  .jh-exam-bg {
+    background: #ffffff !important;
+  }
+
+  #exam-answer-sheet ol > li {
+    border-color: #dddddd !important;
+    background: #ffffff !important;
+  }
+
   tr,
   li {
     break-inside: avoid;

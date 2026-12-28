@@ -4,6 +4,7 @@ import { getAdminClient } from "@/lib/supabase/admin";
 import { requireApiPermissionSameOrigin, requireApiPermission } from "@/lib/api";
 import { configIssues, dhakaInstant, parseTimeOfDay } from "@/lib/exams/status";
 import { writeAudit } from "@/lib/audit";
+import { LIVE_EXAM_OPENS_AT } from "@/lib/exams/window";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -26,7 +27,7 @@ const base = {
   durationMinutes: z.coerce.number().int().min(1).max(240).default(60),
   totalMarks: z.coerce.number().positive().max(1000).default(100),
   negativeMarks: z.coerce.number().min(0).max(10).default(0.25),
-  defaultStartTime: z.string().regex(/^\d{2}:\d{2}$/).default("21:00"),
+  defaultStartTime: z.string().regex(/^\d{2}:\d{2}$/).default(LIVE_EXAM_OPENS_AT),
   isActive: z.boolean().default(true),
 };
 

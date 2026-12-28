@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getServerClient } from "@/lib/supabase/server";
 import { fromDbError, assertSameOrigin, requireApiPermission } from "@/lib/api";
 import { writeAudit } from "@/lib/audit";
+import { reviewSchema } from "@/lib/taxonomy-review";
 
 export const dynamic = "force-dynamic";
 
@@ -384,12 +385,6 @@ export async function POST(request: Request) {
   return NextResponse.json({ canonicalTopic: row }, { headers: { "Cache-Control": "no-store" } });
 }
 
-const reviewSchema = z.object({
-  entity: z.enum(["topic", "subtopic", "micro_topic"]),
-  ids: z.array(z.string().uuid()).min(1).max(500),
-  action: z.enum(["approve", "reject"]),
-});
-
 /**
  * PATCH — approve or reject pending taxonomy rows (bulk-friendly).
  * Approval re-activates the row; rejection keeps it hidden from students.
@@ -409,10 +404,71 @@ export async function PATCH(request: Request) {
     parsed.data.entity === "topic" ? "topics" : parsed.data.entity === "subtopic" ? "subtopics" : "micro_topics";
   const approve = parsed.data.action === "approve";
 
+  // Resolve the course-wide scope into ids first, so the bulk path and the
+  // tick-box path go through exactly the same update and audit. Plain lookups
+  // one level at a time — a deep PostgREST embed would be one fewer round trip
+  // and one more thing that silently returns [] when the schema moves.
+  const ids = parsed.data.ids ?? [];
+  if (parsed.data.allPendingForCourseId) {
+    const courseId = parsed.data.allPendingForCourseId;
+    const { data: subjectRows, error: subjectError } = await supabase
+      .from("subjects")
+      .select("id")
+      .eq("course_id", courseId);
+    if (subjectError) return fromDbError(subjectError);
+    const subjectIds = (subjectRows ?? []).map((row) => row.id as string);
+
+    const { data: topicRows, error: topicError } = subjectIds.length
+      ? await supabase.from("topics").select("id").in("subject_id", subjectIds)
+      : { data: [], error: null };
+    if (topicError) return fromDbError(topicError);
+    const topicIds = (topicRows ?? []).map((row) => row.id as string);
+
+    // `metadata.retired_by` marks rows the syllabus rebuild archived on
+    // purpose (the old "Noun", "Pronoun", "Verb" placeholders that were
+    // replaced by "Noun and Pronoun"). They stay `approved` so a broad approve
+    // would wake them and give a topic two overlapping branches. Skip them.
+    const { data: subtopicRows, error: subtopicError } = topicIds.length
+      ? await supabase
+          .from("subtopics")
+          .select("id")
+          .in("topic_id", topicIds)
+          .is("metadata->>retired_by", null)
+      : { data: [], error: null };
+    if (subtopicError) return fromDbError(subtopicError);
+    const subtopicIds = (subtopicRows ?? []).map((row) => row.id as string);
+
+    const scoped =
+      table === "topics"
+        ? topicIds
+        : table === "subtopics"
+          ? subtopicIds
+          : subtopicIds.length
+            ? (
+                await supabase.from("micro_topics").select("id").in("subtopic_id", subtopicIds)
+              ).data?.map((row) => row.id as string) ?? []
+            : [];
+
+    if (scoped.length === 0) {
+      return NextResponse.json({ updated: 0 }, { headers: { "Cache-Control": "no-store" } });
+    }
+
+    const { data: pendingRows, error: pendingError } = await supabase
+      .from(table)
+      .select("id")
+      .eq("approval_status", "pending")
+      .in("id", scoped);
+    if (pendingError) return fromDbError(pendingError);
+    ids.push(...(pendingRows ?? []).map((row) => row.id as string));
+    if (ids.length === 0) {
+      return NextResponse.json({ updated: 0 }, { headers: { "Cache-Control": "no-store" } });
+    }
+  }
+
   const { data: rows, error } = await supabase
     .from(table)
     .update({ approval_status: approve ? "approved" : "rejected", is_active: approve })
-    .in("id", parsed.data.ids)
+    .in("id", ids)
     .select(table === "topics" ? "id, subject_id" : "id");
   if (error) return fromDbError(error);
 
@@ -430,8 +486,11 @@ export async function PATCH(request: Request) {
   await writeAudit(supabase, {
     action: `taxonomy.${parsed.data.action}`,
     entityType: table,
-    entityId: parsed.data.ids[0],
-    details: { count: rows?.length ?? 0 },
+    entityId: ids[0],
+    details: {
+      count: rows?.length ?? 0,
+      ...(parsed.data.allPendingForCourseId ? { courseId: parsed.data.allPendingForCourseId } : {}),
+    },
   });
 
   return NextResponse.json(

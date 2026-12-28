@@ -14,6 +14,7 @@ export type Schedule = ExamSchedule & {
   course?: { slug: string; title_bn: string; title_en: string };
   my_attempt_id?: string | null;
   my_status?: string | null;
+  my_deadline_at?: string | null;
 };
 
 export type Status = "live" | "upcoming" | "closed" | "draft";
@@ -274,6 +275,18 @@ export function ExamCenterClient({
                         {countdownLabel(start - now)} পরে
                       </span>
                     </>
+                  ) : resumes && schedule.my_status === "in_progress" &&
+                    schedule.my_deadline_at && new Date(schedule.my_deadline_at).getTime() > now ? (
+                    <Button size="sm" variant="secondary" className="flex-1"
+                      onClick={() => router.push(`/exam/${schedule.my_attempt_id}`)}>
+                      <RotateCcw className="size-3.5" aria-hidden />
+                      চালিয়ে যান
+                    </Button>
+                  ) : resumes && schedule.my_status !== "in_progress" ? (
+                    <Button size="sm" variant="secondary" className="flex-1"
+                      onClick={() => router.push(`/results/${schedule.my_attempt_id}`)}>
+                      ফলাফল দেখুন
+                    </Button>
                   ) : (
                     <Button size="sm" variant="ghost" className="flex-1" disabled>
                       <Lock className="size-3.5" aria-hidden />

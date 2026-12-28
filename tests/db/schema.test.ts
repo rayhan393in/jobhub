@@ -56,6 +56,15 @@ beforeAll(async () => {
   await createUser(db, { id: student, email: "student@jobhub.test" });
   await createUser(db, { id: student2, email: "student2@jobhub.test" });
   await createPrivilegedUser(db, { id: admin, email: "admin@jobhub.test", role: "admin" });
+
+  // Natural embargo for this suite: the answer KEY opens only at the release
+  // time. (The instant answer-sheet feature is covered in its own suite.)
+  await actAsService(db);
+  await db.exec(`
+    insert into public.system_settings (key, value)
+    values ('result_policy', '{"answer_sheet_on_submit":false}'::jsonb)
+    on conflict (key) do update set value = excluded.value;
+  `);
   await createPrivilegedUser(db, { id: superAdmin, email: "super@jobhub.test", role: "super_admin" });
 });
 
@@ -457,6 +466,8 @@ describe("scheduled exams", () => {
       `select public.jh_get_attempt_review($1) as r`,
       [attemptId],
     );
+    // This fixture turns the instant answer sheet off (see beforeAll), so the
+    // release time is the only thing that may open the key.
     expect(withheld[0].r.released).toBe(false);
     expect(JSON.stringify(withheld[0].r)).not.toContain("correct_option");
 

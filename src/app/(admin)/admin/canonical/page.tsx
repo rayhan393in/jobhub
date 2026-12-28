@@ -5,6 +5,7 @@ import { getAdminClient } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { AdminNote, AdminPageHeader, MiniStat } from "@/components/admin/admin-ui";
 import { formatNumber } from "@/lib/format";
+import { AutolinkPanel } from "./autolink-panel";
 import { CanonicalMapper } from "./canonical-mapper";
 
 export const dynamic = "force-dynamic";
@@ -91,6 +92,8 @@ export default async function CanonicalPage() {
         নামের মিল থাকলেই ম্যাপ করা হয় না — অর্থ ভিন্ন হলে (যেমন ভর্তি পরীক্ষার Higher Math বনাম চাকরির Mathematics) বিষয় দুটি
         আলাদা থাকে। ম্যাপিং/আনম্যাপিং কোর্সের নিজস্ব সিলেবাসের কিছুই বদলায় না; প্রতিটি পরিবর্তন অডিট লগে যায়।
       </AdminNote>
+
+      <AutolinkPanel />
 
       <CanonicalMapper canonical={canonical} subjects={subjects} />
     </div>

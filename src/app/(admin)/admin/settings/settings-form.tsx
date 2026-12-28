@@ -11,11 +11,13 @@ export function SettingsForm({
   limits,
   marking,
   pdf,
+  results,
 }: {
   platform: Record<string, unknown>;
   limits: Record<string, unknown>;
   marking: Record<string, unknown>;
   pdf: Record<string, unknown>;
+  results: Record<string, unknown>;
 }) {
   const router = useRouter();
   const [form, setForm] = React.useState({
@@ -44,7 +46,12 @@ export function SettingsForm({
     embed_user_info: pdf.embed_user_info === true,
   });
 
-  async function save(key: "platform" | "exam_limits" | "marking" | "pdf_downloads", value: Record<string, unknown>) {
+  const [instantSheet, setInstantSheet] = React.useState(results.answer_sheet_on_submit !== false);
+
+  async function save(
+    key: "platform" | "exam_limits" | "marking" | "pdf_downloads" | "result_policy",
+    value: Record<string, unknown>,
+  ) {
     setBusy(key);
     setError(null);
     setSaved(null);
@@ -188,6 +195,42 @@ export function SettingsForm({
           প্ল্যাটফর্ম সংরক্ষণ
         </Button>
         {saved === "platform" ? <SavedNote /> : null}
+      </section>
+
+      {/* Answer sheet timing — product decision, so it lives here. */}
+      <section className="jh-card p-4">
+        <h2 className="text-[0.875rem] font-bold text-[var(--text)]">উত্তরপত্র কখন দেখাবে</h2>
+        <p className="mt-0.5 text-[0.6875rem] leading-relaxed text-[var(--text-subtle)]">
+          শিক্ষার্থী পরীক্ষা জমা দিলেই তার নিজের উত্তরপত্র (কোন প্রশ্নে কী দিয়েছে) দেখতে পাবে — এটি সর্বদা চালু।
+          নিচের সুইচ দিয়ে ঠিক করুন সঠিক উত্তর ও ভের্ডিক্টও তখনই খুলবে কি না।
+        </p>
+        <label className="mt-3 flex cursor-pointer items-start gap-2 rounded-lg px-1 py-1 hover:bg-[var(--surface-muted)]">
+          <input
+            type="checkbox"
+            checked={instantSheet}
+            onChange={(event) => setInstantSheet(event.target.checked)}
+            className="mt-0.5 size-3.5 accent-[var(--brand)]"
+          />
+          <span className="min-w-0">
+            <span className="block text-[0.75rem] font-medium text-[var(--text)]">
+              সঠিক উত্তরও সাথে সাথে দেখাও
+            </span>
+            <span className="block text-[0.625rem] leading-relaxed text-[var(--text-subtle)]">
+              শর্ত: ওই পরীক্ষার আর কেউ তখনো লিখছে না। কেউ লিখলে সঠিক উত্তর লুকানো থাকবে, শুধু নিজের উত্তরপত্র দেখা যাবে।
+              লিডারবোর্ড সবসময় প্রকাশের নির্ধারিত সময়েই খোলে।
+            </span>
+          </span>
+        </label>
+        <Button
+          size="sm"
+          className="mt-3"
+          loading={busy === "result_policy"}
+          onClick={() => save("result_policy", { answer_sheet_on_submit: instantSheet })}
+        >
+          <Save className="size-3.5" aria-hidden />
+          উত্তরপত্র সেটিংস সংরক্ষণ
+        </Button>
+        {saved === "result_policy" ? <SavedNote /> : null}
       </section>
 
       {/* Requirement 7: the student's PDF sheet is admin-controlled. */}

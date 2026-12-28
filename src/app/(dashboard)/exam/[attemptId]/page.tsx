@@ -20,8 +20,13 @@ export default async function ExamPage({ params }: { params: Promise<{ attemptId
   let paper;
   try {
     paper = await getAttemptPaper(attemptId);
-  } catch {
-    notFound();
+  } catch (error) {
+    const code =
+      typeof error === "object" && error !== null && "code" in error
+        ? String(error.code)
+        : null;
+    if (code === "P0002" || code === "42501") notFound();
+    throw error;
   }
 
   // Already submitted: send the student straight to their result.

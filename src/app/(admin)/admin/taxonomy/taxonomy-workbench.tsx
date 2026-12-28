@@ -13,6 +13,7 @@
 import * as React from "react";
 import {
   Check,
+  CheckCheck,
   ChevronDown,
   ChevronRight,
   Download,
@@ -226,6 +227,16 @@ export function TaxonomyWorkbench({
     return map;
   }, [tree]);
 
+  // Rows still waiting for review in this course — the scope of "approve all".
+  const pendingTopicRows = React.useMemo(
+    () => (tree?.topics ?? []).filter((topic) => topic.approval_status === "pending").length,
+    [tree],
+  );
+  const pendingSubtopicRows = React.useMemo(
+    () => (tree?.subtopics ?? []).filter((sub) => sub.approval_status === "pending").length,
+    [tree],
+  );
+
   const normalizedQuery = query.trim().normalize("NFC").toLowerCase();
 
   function topicMatches(topic: TopicRow): boolean {
@@ -330,6 +341,46 @@ export function TaxonomyWorkbench({
     if (topicIds.length > 0) await review("topic", topicIds, action);
     if (subtopicIds.length > 0) await review("subtopic", subtopicIds, action);
     setSelected(new Set());
+  }
+
+  /**
+   * Approve everything still waiting in the loaded course — topics first, then
+   * subtopics, because an approved topic must exist before its children are
+   * useful. One request per entity type, scoped server-side by course.
+   */
+  async function reviewAllPending() {
+    if (pendingTotal === 0) return;
+    if (
+      !window.confirm(
+        `এই কোর্সের ${pendingTotal}টি পেন্ডিং এন্ট্রি অনুমোদন করা হবে — শিক্ষার্থীরা সাথে সাথেই দেখতে পাবে।\n\nএগিয়ে যাবেন?`,
+      )
+    ) {
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      let updated = 0;
+      for (const entity of ["topic", "subtopic", "micro_topic"] as const) {
+        const response = await fetch("/api/admin/taxonomy", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ entity, action: "approve", allPendingForCourseId: courseId }),
+        });
+        const payload = await response.json();
+        if (!response.ok) {
+          setError(payload.error ?? "অনুমোদন করা যায়নি।");
+          return;
+        }
+        updated += payload.updated ?? 0;
+      }
+      setNotice(`${updated}টি এন্ট্রি অনুমোদিত হয়েছে।`);
+      await load(courseId);
+    } catch {
+      setError("নেটওয়ার্ক সমস্যা — আবার চেষ্টা করুন।");
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function remove(entity: "subject" | "topic" | "subtopic" | "micro_topic", id: string, label: string) {
@@ -488,6 +539,7 @@ export function TaxonomyWorkbench({
   }
 
   const pendingSelected = selected.size;
+  const pendingTotal = pendingTopicRows + pendingSubtopicRows;
 
   function draftForm() {
     if (!draft) return null;
@@ -618,6 +670,17 @@ export function TaxonomyWorkbench({
           <option value="approved">অনুমোদিত</option>
           <option value="rejected">বাতিল</option>
         </select>
+
+        {pendingTotal > 0 ? (
+          <Button size="sm" onClick={reviewAllPending} disabled={busy}>
+            {busy ? (
+              <Loader2 className="size-3.5 animate-spin" aria-hidden />
+            ) : (
+              <CheckCheck className="size-3.5" aria-hidden />
+            )}
+            সব পেন্ডিং অনুমোদন ({pendingTotal})
+          </Button>
+        ) : null}
 
         <Button size="sm" variant="secondary" onClick={() => setShowLibrary((v) => !v)}>
           <Library className="size-3.5" aria-hidden />

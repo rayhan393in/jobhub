@@ -32,6 +32,15 @@ beforeAll(async () => {
   await createPrivilegedUser(db, { id: STUDENT_A, email: "a@jobhub.test", role: "student", full_name: "Student A" });
   await createPrivilegedUser(db, { id: STUDENT_B, email: "b@jobhub.test", role: "student", full_name: "Student B" });
 
+  // This suite exercises the natural embargo: the answer sheet is on, but an
+  // early key is not allowed — so the release time alone decides.
+  await actAsService(db);
+  await db.exec(`
+    insert into public.system_settings (key, value)
+    values ('result_policy', '{"answer_sheet_on_submit":false}'::jsonb)
+    on conflict (key) do update set value = excluded.value;
+  `);
+
   await actAsService(db);
   courseId = await scalar<string>(db, `select id from public.courses where slug = 'bcs'`);
   subjectId = await scalar<string>(

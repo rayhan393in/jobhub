@@ -18,6 +18,7 @@ import {
   type ValidationCheck,
 } from "@/lib/daily-exam";
 import { writeAudit } from "@/lib/audit";
+import { LIVE_EXAM_OPENS_AT, LIVE_EXAM_RESULT_DELAY_MINUTES } from "@/lib/exams/window";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -536,9 +537,13 @@ export async function GET(request: Request) {
 const postSchema = z.object({
   courseId: z.string().uuid(),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  /** Local start time, e.g. "21:00" Dhaka. Stored with explicit +06:00. */
-  startTime: z.string().regex(/^\d{2}:\d{2}$/).default("21:00"),
-  resultDelayMinutes: z.number().int().min(0).max(10080).default(30),
+  /** Local start time, e.g. "17:00" Dhaka. Stored with explicit +06:00. */
+  startTime: z.string().regex(/^\d{2}:\d{2}$/).default(LIVE_EXAM_OPENS_AT),
+  /**
+   * Minutes after the entry window closes that results go live. Defaults to
+   * the routine window's 30, so a 21:30 close releases at 22:00.
+   */
+  resultDelayMinutes: z.number().int().min(0).max(10080).default(LIVE_EXAM_RESULT_DELAY_MINUTES),
   publish: z.boolean().default(false),
   titleBn: z.string().trim().max(160).optional(),
 });
